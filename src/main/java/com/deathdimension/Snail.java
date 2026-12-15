@@ -57,6 +57,7 @@ public class Snail extends PathfinderMob {
    private int ticksInVisualState;
    private int burnSoundCooldown;
    private int lavaSoundCooldown;
+   private int lungeCooldown;
 
    public Snail(EntityType<? extends Snail> type, Level level) {
       super(type, level);
@@ -181,6 +182,10 @@ public class Snail extends PathfinderMob {
          this.despawnTicks--;
       }
 
+      if (this.lungeCooldown > 0) {
+         this.lungeCooldown--;
+      }
+
       String vs = this.visualState();
       if (vs.equals(this.lastVisualState)) {
          this.ticksInVisualState++;
@@ -239,6 +244,31 @@ public class Snail extends PathfinderMob {
          .setBaseValue(ownerSpeed * WcConfig.num("snails", "speed_fraction_of_owner", 0.6));
 
       double distToOwner = this.distanceTo(owner);
+
+      // Lunge at the owner once it's closed most of the gap, rather than only catching them by
+      // plainly walking into them - gives a clear, dramatic warning right before the kill, and
+      // fires well before the death itself, unlike the catch sound which can get cut off by the
+      // player's own screen immediately cutting to their death/respawn.
+      double lungeTriggerDistance = WcConfig.num("snails", "lunge_trigger_distance", 4.0);
+      double lungeMinDistance = WcConfig.num("snails", "lunge_min_distance", 1.2);
+      if (this.lungeCooldown <= 0 && this.onGround() && distToOwner <= lungeTriggerDistance && distToOwner > lungeMinDistance) {
+         Vec3 toOwnerFull = owner.position().subtract(this.position());
+         Vec3 horiz = new Vec3(toOwnerFull.x, 0.0, toOwnerFull.z);
+         if (horiz.lengthSqr() > 1.0E-4) {
+            horiz = horiz.normalize();
+            float yaw = (float) (Math.atan2(-horiz.x, horiz.z) * 180.0 / Math.PI);
+            this.setYRot(yaw);
+            this.yBodyRot = yaw;
+            this.yHeadRot = yaw;
+         }
+
+         double lungeHorizontal = WcConfig.num("snails", "lunge_horizontal_speed", 0.5);
+         double lungeVertical = WcConfig.num("snails", "lunge_vertical_speed", 0.4);
+         this.setDeltaMovement(horiz.x * lungeHorizontal, lungeVertical, horiz.z * lungeHorizontal);
+         this.lungeCooldown = (int) WcConfig.num("snails", "lunge_cooldown_ticks", 30);
+         this.playSound(Sounds.SNAIL_ATTACK, 1.0F, 0.8F);
+      }
+
       boolean needsToApproach = distToOwner > 2.0;
       if (!needsToApproach) {
          this.usingFallbackApproach = false;
