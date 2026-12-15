@@ -12,5 +12,5 @@
   "block.pecolife.inbetween_portal": "Inbetween Portal",
   "block.pecolife.failed_portal": "Failed Portal",
   "entity.pecolife.snail": "Snail",
-  "death.attack.pecolife.snail_catch": "%1$s was caught by %2$s"
+  "death.attack.pecolife.snail_catch": "%1$s was slayed by %2$s"
 }
