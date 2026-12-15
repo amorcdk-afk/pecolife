@@ -312,7 +312,12 @@ public class Snail extends PathfinderMob {
          Vec3 current = this.getDeltaMovement();
          this.setDeltaMovement(horiz.x * floatSpeed, current.y, horiz.z * floatSpeed);
          this.move(net.minecraft.world.entity.MoverType.SELF, this.getDeltaMovement());
-         this.setVisualState(STATE_FLOATING);
+
+         // This fallback also fires for an ordinary ground slide whenever real pathfinding just
+         // stalls, not only when genuinely airborne over a gap - tagging all of it as "floating"
+         // kept the propeller-bearing visual state (and its spinning propeller) on screen almost
+         // the entire time it was chasing. Only call it floating when it's actually off the ground.
+         this.setVisualState(this.onGround() ? STATE_WALKING : STATE_FLOATING);
       } else if (submerged) {
          this.setVisualState(STATE_UNDERWATER);
       } else if (this.fallTicks > 40) {
