@@ -220,12 +220,13 @@ public class Snail extends PathfinderMob {
       this.getAttribute(Attributes.MOVEMENT_SPEED)
          .setBaseValue(ownerSpeed * WcConfig.num("snails", "speed_fraction_of_owner", 0.6));
 
-      boolean stuck = this.getNavigation().isDone() || this.getNavigation().isStuck();
-      if (stuck) {
+      boolean hadNoPath = this.getNavigation().isDone();
+      if (hadNoPath) {
          this.getNavigation().moveTo(owner, 1.0);
       }
 
-      if (this.getNavigation().isStuck() && this.distanceTo(owner) > 2.0) {
+      boolean pathingFailed = this.getNavigation().isDone() || this.getNavigation().isStuck();
+      if (pathingFailed && this.distanceTo(owner) > 2.0) {
          Vec3 toOwner = owner.position().subtract(this.position()).normalize();
          double floatSpeed = WcConfig.num("snails", "float_speed_blocks_per_second", 0.4) / 20.0;
          this.setDeltaMovement(toOwner.scale(floatSpeed));
