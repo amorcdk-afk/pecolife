@@ -11,6 +11,9 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.Join;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.KeyMapping.Category;
 
@@ -27,6 +30,11 @@ public class DeathDimensionClient implements ClientModInitializer {
    public static KeyMapping ADMIN_KEY;
 
    public void onInitializeClient() {
+      ResourceLoader.registerBuiltinPack(
+         DeathDimension.id("minimal_armor"),
+         FabricLoader.getInstance().getModContainer("pecolife").orElseThrow(),
+         PackActivationType.ALWAYS_ENABLED
+      );
       CATEGORY = Category.register(DeathDimension.id("main"));
       SeasonsClient.register();
       SessionHud.register();

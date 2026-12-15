@@ -225,6 +225,7 @@ public final class Choice {
          pool.removeIf(pk -> pk instanceof com.deathdimension.power.Power pw && !Seasons.isPowerAllowed(pw.key()));
          if (who != null) {
             pool.removeIf(pk -> !PowerTree.unlocked(who, pk.key()));
+            pool.removeIf(pk -> pk instanceof com.deathdimension.power.Power pw && pw.maxLevel() <= 1 && pw.has(who));
          }
 
          List<Perk> picked = new ArrayList<>();

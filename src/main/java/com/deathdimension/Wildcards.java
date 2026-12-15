@@ -390,7 +390,7 @@ public final class Wildcards {
          void onDeath(ServerPlayer victim, ServerPlayer killer) {
             if (victim.getUUID().equals(this.marked)) {
                if (killer != null) {
-                  killer.addTag("dd_wc_extra");
+                  TaskSystem.offerRewardChoice(killer, 1);
                }
 
                this.marked = null;

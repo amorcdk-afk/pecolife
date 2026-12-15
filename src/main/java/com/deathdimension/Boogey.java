@@ -19,9 +19,14 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Join;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.level.GameType;
 
@@ -32,6 +37,19 @@ public final class Boogey {
    private static int assignedForSession = -1;
    private static final Set<UUID> boogeymen = new HashSet<>();
    private static final Set<UUID> chosen = new HashSet<>();
+   private static final ChatFormatting[] COUNTDOWN_COLORS = {
+      ChatFormatting.DARK_RED,
+      ChatFormatting.DARK_RED,
+      ChatFormatting.RED,
+      ChatFormatting.GOLD,
+      ChatFormatting.YELLOW,
+      ChatFormatting.GREEN,
+      ChatFormatting.DARK_GREEN
+   };
+   private static List<ServerPlayer> countdownPool;
+   private static int countdownCount = 1;
+   private static int countdownValue;
+   private static long countdownNextTick;
 
    private Boogey() {
    }
@@ -86,6 +104,49 @@ public final class Boogey {
                            ((CommandSourceStack)c.getSource()).sendSuccess(() -> Component.literal("Boogeyman is off."), true);
                            return 1;
                         }))
+                        .then(((LiteralArgumentBuilder)Commands.literal("force").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))).executes(c -> {
+                           if (!Seasons.isEnabled("boogeyman_rules")) {
+                              ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("Not active this season."));
+                              return 0;
+                           }
+
+                           MinecraftServer server = ((CommandSourceStack)c.getSource()).getServer();
+                           if (countdownPool != null) {
+                              ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("A Boogeyman countdown is already running."));
+                              return 0;
+                           }
+
+                           List<ServerPlayer> pool = new ArrayList<>();
+
+                           for (ServerPlayer px : server.getPlayerList().getPlayers()) {
+                              if (px.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) {
+                                 pool.add(px);
+                              }
+                           }
+
+                           if (pool.isEmpty()) {
+                              ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("No eligible players online."));
+                              return 0;
+                           }
+
+                           enabled = true;
+                           assignedForSession = Session.id();
+                           Collections.shuffle(pool, new Random());
+                           countdownPool = pool;
+                           countdownCount = Math.min(Wildcards.doubleBoogey() ? 2 : 1, pool.size());
+                           countdownValue = 6;
+                           countdownNextTick = server.getTickCount();
+                           ((CommandSourceStack)c.getSource())
+                              .sendSuccess(() -> Component.literal("[Testing] Forcing a Boogeyman countdown now, bypassing the player-count check."), true);
+                           return 1;
+                        }))
+                        .then(((LiteralArgumentBuilder)Commands.literal("reset").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))).executes(c -> {
+                           countdownPool = null;
+                           assignedForSession = -1;
+                           ((CommandSourceStack)c.getSource())
+                              .sendSuccess(() -> Component.literal("[Testing] Boogeyman assignment reset for this session; it can trigger again."), true);
+                           return 1;
+                        }))
                   )
             )
          );
@@ -101,7 +162,28 @@ public final class Boogey {
          }
       });
       ServerTickEvents.END_SERVER_TICK.register((EndTick)server -> {
-         if (Seasons.isEnabled("boogeyman_rules") && enabled && Session.running() && assignedForSession != Session.id()) {
+         if (countdownPool != null && server.getTickCount() >= countdownNextTick) {
+            if (countdownValue >= 1) {
+               showCountdown(server, countdownValue);
+               countdownValue--;
+               countdownNextTick = server.getTickCount() + 20L;
+            } else {
+               chosen.clear();
+
+               for (ServerPlayer pick : countdownPool.subList(0, Math.min(countdownCount, countdownPool.size()))) {
+                  makeBoogeyman(pick);
+               }
+
+               announceAll(server);
+               countdownPool = null;
+            }
+         }
+
+         if (Seasons.isEnabled("boogeyman_rules")
+            && enabled
+            && Session.running()
+            && assignedForSession != Session.id()
+            && countdownPool == null) {
             if (Session.elapsedTicks() >= 6000L) {
                if (server.getTickCount() % 20 == 0) {
                   List<ServerPlayer> greens = new ArrayList<>();
@@ -127,18 +209,35 @@ public final class Boogey {
                      }
 
                      Collections.shuffle(pool, new Random());
-                     chosen.clear();
-
-                     for (ServerPlayer pick : pool.subList(0, Math.min(count, pool.size()))) {
-                        makeBoogeyman(pick);
-                     }
-
-                     announceAll(server);
+                     countdownPool = pool;
+                     countdownCount = count;
+                     countdownValue = 6;
+                     countdownNextTick = server.getTickCount();
                   }
                }
             }
          }
       });
+   }
+
+   private static void showCountdown(MinecraftServer server, int n) {
+      ChatFormatting color = COUNTDOWN_COLORS[Math.max(0, Math.min(6, n))];
+
+      for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+         p.connection.send(new ClientboundSetTitlesAnimationPacket(0, 20, 5));
+         p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(String.valueOf(n)).withStyle(new ChatFormatting[]{color, ChatFormatting.BOLD})));
+         p.connection
+            .send(
+               new ClientboundSetSubtitleTextPacket(
+                  Component.literal("Someone is becoming the Boogeyman...").withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
+               )
+            );
+         if (n > 1) {
+            Watchers.sound(p, SoundEvents.UI_BUTTON_CLICK);
+         } else {
+            Watchers.sound(p, Holder.direct(SoundEvents.ELDER_GUARDIAN_CURSE));
+         }
+      }
    }
 
    private static void makeBoogeyman(ServerPlayer pick) {
@@ -155,11 +254,15 @@ public final class Boogey {
 
    private static void announceAll(MinecraftServer server) {
       for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-         if (boogeymen.contains(p.getUUID())) {
-            Lore.send(p, Component.literal("YOU ARE THE BOOGEYMAN").withStyle(new ChatFormatting[]{ChatFormatting.DARK_RED, ChatFormatting.BOLD}));
-         } else {
-            Lore.send(p, Component.literal("You are NOT the Boogeyman").withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.BOLD}));
-         }
+         boolean is = boogeymen.contains(p.getUUID());
+         p.connection.send(new ClientboundSetTitlesAnimationPacket(5, 60, 20));
+         p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("You are").withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.BOLD})));
+         p.connection
+            .send(
+               new ClientboundSetSubtitleTextPacket(
+                  Component.literal(is ? "the Boogeyman" : "not the Boogeyman").withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.BOLD})
+               )
+            );
       }
    }
 
@@ -196,6 +299,7 @@ public final class Boogey {
    }
 
    public static void onSessionEnd(MinecraftServer server) {
+      countdownPool = null;
       List<UUID> all = new ArrayList<>(boogeymen);
       boogeymen.clear();
 
@@ -208,6 +312,8 @@ public final class Boogey {
    }
 
    public static void cancel(MinecraftServer server) {
+      countdownPool = null;
+
       for (UUID id : boogeymen) {
          ServerPlayer p = server.getPlayerList().getPlayer(id);
          if (p != null) {

@@ -986,6 +986,381 @@
       ],
       "friendsOnly": false,
       "loreReveal": "One more life is all you need. Someone else has plenty."
+    },
+    {
+      "id": "shared_bread",
+      "difficulty": "easy",
+      "text": "Give a loaf of bread to someone who still breathes. Let them eat first.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Hunger forgets borders."
+    },
+    {
+      "id": "token_of_trust",
+      "difficulty": "easy",
+      "text": "Hand someone a token of trust. They will know what it means even if you do not.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "minecraft:emerald",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Trust is the rarest ore."
+    },
+    {
+      "id": "the_last_torch",
+      "difficulty": "hard",
+      "text": "Give your last torch to another before the dark finds them.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "minecraft:torch",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Light shared is light doubled."
+    },
+    {
+      "id": "borrowed_blade",
+      "difficulty": "hard",
+      "text": "Place a sword in someone else's hand. Let them decide what to do with it.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "#minecraft:swords",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Every blade has two choices in it."
+    },
+    {
+      "id": "final_gift",
+      "difficulty": "red",
+      "text": "Before you fall, give someone else a golden apple. Make it count.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "The last gift is the one remembered."
+    },
+    {
+      "id": "social_voice_easy",
+      "difficulty": "easy",
+      "text": "Get on voice chat and actually talk to someone. Out loud.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:golden_carrot",
+        "count": 2
+      },
+      "friendsOnly": false,
+      "loreReveal": "A voice is harder to fake than a face."
+    },
+    {
+      "id": "social_secret",
+      "difficulty": "hard",
+      "text": "Tell someone a secret of yours over voice chat. A real one.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:golden_apple",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "Secrets are heavier out loud."
+    },
+    {
+      "id": "social_goodbye",
+      "difficulty": "red",
+      "text": "You have one life left. Say your goodbyes over voice chat, and mean them.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:totem_of_undying",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "The last words are the ones that stay."
+    },
+    {
+      "id": "social_laugh",
+      "difficulty": "easy",
+      "text": "Make someone genuinely laugh. No fake laughs allowed.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:cookie",
+        "count": 4
+      },
+      "friendsOnly": false,
+      "loreReveal": "Laughter is the one sound that can't be faked for long."
+    },
+    {
+      "id": "social_compliment",
+      "difficulty": "easy",
+      "text": "Give someone a real compliment, said out loud, not typed.",
+      "type": "social",
+      "items": [],
+      "friendsOnly": false,
+      "loreReveal": "Kindness costs nothing and is still rarely spent."
+    },
+    {
+      "id": "social_username_story",
+      "difficulty": "easy",
+      "text": "Tell someone the story behind your username.",
+      "type": "social",
+      "items": [],
+      "friendsOnly": false,
+      "loreReveal": "Everyone picked their name for a reason. Few remember why."
+    },
+    {
+      "id": "social_alliance",
+      "difficulty": "hard",
+      "text": "Form a spoken alliance with someone, out loud. Say the words.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:shield",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "An alliance spoken is harder to break than one assumed."
+    },
+    {
+      "id": "social_convince",
+      "difficulty": "hard",
+      "text": "Convince someone to give you an item, just by asking. No trading.",
+      "type": "social",
+      "items": [],
+      "friendsOnly": false,
+      "loreReveal": "A good enough reason can get anything handed over."
+    },
+    {
+      "id": "social_trust_fall",
+      "difficulty": "hard",
+      "text": "Let someone lead you somewhere without telling you why. Follow.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:golden_apple",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "Trust is just following without knowing the ending."
+    },
+    {
+      "id": "social_impression",
+      "difficulty": "hard",
+      "text": "Do an impression of someone else on voice chat and get another player to guess who.",
+      "type": "social",
+      "items": [],
+      "friendsOnly": false,
+      "loreReveal": "Everyone sounds a little ridiculous imitated badly enough."
+    },
+    {
+      "id": "social_catchphrase",
+      "difficulty": "red",
+      "text": "You have one life left. Get someone else to say your catchphrase before you do anything risky.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "Words catch on faster than people expect."
+    },
+    {
+      "id": "social_toast",
+      "difficulty": "red",
+      "text": "Propose a toast with someone over voice chat before you do something dangerous together.",
+      "type": "social",
+      "items": [],
+      "friendsOnly": false,
+      "loreReveal": "A toast is just a bet dressed up politely."
+    },
+    {
+      "id": "social_duet",
+      "difficulty": "red",
+      "text": "Get someone to sing a line of a song with you over voice chat.",
+      "type": "social",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:totem_of_undying",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "Singing together is harder to do badly than alone."
+    },
+    {
+      "id": "give_shield",
+      "difficulty": "easy",
+      "text": "Give someone a shield to carry into whatever's next.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "minecraft:shield",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Protection given is protection doubled."
+    },
+    {
+      "id": "give_map",
+      "difficulty": "easy",
+      "text": "Give someone a map of somewhere they haven't been.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "minecraft:map",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Every map is an apology for not coming along."
+    },
+    {
+      "id": "give_best_weapon",
+      "difficulty": "hard",
+      "text": "Give your ally your best weapon. Trust them with it.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "#minecraft:swords",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "A weapon given away is a bet on someone else's hands."
+    },
+    {
+      "id": "give_final_totem",
+      "difficulty": "red",
+      "text": "Give someone else your totem of undying. You won't need it where you're going.",
+      "type": "give_player",
+      "items": [
+        {
+          "item": "minecraft:totem_of_undying",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "The last gift should be the one that keeps someone else alive."
+    },
+    {
+      "id": "nether_quartz",
+      "difficulty": "easy",
+      "text": "Bring us something that glows without burning.",
+      "items": [
+        {
+          "item": "minecraft:quartz",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Not everything bright is warm."
+    },
+    {
+      "id": "iron_bars_cage",
+      "difficulty": "easy",
+      "text": "Bring us bars that held something in, or kept something out.",
+      "items": [
+        {
+          "item": "minecraft:iron_bars",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "The cage never remembers which side it was built for."
+    },
+    {
+      "id": "obsidian_block",
+      "difficulty": "hard",
+      "text": "Bring us the stone that doesn't melt.",
+      "items": [
+        {
+          "item": "minecraft:obsidian",
+          "count": 6
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He built a door out of something unbreakable. It opened anyway."
+    },
+    {
+      "id": "wither_rose",
+      "difficulty": "red",
+      "text": "You have one life left. Bring us the flower that only grows from death.",
+      "items": [
+        {
+          "item": "minecraft:wither_rose",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Something has to die for it to bloom. Yours, or someone else's."
+    },
+    {
+      "id": "last_stand",
+      "difficulty": "red",
+      "text": "You have one life left. Take someone down with you.",
+      "type": "kill_player",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:totem_of_undying",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "If you're going, you're not going alone."
+    },
+    {
+      "id": "red_duel",
+      "difficulty": "red",
+      "text": "You have one life left. Challenge someone to a fight and win it.",
+      "type": "kill_player",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "A duel is just a death with better manners."
+    },
+    {
+      "id": "final_blow",
+      "difficulty": "red",
+      "text": "You have one life left. Draw blood before you go.",
+      "type": "damage_player",
+      "items": [],
+      "itemReward": {
+        "item": "minecraft:golden_apple",
+        "count": 1
+      },
+      "friendsOnly": false,
+      "loreReveal": "A mark left on someone else outlasts the one who left it."
+    },
+    {
+      "id": "no_mercy",
+      "difficulty": "red",
+      "text": "You have one life left. Hit someone. Don't hold back.",
+      "type": "damage_player",
+      "items": [],
+      "friendsOnly": false,
+      "loreReveal": "Mercy is easy to promise and hard to need."
     }
   ]
 }

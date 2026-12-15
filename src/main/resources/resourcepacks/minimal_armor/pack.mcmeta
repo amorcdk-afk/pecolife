@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": "Made by TwilightMercy",
+    "pack_format": 15,
+    "supported_formats": [15, 255],
+    "min_format": [15, 0],
+    "max_format": [255, 0]
+  }
+}

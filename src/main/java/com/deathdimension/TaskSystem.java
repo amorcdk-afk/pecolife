@@ -26,6 +26,9 @@ import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AfterDamage;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AfterDeath;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AfterRespawn;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -64,6 +67,7 @@ import net.minecraft.server.network.Filterable;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -97,15 +101,19 @@ public final class TaskSystem {
             Codec.STRING.listOf().optionalFieldOf("given", List.of()).forGetter(d -> d.given),
             Codec.STRING.listOf().optionalFieldOf("active", List.of()).forGetter(d -> d.active),
             Codec.STRING.listOf().optionalFieldOf("reveals", List.of()).forGetter(d -> d.reveals),
-            Codec.STRING.listOf().optionalFieldOf("owed", List.of()).forGetter(d -> d.owed)
+            Codec.STRING.listOf().optionalFieldOf("owed", List.of()).forGetter(d -> d.owed),
+            Codec.STRING.listOf().optionalFieldOf("passButtons", List.of()).forGetter(d -> d.passButtons),
+            Codec.STRING.listOf().optionalFieldOf("failButtons", List.of()).forGetter(d -> d.failButtons)
          )
-         .apply(i, (s, g, a, r, o) -> {
+         .apply(i, (s, g, a, r, o, pb, fb) -> {
             TaskSystem.Data d = new TaskSystem.Data();
             d.statues.addAll(s);
             d.given.addAll(g);
             d.active.addAll(a);
             d.reveals.addAll(r);
             d.owed.addAll(o);
+            d.passButtons.addAll(pb);
+            d.failButtons.addAll(fb);
             return d;
          })
    );
@@ -114,6 +122,8 @@ public final class TaskSystem {
    private static final Set<UUID> REISSUE = new HashSet<>();
    private static final Map<UUID, Long> NAGGED = new HashMap<>();
    private static final Map<UUID, List<Net.RewardOption>> PENDING_REWARD = new HashMap<>();
+   private static final Map<String, UUID> pendingSocial = new HashMap<>();
+   private static final Set<UUID> guessedThisSession = new HashSet<>();
 
    private static List<TaskSystem.Task> tasks() {
       if (tasks != null) {
@@ -147,6 +157,14 @@ public final class TaskSystem {
                   );
                }
 
+               TaskSystem.Req itemReward = null;
+               if (o.has("itemReward")) {
+                  JsonObject ro = o.getAsJsonObject("itemReward");
+                  itemReward = new TaskSystem.Req(
+                     ro.get("item").getAsString(), ro.has("count") ? ro.get("count").getAsInt() : 1, null, null
+                  );
+               }
+
                tasks.add(
                   new TaskSystem.Task(
                      o.get("id").getAsString(),
@@ -155,7 +173,9 @@ public final class TaskSystem {
                      reqs,
                      o.has("friendsOnly") && o.get("friendsOnly").getAsBoolean(),
                      o.has("loreReveal") ? o.get("loreReveal").getAsString() : "",
-                     o.has("hint") ? o.get("hint").getAsString() : null
+                     o.has("hint") ? o.get("hint").getAsString() : null,
+                     o.has("type") ? o.get("type").getAsString() : "item",
+                     itemReward
                   )
                );
             }
@@ -298,13 +318,28 @@ public final class TaskSystem {
    }
 
    private static ItemStack makeBook(TaskSystem.Task t, UUID owner) {
+      boolean social = "social".equals(t.type);
+      boolean damage = "damage_player".equals(t.type);
+      boolean kill = "kill_player".equals(t.type);
+      String bringLine;
+      if (social) {
+         bringLine = "Nothing to bring. Someone else decides if you did it.\n\n";
+      } else if (damage) {
+         bringLine = "Nothing to bring. Land a hit on another player.\n\n";
+      } else if (kill) {
+         bringLine = "Nothing to bring. Get the kill yourself.\n\n";
+      } else {
+         bringLine = "Bring: " + needs(t) + "\n\n";
+      }
+
+      String footerLine = damage || kill ? "It resolves itself. The Watchers are already counting." : "Offer it at the Watcher statue.";
       ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
       MutableComponent page = Component.literal("A Task from the Watchers\n\n")
          .withStyle(new ChatFormatting[]{ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD})
          .append(Component.literal(t.text + "\n\n").withStyle(new ChatFormatting[]{ChatFormatting.BLACK, ChatFormatting.ITALIC}))
-         .append(Component.literal("Bring: " + needs(t) + "\n\n").withStyle(new ChatFormatting[]{ChatFormatting.DARK_GREEN, ChatFormatting.BOLD}))
+         .append(Component.literal(bringLine).withStyle(new ChatFormatting[]{ChatFormatting.DARK_GREEN, ChatFormatting.BOLD}))
          .append(Component.literal("Difficulty: " + t.difficulty + "\n\n").withStyle(ChatFormatting.DARK_RED))
-         .append(Component.literal("Offer it at the Watcher statue.").withStyle(ChatFormatting.DARK_GRAY));
+         .append(Component.literal(footerLine).withStyle(ChatFormatting.DARK_GRAY));
       book.set(
          DataComponents.WRITTEN_BOOK_CONTENT,
          new WrittenBookContent(Filterable.passThrough("A Task from the Watchers"), "The Watchers", 0, List.of(Filterable.passThrough(page)), true)
@@ -453,6 +488,8 @@ public final class TaskSystem {
       if (!Seasons.isEnabled("statue_tasks")) {
          return;
       }
+      guessedThisSession.clear();
+
       for (ServerPlayer p : server.getPlayerList().getPlayers()) {
          if (!p.isSpectator() && p.isAlive() && Lives.get(p) > 0) {
             String plannedId = plannedTasks.remove(p.getUUID());
@@ -499,6 +536,29 @@ public final class TaskSystem {
 
    private static String statueKey(Level level, BlockPos pos) {
       return level.dimension().identifier() + ";" + pos.getX() + ";" + pos.getY() + ";" + pos.getZ();
+   }
+
+   private static String nearestStatueKey(ServerLevel level, BlockPos pos, double maxDist) {
+      String dim = level.dimension().identifier().toString();
+      String best = null;
+      double bestDist = maxDist * maxDist;
+
+      for (String k : data(level.getServer()).statues) {
+         String[] a = k.split(";");
+         if (a.length == 4 && a[0].equals(dim)) {
+            try {
+               BlockPos sp = new BlockPos(Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]));
+               double dist = sp.distSqr(pos);
+               if (dist <= bestDist) {
+                  bestDist = dist;
+                  best = k;
+               }
+            } catch (NumberFormatException ignored) {
+            }
+         }
+      }
+
+      return best;
    }
 
    private static BlockPos lookedAt(ServerPlayer p) {
@@ -725,6 +785,128 @@ public final class TaskSystem {
       }
    }
 
+   private static void askSocial(ServerPlayer p, String statue) {
+      String id = activeId(p.level().getServer(), p.getUUID());
+      TaskSystem.Task t = id == null ? null : byId(id);
+      if (t == null) {
+         return;
+      }
+
+      pendingSocial.put(statue, p.getUUID());
+      p.sendSystemMessage(Watchers.chat("The Watchers are listening. Someone else must press judgement at the statue."));
+      Component msg = Component.literal("[Social] ")
+         .withStyle(ChatFormatting.LIGHT_PURPLE)
+         .append(
+            Component.literal(p.getGameProfile().name() + ": \"" + t.text + "\" — press Pass or Fail at the statue.")
+               .withStyle(ChatFormatting.GRAY)
+         );
+
+      for (ServerPlayer other : p.level().getServer().getPlayerList().getPlayers()) {
+         if (other != p) {
+            other.sendSystemMessage(msg);
+         }
+      }
+   }
+
+   private static void resolveButtonPress(ServerPlayer presser, String buttonKey, boolean passed) {
+      TaskSystem.Data d = data(presser.level().getServer());
+      List<String> list = passed ? d.passButtons : d.failButtons;
+      String statue = null;
+
+      for (String e : list) {
+         String[] parts = e.split("=", 2);
+         if (parts.length == 2 && parts[0].equals(buttonKey)) {
+            statue = parts[1];
+            break;
+         }
+      }
+
+      if (statue == null) {
+         return;
+      }
+
+      UUID pendingId = pendingSocial.get(statue);
+      if (pendingId == null) {
+         presser.sendSystemMessage(Component.literal("No one is waiting for judgement.").withStyle(ChatFormatting.GRAY));
+      } else if (pendingId.equals(presser.getUUID())) {
+         presser.sendSystemMessage(Component.literal("You can't judge your own task.").withStyle(ChatFormatting.GRAY));
+      } else {
+         ServerPlayer target = presser.level().getServer().getPlayerList().getPlayer(pendingId);
+         pendingSocial.remove(statue);
+         if (target != null) {
+            resolveSocial(target, passed);
+         }
+      }
+   }
+
+   private static int guessTask(ServerPlayer guesser, ServerPlayer target, String taskId) {
+      int lives = Lives.get(guesser);
+      if (lives != 3 && lives != 4) {
+         guesser.sendSystemMessage(Component.literal("Only yellow or orange players can guess tasks.").withStyle(ChatFormatting.GRAY));
+         return 0;
+      } else if (guessedThisSession.contains(guesser.getUUID())) {
+         guesser.sendSystemMessage(Component.literal("You've already used your guess this session.").withStyle(ChatFormatting.GRAY));
+         return 0;
+      } else if (guesser == target) {
+         guesser.sendSystemMessage(Component.literal("You can't guess your own task.").withStyle(ChatFormatting.GRAY));
+         return 0;
+      } else {
+         MinecraftServer server = guesser.level().getServer();
+         String id = activeId(server, target.getUUID());
+         TaskSystem.Task t = id == null ? null : byId(id);
+         guessedThisSession.add(guesser.getUUID());
+         if (t == null) {
+            guesser.sendSystemMessage(Component.literal(target.getGameProfile().name() + " has no active task.").withStyle(ChatFormatting.GRAY));
+            return 0;
+         } else if (!t.id.equalsIgnoreCase(taskId.trim())) {
+            guesser.sendSystemMessage(Component.literal("Wrong. That wasn't it.").withStyle(ChatFormatting.GRAY));
+            return 0;
+         } else {
+            guesser.sendSystemMessage(
+               Component.literal("Correct! " + target.getGameProfile().name() + "'s task fails.").withStyle(ChatFormatting.GREEN)
+            );
+            target.sendSystemMessage(
+               Component.literal(guesser.getGameProfile().name() + " guessed your task. It fails.").withStyle(ChatFormatting.RED)
+            );
+            setActive(server, target.getUUID(), null);
+            removeBooks(target);
+            fail(server, target, t, false, target.level(), target.blockPosition());
+            offerRewardChoice(guesser, 1);
+            return 1;
+         }
+      }
+   }
+
+   private static void completeInteractionTask(ServerPlayer p, String requiredType) {
+      MinecraftServer server = p.level().getServer();
+      String id = activeId(server, p.getUUID());
+      TaskSystem.Task t = id == null ? null : byId(id);
+      if (t != null && requiredType.equals(t.type)) {
+         setActive(server, p.getUUID(), null);
+         removeBooks(p);
+         pass(server, p, t, p.level(), p.blockPosition());
+      }
+   }
+
+   private static int resolveSocial(ServerPlayer target, boolean passed) {
+      MinecraftServer server = target.level().getServer();
+      String id = activeId(server, target.getUUID());
+      TaskSystem.Task t = id == null ? null : byId(id);
+      if (t == null || !"social".equals(t.type)) {
+         return 0;
+      }
+
+      setActive(server, target.getUUID(), null);
+      removeBooks(target);
+      if (passed) {
+         pass(server, target, t, target.level(), target.blockPosition());
+      } else {
+         fail(server, target, t, true, target.level(), target.blockPosition());
+      }
+
+      return 1;
+   }
+
    private static int offer(ServerPlayer p) {
       MinecraftServer server = p.level().getServer();
       TaskSystem.Pending pend = PENDING.remove(p.getUUID());
@@ -782,6 +964,20 @@ public final class TaskSystem {
       effects(level, pos, true);
       p.sendSystemMessage(Watchers.chat(line("task_pass", "We are satisfied.")));
       giveReward(p, t, reward(t.difficulty, "pass"));
+      if (t.itemReward != null) {
+         Item rewardItem = (Item)BuiltInRegistries.ITEM.getOptional(Identifier.parse(t.itemReward.item)).orElse(null);
+         if (rewardItem != null) {
+            ItemStack stack = new ItemStack(rewardItem, t.itemReward.count);
+            if (!p.getInventory().add(stack)) {
+               p.drop(stack, false);
+            }
+
+            p.sendSystemMessage(
+               Component.literal("Reward: " + stack.getCount() + "x " + stack.getHoverName().getString()).withStyle(ChatFormatting.GOLD)
+            );
+         }
+      }
+
       p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 100, 30));
       p.connection
          .send(
@@ -831,10 +1027,11 @@ public final class TaskSystem {
       }
    }
 
-   private static void offerRewardChoice(ServerPlayer p, int count) {
+   public static void offerRewardChoice(ServerPlayer p, int count) {
       List<Perk> pool = new ArrayList<>(Perk.offerable());
       pool.removeIf(pk -> pk instanceof Power pw && !Seasons.isPowerAllowed(pw.key()));
       pool.removeIf(pk -> !PowerTree.unlocked(p, pk.key()));
+      pool.removeIf(pk -> pk instanceof Power pw && pw.maxLevel() <= 1 && pw.has(p));
       List<Perk> picked = new ArrayList<>();
 
       for (int n = 0; n < count && !pool.isEmpty(); n++) {
@@ -930,6 +1127,22 @@ public final class TaskSystem {
 
    public static void register() {
       ServerPlayNetworking.registerGlobalReceiver(Net.TaskRewardPick.TYPE, (payload, ctx) -> applyRewardPick(ctx.player(), payload.index()));
+      ServerLivingEntityEvents.AFTER_DAMAGE.register((AfterDamage)(entity, source, base, taken, blocked) -> {
+         if (Seasons.isEnabled("statue_tasks")
+            && entity instanceof ServerPlayer victim
+            && source.getEntity() instanceof ServerPlayer attacker
+            && attacker != victim) {
+            completeInteractionTask(attacker, "damage_player");
+         }
+      });
+      ServerLivingEntityEvents.AFTER_DEATH.register((AfterDeath)(entity, source) -> {
+         if (Seasons.isEnabled("statue_tasks")
+            && entity instanceof ServerPlayer victim
+            && source.getEntity() instanceof ServerPlayer attacker
+            && attacker != victim) {
+            completeInteractionTask(attacker, "kill_player");
+         }
+      });
       ServerLifecycleEvents.SERVER_STARTED
          .register(
             (ServerStarted)server -> {
@@ -956,7 +1169,20 @@ public final class TaskSystem {
             return InteractionResult.PASS;
          }
          if (!level.isClientSide() && player instanceof ServerPlayer sp) {
-            if (taskOf(sp.getItemInHand(hand)) == null) {
+            String buttonKey = statueKey(level, hit.getBlockPos());
+            TaskSystem.Data bd = data(sp.level().getServer());
+            boolean isPassButton = bd.passButtons.stream().anyMatch(e -> e.startsWith(buttonKey + "="));
+            boolean isFailButton = !isPassButton && bd.failButtons.stream().anyMatch(e -> e.startsWith(buttonKey + "="));
+            if (isPassButton || isFailButton) {
+               if (hand == InteractionHand.MAIN_HAND) {
+                  resolveButtonPress(sp, buttonKey, isPassButton);
+               }
+
+               return InteractionResult.PASS;
+            }
+
+            String taskId = taskOf(sp.getItemInHand(hand));
+            if (taskId == null) {
                return InteractionResult.PASS;
             } else {
                String key = statueKey(level, hit.getBlockPos());
@@ -964,7 +1190,12 @@ public final class TaskSystem {
                   return InteractionResult.PASS;
                } else {
                   if (hand == InteractionHand.MAIN_HAND) {
-                     askToOffer(sp, key);
+                     TaskSystem.Task t = byId(taskId);
+                     if (t != null && "social".equals(t.type)) {
+                        askSocial(sp, key);
+                     } else {
+                        askToOffer(sp, key);
+                     }
                   }
 
                   return InteractionResult.SUCCESS;
@@ -976,9 +1207,34 @@ public final class TaskSystem {
       });
       UseEntityCallback.EVENT
          .register(
-            (UseEntityCallback)(player, level, hand, entity, hit) -> (InteractionResult)(taskOf(player.getItemInHand(hand)) != null
-               ? InteractionResult.FAIL
-               : InteractionResult.PASS)
+            (UseEntityCallback)(player, level, hand, entity, hit) -> {
+               if (!level.isClientSide()
+                  && hand == InteractionHand.MAIN_HAND
+                  && player instanceof ServerPlayer giver
+                  && entity instanceof ServerPlayer target
+                  && giver != target) {
+                  MinecraftServer server = giver.level().getServer();
+                  String id = activeId(server, giver.getUUID());
+                  TaskSystem.Task t = id == null ? null : byId(id);
+                  if (t != null && "give_player".equals(t.type)) {
+                     if (check(giver, t, true)) {
+                        setActive(server, giver.getUUID(), null);
+                        removeBooks(giver);
+                        pass(server, giver, t, giver.level(), giver.blockPosition());
+                        target.sendSystemMessage(
+                           Watchers.chat(giver.getGameProfile().name() + " gave you something the Watchers wanted.")
+                              .withStyle(ChatFormatting.LIGHT_PURPLE)
+                        );
+                        return InteractionResult.SUCCESS;
+                     } else {
+                        giver.sendSystemMessage(Component.literal("You don't have what's needed yet.").withStyle(ChatFormatting.GRAY));
+                        return InteractionResult.FAIL;
+                     }
+                  }
+               }
+
+               return (InteractionResult)(taskOf(player.getItemInHand(hand)) != null ? InteractionResult.FAIL : InteractionResult.PASS);
+            }
          );
       ServerEntityEvents.ENTITY_LOAD.register((Load)(entity, world) -> {
          if (entity instanceof ItemEntity ie && taskOf(ie.getItem()) != null) {
@@ -1072,6 +1328,74 @@ public final class TaskSystem {
                                        )
                                  ))
                               .then(
+                                 Commands.literal("guess")
+                                    .then(
+                                       Commands.argument("player", EntityArgument.player())
+                                          .then(
+                                             Commands.argument("taskId", StringArgumentType.word())
+                                                .suggests((c, b) -> SharedSuggestionProvider.suggest(tasks().stream().map(TaskSystem.Task::id).toList(), b))
+                                                .executes(c -> {
+                                                   if (!Seasons.isEnabled("statue_tasks")) {
+                                                      ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("Not active this season."));
+                                                      return 0;
+                                                   }
+
+                                                   return guessTask(
+                                                      ((CommandSourceStack)c.getSource()).getPlayerOrException(),
+                                                      EntityArgument.getPlayer(c, "player"),
+                                                      StringArgumentType.getString(c, "taskId")
+                                                   );
+                                                })
+                                          )
+                                    )
+                              )
+                              .then(
+                                 Commands.literal("social")
+                                    .then(
+                                       Commands.argument("player", EntityArgument.player())
+                                          .then(Commands.literal("pass").executes(c -> {
+                                             ServerPlayer judge = ((CommandSourceStack)c.getSource()).getPlayerOrException();
+                                             ServerPlayer target = EntityArgument.getPlayer(c, "player");
+                                             if (judge == target) {
+                                                ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("You can't judge your own task."));
+                                                return 0;
+                                             }
+
+                                             if (resolveSocial(target, true) == 0) {
+                                                ((CommandSourceStack)c.getSource())
+                                                   .sendFailure(Component.literal("That player has no social task active."));
+                                                return 0;
+                                             }
+
+                                             ((CommandSourceStack)c.getSource())
+                                                .sendSuccess(
+                                                   () -> Component.literal("Marked " + target.getGameProfile().name() + "'s task as passed."), true
+                                                );
+                                             return 1;
+                                          }))
+                                          .then(Commands.literal("fail").executes(c -> {
+                                             ServerPlayer judge = ((CommandSourceStack)c.getSource()).getPlayerOrException();
+                                             ServerPlayer target = EntityArgument.getPlayer(c, "player");
+                                             if (judge == target) {
+                                                ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("You can't judge your own task."));
+                                                return 0;
+                                             }
+
+                                             if (resolveSocial(target, false) == 0) {
+                                                ((CommandSourceStack)c.getSource())
+                                                   .sendFailure(Component.literal("That player has no social task active."));
+                                                return 0;
+                                             }
+
+                                             ((CommandSourceStack)c.getSource())
+                                                .sendSuccess(
+                                                   () -> Component.literal("Marked " + target.getGameProfile().name() + "'s task as failed."), true
+                                                );
+                                             return 1;
+                                          }))
+                                    )
+                              )
+                              .then(
                                  ((LiteralArgumentBuilder)Commands.literal("give").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
                                     .then(
                                        ((RequiredArgumentBuilder)Commands.argument("player", EntityArgument.player())
@@ -1114,6 +1438,8 @@ public final class TaskSystem {
                                           }
                                        )
                                  )
+                                 .then(Commands.literal("setpass").executes(c -> registerButton((CommandSourceStack)c.getSource(), true)))
+                                 .then(Commands.literal("setfail").executes(c -> registerButton((CommandSourceStack)c.getSource(), false)))
                            ))
                         .then(
                            ((LiteralArgumentBuilder)Commands.literal("reveals").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))).executes(c -> {
@@ -1196,12 +1522,47 @@ public final class TaskSystem {
       }
    }
 
+   private static int registerButton(CommandSourceStack src, boolean pass) throws CommandSyntaxException {
+      if (!Seasons.isEnabled("statue_tasks")) {
+         src.sendFailure(Component.literal("Not active this season."));
+         return 0;
+      }
+
+      ServerPlayer p = src.getPlayerOrException();
+      BlockPos pos = lookedAt(p);
+      if (pos == null) {
+         src.sendFailure(Component.literal("Look at a button block (within 6 blocks)."));
+         return 0;
+      } else if (!p.level().getBlockState(pos).is(BlockTags.BUTTONS)) {
+         src.sendFailure(Component.literal("That's not a button."));
+         return 0;
+      } else {
+         String nearest = nearestStatueKey((ServerLevel)p.level(), pos, 10.0);
+         if (nearest == null) {
+            src.sendFailure(Component.literal("No hand-in block within 10 blocks of that button."));
+            return 0;
+         } else {
+            TaskSystem.Data d = data(src.getServer());
+            String buttonKey = statueKey(p.level(), pos);
+            List<String> list = pass ? d.passButtons : d.failButtons;
+            list.removeIf(e -> e.startsWith(buttonKey + "="));
+            list.add(buttonKey + "=" + nearest);
+            d.setDirty();
+            String statueFound = nearest;
+            src.sendSuccess(() -> Component.literal((pass ? "Pass" : "Fail") + " button registered for statue: " + statueFound), true);
+            return 1;
+         }
+      }
+   }
+
    public static final class Data extends SavedData {
       final List<String> statues = new ArrayList<>();
       final List<String> given = new ArrayList<>();
       final List<String> active = new ArrayList<>();
       final List<String> reveals = new ArrayList<>();
       final List<String> owed = new ArrayList<>();
+      final List<String> passButtons = new ArrayList<>();
+      final List<String> failButtons = new ArrayList<>();
    }
 
    private record Pending(String statue, long expires) {
@@ -1210,6 +1571,8 @@ public final class TaskSystem {
    private record Req(String item, int count, String name, String bookContains) {
    }
 
-   private record Task(String id, String difficulty, String text, List<TaskSystem.Req> items, boolean friendsOnly, String lore, String hint) {
+   private record Task(
+      String id, String difficulty, String text, List<TaskSystem.Req> items, boolean friendsOnly, String lore, String hint, String type, TaskSystem.Req itemReward
+   ) {
    }
 }
