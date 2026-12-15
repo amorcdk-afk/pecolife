@@ -248,9 +248,24 @@ public class Snail extends PathfinderMob {
       this.lastPosForProgress = this.position();
 
       if (needsToApproach && this.usingFallbackApproach) {
-         Vec3 toOwner = owner.position().subtract(this.position()).normalize();
+         // Navigation/MoveControl are still fighting for control here (that's why we're in this
+         // branch at all) - stop them outright so they don't yank the entity back/sideways against
+         // our own movement every other tick, which is what produced the in-place "dancing" jitter.
+         this.getNavigation().stop();
+
+         Vec3 toOwnerFull = owner.position().subtract(this.position());
+         Vec3 horiz = new Vec3(toOwnerFull.x, 0.0, toOwnerFull.z);
+         if (horiz.lengthSqr() > 1.0E-4) {
+            horiz = horiz.normalize();
+            float yaw = (float) (Math.atan2(-horiz.x, horiz.z) * 180.0 / Math.PI);
+            this.setYRot(yaw);
+            this.yBodyRot = yaw;
+            this.yHeadRot = yaw;
+         }
+
          double floatSpeed = WcConfig.num("snails", "float_speed_blocks_per_second", 0.4) / 20.0;
-         this.setDeltaMovement(toOwner.scale(floatSpeed));
+         Vec3 current = this.getDeltaMovement();
+         this.setDeltaMovement(horiz.x * floatSpeed, current.y, horiz.z * floatSpeed);
          this.move(net.minecraft.world.entity.MoverType.SELF, this.getDeltaMovement());
          this.setVisualState(STATE_FLOATING);
       } else if (submerged) {
