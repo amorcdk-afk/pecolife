@@ -50,6 +50,9 @@ public class Snail extends PathfinderMob {
    private int fallTicks;
    private int teleportTicks;
    private int despawnTicks;
+   private Vec3 lastPosForProgress;
+   private int noProgressTicks;
+   private boolean usingFallbackApproach;
    private String lastVisualState = STATE_WALKING;
    private int ticksInVisualState;
    private int burnSoundCooldown;
@@ -220,13 +223,31 @@ public class Snail extends PathfinderMob {
       this.getAttribute(Attributes.MOVEMENT_SPEED)
          .setBaseValue(ownerSpeed * WcConfig.num("snails", "speed_fraction_of_owner", 0.6));
 
-      boolean hadNoPath = this.getNavigation().isDone();
-      if (hadNoPath) {
+      double distToOwner = this.distanceTo(owner);
+      boolean needsToApproach = distToOwner > 2.0;
+      if (!needsToApproach) {
+         this.usingFallbackApproach = false;
+         this.noProgressTicks = 0;
+      } else if (!this.usingFallbackApproach) {
          this.getNavigation().moveTo(owner, 1.0);
+
+         // Don't trust PathNavigation's own isDone()/isStuck() as proof it's actually moving
+         // the entity - measure real position change directly, so a navigator that silently
+         // never advances still gets overridden by the guaranteed direct-approach fallback.
+         double movedThisTick = this.lastPosForProgress == null ? 1.0 : this.position().distanceTo(this.lastPosForProgress);
+         if (movedThisTick < 0.01) {
+            this.noProgressTicks++;
+            if (this.noProgressTicks > 10) {
+               this.usingFallbackApproach = true;
+            }
+         } else {
+            this.noProgressTicks = 0;
+         }
       }
 
-      boolean pathingFailed = this.getNavigation().isDone() || this.getNavigation().isStuck();
-      if (pathingFailed && this.distanceTo(owner) > 2.0) {
+      this.lastPosForProgress = this.position();
+
+      if (needsToApproach && this.usingFallbackApproach) {
          Vec3 toOwner = owner.position().subtract(this.position()).normalize();
          double floatSpeed = WcConfig.num("snails", "float_speed_blocks_per_second", 0.4) / 20.0;
          this.setDeltaMovement(toOwner.scale(floatSpeed));
