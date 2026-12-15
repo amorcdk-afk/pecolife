@@ -64,13 +64,15 @@ public final class Snails {
       i -> i.group(
             Codec.unboundedMap(UUIDUtil.STRING_CODEC, RECORD_CODEC).optionalFieldOf("snails", Map.of()).forGetter(d -> d.records),
             Codec.BOOL.optionalFieldOf("active", false).forGetter(d -> d.active),
-            Codec.BOOL.optionalFieldOf("paused", false).forGetter(d -> d.globallyPaused)
+            Codec.BOOL.optionalFieldOf("paused", false).forGetter(d -> d.globallyPaused),
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING).optionalFieldOf("presetNames", Map.of()).forGetter(d -> d.presetNames)
          )
-         .apply(i, (records, active, paused) -> {
+         .apply(i, (records, active, paused, presetNames) -> {
             Snails.Data d = new Snails.Data();
             d.records.putAll(records);
             d.active = active;
             d.globallyPaused = paused;
+            d.presetNames.putAll(presetNames);
             return d;
          })
    );
@@ -292,7 +294,7 @@ public final class Snails {
       snail.setOwner(p.getUUID());
 
       Snails.Data d = data(server);
-      Snails.Record rec = d.records.computeIfAbsent(p.getUUID(), k -> newRecord(p));
+      Snails.Record rec = d.records.computeIfAbsent(p.getUUID(), k -> newRecord(d, p));
       snail.setSnailName(rec.name);
       if (Snail.STATE_TELEPORTING.equals(onSpawnState)) {
          snail.beginTeleport();
@@ -305,9 +307,10 @@ public final class Snails {
       return snail;
    }
 
-   private static Snails.Record newRecord(ServerPlayer p) {
+   private static Snails.Record newRecord(Snails.Data d, ServerPlayer p) {
       Snails.Record rec = new Snails.Record();
-      rec.name = randomDefaultName();
+      String preset = d.presetNames.get(p.getUUID());
+      rec.name = preset != null ? preset : randomDefaultName();
       rec.dimension = p.level().dimension().identifier().toString();
       rec.x = p.getX();
       rec.y = p.getY();
@@ -415,7 +418,7 @@ public final class Snails {
 
    private static void renameSnail(MinecraftServer server, ServerPlayer owner, String name) {
       Snails.Data d = data(server);
-      Snails.Record rec = d.records.computeIfAbsent(owner.getUUID(), k -> newRecord(owner));
+      Snails.Record rec = d.records.computeIfAbsent(owner.getUUID(), k -> newRecord(d, owner));
       rec.name = name;
       d.setDirty();
       Snail snail = LIVE.get(owner.getUUID());
@@ -560,6 +563,40 @@ public final class Snails {
                                     )
                               )
                         )
+                        .then(
+                           Commands.literal("preset")
+                              .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                              .then(
+                                 Commands.argument("player", EntityArgument.player())
+                                    .then(
+                                       Commands.argument("name", StringArgumentType.greedyString())
+                                          .executes(c -> {
+                                             CommandSourceStack src = c.getSource();
+                                             ServerPlayer target = EntityArgument.getPlayer(c, "player");
+                                             String name = StringArgumentType.getString(c, "name");
+                                             if (!validName(name)) {
+                                                src.sendFailure(Component.literal("That name isn't allowed."));
+                                                return 0;
+                                             }
+
+                                             Snails.Data d = data(src.getServer());
+                                             d.presetNames.put(target.getUUID(), name);
+                                             d.setDirty();
+                                             if (d.records.containsKey(target.getUUID())) {
+                                                renameSnail(src.getServer(), target, name);
+                                             }
+
+                                             src.sendSuccess(
+                                                () -> Component.literal(
+                                                      target.getName().getString() + "'s snail will be named " + name + " when it spawns."
+                                                   ),
+                                                true
+                                             );
+                                             return 1;
+                                          })
+                                    )
+                              )
+                        )
                         .then(SnailSkins.commands())
                   )
             )
@@ -587,6 +624,7 @@ public final class Snails {
 
    public static final class Data extends SavedData {
       final Map<UUID, Snails.Record> records = new HashMap<>();
+      final Map<UUID, String> presetNames = new HashMap<>();
       boolean active;
       boolean globallyPaused;
    }

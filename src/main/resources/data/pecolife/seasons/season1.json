@@ -17,7 +17,7 @@
   ],
   "powers": ["air_dash", "bouncy", "night_heart", "woolly", "watchers_eyes", "ward_protection", "climb", "crawl"],
   "wildcards": {
-    "watcher": ["no_gifts", "the_fog"],
+    "watcher": ["no_gifts", "the_fog", "the_patient_ones"],
     "peco": ["peco_mercy"],
     "chaos": ["the_wind", "mob_surge"]
   },
