@@ -104,6 +104,21 @@ public class Snail extends PathfinderMob {
       return this.ticksInVisualState;
    }
 
+   public String debugInfo() {
+      return String.format(
+         "pos=%.1f,%.1f,%.1f state=%s paused=%b teleportTicks=%d despawnTicks=%d fallback=%b noProgressTicks=%d",
+         this.getX(),
+         this.getY(),
+         this.getZ(),
+         this.visualState(),
+         this.isPaused(),
+         this.teleportTicks,
+         this.despawnTicks,
+         this.usingFallbackApproach,
+         this.noProgressTicks
+      );
+   }
+
    /** Distance to the owning player if they're in the same level as this snail, else a large fallback. */
    public float distanceToOwnerClient() {
       UUID id = this.owner();

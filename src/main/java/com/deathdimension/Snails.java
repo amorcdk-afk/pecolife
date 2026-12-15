@@ -494,6 +494,30 @@ public final class Snails {
                               )
                         )
                         .then(
+                           Commands.literal("debug")
+                              .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                              .then(
+                                 Commands.argument("player", EntityArgument.player())
+                                    .executes(c -> {
+                                       CommandSourceStack src = c.getSource();
+                                       ServerPlayer target = EntityArgument.getPlayer(c, "player");
+                                       Snail snail = LIVE.get(target.getUUID());
+                                       if (snail == null) {
+                                          src.sendFailure(Component.literal(target.getName().getString() + " has no active snail."));
+                                          return 0;
+                                       }
+                                       double dist = snail.distanceTo(target);
+                                       src.sendSuccess(
+                                          () -> Component.literal(
+                                                snail.debugInfo() + " distToOwner=" + String.format("%.1f", dist)
+                                             ),
+                                          false
+                                       );
+                                       return 1;
+                                    })
+                              )
+                        )
+                        .then(
                            Commands.literal("clear")
                               .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                               .executes(c -> {
