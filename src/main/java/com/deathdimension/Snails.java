@@ -33,6 +33,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -47,6 +48,12 @@ public final class Snails {
    private static final Map<UUID, Snail> LIVE = new HashMap<>();
    private static final Map<UUID, Integer> HEARTBEAT_COOLDOWN = new HashMap<>();
    private static final Map<Snail, Integer> SINKING = new HashMap<>();
+   // Keeps a paused snail's chunk loaded/ticking while its owner is away (e.g. in the Gallery/
+   // in-between after dying) - without this, the chunk can unload with nobody nearby, and the
+   // snail never resumes on its own once the owner comes back, since the level simply stops
+   // ticking it at all regardless of our own paused flag.
+   private static final Map<UUID, ServerLevel> FORCED_LEVEL = new HashMap<>();
+   private static final Map<UUID, ChunkPos> FORCED_POS = new HashMap<>();
    private static int saveCounter;
 
    private static final Codec<Snails.Record> RECORD_CODEC = RecordCodecBuilder.create(
@@ -103,6 +110,14 @@ public final class Snails {
       return dim == Gallery.KEY || dim == FailRealm.KEY || dim == EndFight.KEY || dim == DeathDimension.REALM;
    }
 
+   private static void unforceChunk(UUID owner) {
+      ServerLevel level = FORCED_LEVEL.remove(owner);
+      ChunkPos pos = FORCED_POS.remove(owner);
+      if (level != null && pos != null) {
+         level.setChunkForced(pos.x(), pos.z(), false);
+      }
+   }
+
    // ---------------------------------------------------------------- lifecycle
 
    static void start(MinecraftServer server) {
@@ -134,6 +149,9 @@ public final class Snails {
       }
       LIVE.clear();
       HEARTBEAT_COOLDOWN.clear();
+      for (UUID owner : new ArrayList<>(FORCED_LEVEL.keySet())) {
+         unforceChunk(owner);
+      }
    }
 
    static void tick(MinecraftServer server) {
@@ -165,12 +183,18 @@ public final class Snails {
          if (d.globallyPaused || isPausedDimension(p)) {
             if (!snail.isPaused()) {
                snail.setPaused(true);
+               ServerLevel snailLevel = (ServerLevel) snail.level();
+               ChunkPos cp = ChunkPos.containing(snail.blockPosition());
+               snailLevel.setChunkForced(cp.x(), cp.z(), true);
+               FORCED_LEVEL.put(p.getUUID(), snailLevel);
+               FORCED_POS.put(p.getUUID(), cp);
             }
             continue;
          }
 
          if (snail.isPaused()) {
             snail.setPaused(false);
+            unforceChunk(p.getUUID());
          }
 
          maintainDistance(server, p, snail);
