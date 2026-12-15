@@ -1,0 +1,13 @@
+{
+  "subtitle": "Tonight: the {animal}.",
+  "first_delay_minutes": 1,
+  "min_minutes": 8,
+  "max_minutes": 12,
+  "min_size": 15,
+  "max_size": 25,
+  "max_animals": 150,
+  "min_distance": 24,
+  "max_distance": 40,
+  "spawn_safe_radius": 32,
+  "drift_blocks": 8
+}

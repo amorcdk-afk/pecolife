@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "com.deathdimension.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["PlayerMixin", "LivingEntityMixin", "PowderSnowBlockMixin"],
+  "client": ["AbstractClientPlayerMixin", "ChatComponentMixin", "LocalPlayerMixin", "CameraMixin", "AvatarRenderStateMixin", "AvatarRendererMixin", "EntityRendererMixin", "EntityTurnMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

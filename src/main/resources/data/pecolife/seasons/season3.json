@@ -1,0 +1,41 @@
+{
+  "_comment": "Built-in preset: everything on. Name is a placeholder. Server overrides go in config/pecolife-seasons/season3.json.",
+  "id": "season3",
+  "name": "Season 3",
+  "number": 3,
+  "lives": 6,
+  "features": [
+    "statue",
+    "watcher_corruption",
+    "power_visuals",
+    "boogeyman_rules",
+    "judgement",
+    "watcher_messages",
+    "gallery",
+    "statue_tasks",
+    "wildcards",
+    "end_fight",
+    "ascension_deal",
+    "snail_skin_uploads",
+    "season_intro"
+  ],
+  "powers": [
+    "air_dash", "bouncy", "night_heart", "woolly", "watchers_eyes", "climb", "crawl",
+    "air_launch", "camel_dash", "momentum", "sticky", "spiked_shield", "soul_tether",
+    "ward_protection", "ward_fire", "ward_blast", "ward_projectile", "ward_fall",
+    "fleet_foot", "iron_skin", "long_reach", "unmovable", "light_step", "high_jump",
+    "keen_edge", "quick_hands", "deep_breath", "miners_grip",
+    "springy_legs", "rubber_bones", "silent_step", "sure_foot", "second_wind", "stampede",
+    "swimmer", "light_weight", "desert_hide", "far_hands", "featherfall", "lucky_charm",
+    "diver", "barnacle_shell", "gem_cutter", "digger_back", "shockproof", "bomb_hardened",
+    "cosy_fleece", "thick_hide", "bedrock", "stone_fist", "arrow_catcher", "nimble",
+    "soul_vigor", "spirit_step", "giant_grasp", "lancer", "whirlwind", "flurry",
+    "thorn_hide", "bulwark"
+  ],
+  "wildcards": {
+    "watcher": ["blind_hour", "borrowed_hearts", "the_mark", "glass_rain", "return_to_end", "no_gifts", "double_boogeyman", "capped", "watchers_hand", "the_fog", "the_patient_ones"],
+    "peco": ["peco_mercy", "open_hands", "second_chance", "peco_trade", "peco_wildcards"],
+    "chaos": ["size_shift", "low_gravity", "swap", "blood_hunger", "mob_surge", "infection", "cartoon_logic", "the_wind", "the_herd", "all_wildcards"]
+  },
+  "tasks": ["easy", "hard", "foreshadowing", "friends", "red"]
+}

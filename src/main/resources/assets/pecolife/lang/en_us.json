@@ -1,0 +1,16 @@
+{
+  "key.pecolife.powerups": "Open Powerups Menu",
+  "key.pecolife.admin": "Open Admin Menu",
+  "key.pecolife.use_power": "Dash / Launch / Camel Dash",
+  "key.pecolife.crawl": "Crawl",
+  "key.pecolife.tether": "Soul Tether (pick who to revive)",
+  "key.pecolife.climb": "Climb (cling to walls)",
+  "key.pecolife.sticky": "Sticky (stick to a wall)",
+  "key.pecolife.visuals": "Open Visuals Menu",
+  "key.pecolife.skins": "Open Life Skins Menu",
+  "key.category.pecolife.main": "PecoLife",
+  "block.pecolife.inbetween_portal": "Inbetween Portal",
+  "block.pecolife.failed_portal": "Failed Portal",
+  "entity.pecolife.snail": "Snail",
+  "death.attack.pecolife.snail_catch": "%1$s was caught by %2$s"
+}

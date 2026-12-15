@@ -1,0 +1,6 @@
+{
+  "strength": 0.3,
+  "update_ticks": 5,
+  "min_sky_light": 13,
+  "turn_message": "The wind turns {direction}."
+}

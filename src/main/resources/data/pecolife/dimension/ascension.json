@@ -1,0 +1,18 @@
+{
+  "type": "pecolife:ascension",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "pecolife:ascension",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

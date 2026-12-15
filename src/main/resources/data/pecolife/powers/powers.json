@@ -1,0 +1,129 @@
+{
+  "climb": {
+    "name": "Climb", "description": "Press V to toggle clinging to walls. Jump climbs and sneak slides down.",
+    "icon": "minecraft:slime_ball", "weight": 10
+  },
+  "sticky": {
+    "name": "Sticky", "description": "Press B while touching a wall to stick to it. You can't move while stuck, but nothing can move you either. Press B again to let go.",
+    "icon": "minecraft:honey_bottle", "weight": 10,
+    "max_stuck_ticks": 200, "max_stuck_ticks_doubled": 300, "cooldown_ticks": 120
+  },
+  "air_dash": {
+    "name": "Air Dash", "description": "Press R in mid-air to dash forward (costs hunger, 2 dashes per jump).",
+    "icon": "minecraft:phantom_membrane", "weight": 10,
+    "distance_blocks": 6.0, "hunger_cost": 2, "min_hunger_exclusive": 6, "cooldown_ticks": 30, "max_dashes": 2
+  },
+  "air_launch": {
+    "name": "Air Launch", "description": "Press R on the ground to launch upward, then glide down. You move slower when hurt.",
+    "icon": "minecraft:firework_rocket", "weight": 10,
+    "height_blocks": 8.0, "cooldown_ticks": 160, "min_health_speed_penalty": 0.3
+  },
+  "bouncy": {
+    "name": "Bouncy", "description": "Long falls bounce you back up and halve the damage. Sneak to land normally.",
+    "icon": "minecraft:slime_block", "weight": 10,
+    "min_fall_blocks": 3.0, "bounce_fraction": 0.6, "damage_multiplier": 0.5, "max_bounces": 5, "window_ticks": 1200
+  },
+  "camel_dash": {
+    "name": "Camel Dash", "description": "Hold R to charge, release to lunge. No sprinting for 3 seconds after.",
+    "icon": "minecraft:cactus", "weight": 10,
+    "max_charge_ticks": 20, "min_speed": 0.8, "max_speed": 2.8, "lift": 0.35, "cooldown_ticks": 80, "no_sprint_ticks": 60
+  },
+  "night_heart": {
+    "name": "Night Heart", "description": "+2 hearts at night, -2 hearts during the day.",
+    "icon": "minecraft:clock", "weight": 10,
+    "night_start": 13000, "night_end": 23000, "night_bonus": 4.0, "day_penalty": 4.0, "min_max_health": 2.0
+  },
+  "momentum": {
+    "name": "Momentum Sprint", "description": "Sprinting starts +60% faster, fading to normal over 6 seconds. Rest 1 second to recharge.",
+    "icon": "minecraft:sugar", "weight": 10,
+    "boost": 0.6, "decay_ticks": 120, "refill_after_ticks": 20
+  },
+  "crawl": {
+    "name": "Crawl", "description": "Press C to toggle crawling through 1-block gaps.",
+    "icon": "minecraft:string", "weight": 10,
+    "speed_penalty": 0.7
+  },
+  "woolly": {
+    "name": "Woolly", "description": "Grow wool (up to 3 layers): walk on powdered snow, never freeze. Water makes you slow; shear yourself with shears.",
+    "icon": "minecraft:white_wool", "weight": 10,
+    "grow_ticks": 6000, "max_layers": 3, "wet_ticks": 200, "color": "white"
+  },
+  "ward_protection": {
+    "name": "Ward", "description": "Reduces all damage (15%, 25% when doubled).",
+    "icon": "minecraft:iron_chestplate", "weight": 10, "percent": [15, 25]
+  },
+  "ward_fire": {
+    "name": "Fire Ward", "description": "Reduces fire, lava and burning damage (35%, 55% when doubled).",
+    "icon": "minecraft:magma_cream", "weight": 10, "percent": [35, 55]
+  },
+  "ward_blast": {
+    "name": "Blast Ward", "description": "Reduces explosion damage (35%, 55% when doubled).",
+    "icon": "minecraft:tnt", "weight": 10, "percent": [35, 55]
+  },
+  "ward_projectile": {
+    "name": "Arrow Ward", "description": "Reduces projectile damage (35%, 55% when doubled).",
+    "icon": "minecraft:arrow", "weight": 10, "percent": [35, 55]
+  },
+  "ward_fall": {
+    "name": "Feather Ward", "description": "Reduces fall damage (35%, 55% when doubled).",
+    "icon": "minecraft:feather", "weight": 10, "percent": [35, 55]
+  },
+  "watchers_eyes": {
+    "name": "Watchers' Eyes", "description": "See every player's health through walls within 64 blocks.",
+    "icon": "minecraft:ender_eye", "weight": 10,
+    "range_blocks": 64.0, "update_ticks": 5
+  },
+  "soul_tether": {
+    "name": "Soul Tether", "description": "Once per session, press Y and pick someone in the Gallery to revive with 1 life. You two then share one health pool until one of you falls. It stays through sessions and restarts.",
+    "icon": "minecraft:totem_of_undying", "weight": 4
+  },
+  "spiked_shield": {
+    "name": "Spiked Shield", "description": "Anything that hits you in melee while moving fast (sprinting, charging, dropping onto you) takes damage that grows with its speed and is thrown back. Your own hit is softened. Taking it twice needs less speed and hits harder.",
+    "icon": "minecraft:shield", "weight": 8,
+    "min_speed": [0.26, 0.2], "damage": [4, 6], "max_damage": [10, 14], "damage_per_speed": 20,
+    "knockback": [0.7, 1.0], "knockback_per_speed": 2.0, "knockback_up": 0.3, "soften_percent": 35, "cooldown_ticks": 20
+  },
+  "fleet_foot": {"name": "Fleet Foot", "description": "Run faster: +8% movement speed (+15% when doubled).", "icon": "minecraft:sugar", "weight": 8, "amount": [0.08, 0.15]},
+  "iron_skin": {"name": "Iron Skin", "description": "Tougher skin: +3 armor (+6 when doubled).", "icon": "minecraft:iron_chestplate", "weight": 8, "amount": [3, 6]},
+  "long_reach": {"name": "Long Reach", "description": "Hit things further away: +1 block of attack reach (+2 when doubled).", "icon": "minecraft:fishing_rod", "weight": 8, "amount": [1, 2]},
+  "unmovable": {"name": "Unmovable", "description": "Resist knockback: 30% (60% when doubled).", "icon": "minecraft:anvil", "weight": 8, "amount": [0.3, 0.6]},
+  "light_step": {"name": "Light Step", "description": "Step up blocks without jumping: +0.5 blocks (+1 when doubled).", "icon": "minecraft:leather_boots", "weight": 8, "amount": [0.5, 1.0]},
+  "high_jump": {"name": "High Jump", "description": "Jump higher: +20% jump strength (+40% when doubled).", "icon": "minecraft:rabbit_foot", "weight": 8, "amount": [0.2, 0.4]},
+  "keen_edge": {"name": "Keen Edge", "description": "Hit harder: +1.5 attack damage (+3 when doubled).", "icon": "minecraft:iron_sword", "weight": 8, "amount": [1.5, 3]},
+  "quick_hands": {"name": "Quick Hands", "description": "Swing faster: +20% attack speed (+40% when doubled).", "icon": "minecraft:clock", "weight": 8, "amount": [0.2, 0.4]},
+  "deep_breath": {"name": "Deep Breath", "description": "Hold your breath longer underwater (more with a second one).", "icon": "minecraft:turtle_helmet", "weight": 8, "amount": [4, 8]},
+  "miners_grip": {"name": "Miner's Grip", "description": "Break blocks faster: +25% (+50% when doubled).", "icon": "minecraft:iron_pickaxe", "weight": 8, "amount": [0.25, 0.5]},
+  "springy_legs": {"name": "Springy Legs", "description": "Fall safely from higher: +3 blocks (+6 when doubled).", "icon": "minecraft:slime_ball", "weight": 8},
+  "rubber_bones": {"name": "Rubber Bones", "description": "Take less fall damage: -30% (-60% when doubled).", "icon": "minecraft:bone", "weight": 8},
+  "silent_step": {"name": "Silent Step", "description": "Sneak faster: +30% (+60% when doubled).", "icon": "minecraft:black_wool", "weight": 8},
+  "sure_foot": {"name": "Sure Foot", "description": "Slowing blocks (soul sand, honey) slow you less.", "icon": "minecraft:soul_sand", "weight": 8},
+  "second_wind": {"name": "Second Wind", "description": "+1 heart (+2 when doubled).", "icon": "minecraft:golden_apple", "weight": 8},
+  "stampede": {"name": "Stampede", "description": "Your hits knock enemies back further.", "icon": "minecraft:piston", "weight": 8},
+  "swimmer": {"name": "Swimmer", "description": "Move faster in water.", "icon": "minecraft:heart_of_the_sea", "weight": 8},
+  "light_weight": {"name": "Light Weight", "description": "Weigh less: fall slower and jump floatier.", "icon": "minecraft:feather", "weight": 8},
+  "desert_hide": {"name": "Desert Hide", "description": "Burn for less time: -30% (-60% when doubled).", "icon": "minecraft:cactus", "weight": 8},
+  "far_hands": {"name": "Far Hands", "description": "Place and break blocks further away: +1 (+2 when doubled).", "icon": "minecraft:spyglass", "weight": 8},
+  "featherfall": {"name": "Featherfall", "description": "Fall safely from much higher: +5 blocks (+10 when doubled).", "icon": "minecraft:phantom_membrane", "weight": 8},
+  "lucky_charm": {"name": "Lucky Charm", "description": "Better loot and fishing: +1 luck (+2 when doubled).", "icon": "minecraft:emerald", "weight": 8},
+  "diver": {"name": "Diver", "description": "Mine faster underwater.", "icon": "minecraft:prismarine_shard", "weight": 8},
+  "barnacle_shell": {"name": "Barnacle Shell", "description": "+1 armor toughness (+2 when doubled).", "icon": "minecraft:nautilus_shell", "weight": 8},
+  "gem_cutter": {"name": "Gem Cutter", "description": "Tools mine faster on the right blocks: +1 (+2 when doubled).", "icon": "minecraft:diamond_pickaxe", "weight": 8},
+  "digger_back": {"name": "Digger's Back", "description": "+1 heart and a little faster mining.", "icon": "minecraft:iron_shovel", "weight": 8},
+  "shockproof": {"name": "Shockproof", "description": "Explosions push you back less.", "icon": "minecraft:tnt", "weight": 8},
+  "bomb_hardened": {"name": "Bomb Hardened", "description": "+2 armor (+4 when doubled).", "icon": "minecraft:gunpowder", "weight": 8},
+  "cosy_fleece": {"name": "Cosy Fleece", "description": "+1 armor and a little knockback resistance.", "icon": "minecraft:white_wool", "weight": 8},
+  "thick_hide": {"name": "Thick Hide", "description": "+2 armor and +0.5 toughness (double when doubled).", "icon": "minecraft:leather", "weight": 8},
+  "bedrock": {"name": "Bedrock", "description": "Resist knockback and explosion push.", "icon": "minecraft:bedrock", "weight": 8},
+  "stone_fist": {"name": "Stone Fist", "description": "Hit harder and shove further.", "icon": "minecraft:cobblestone", "weight": 8},
+  "arrow_catcher": {"name": "Arrow Catcher", "description": "+2 armor toughness (+4 when doubled).", "icon": "minecraft:arrow", "weight": 8},
+  "nimble": {"name": "Nimble", "description": "Quicker on your feet, sneaking included.", "icon": "minecraft:rabbit_hide", "weight": 8},
+  "soul_vigor": {"name": "Soul Vigor", "description": "+1 heart (+2 when doubled).", "icon": "minecraft:soul_lantern", "weight": 8},
+  "spirit_step": {"name": "Spirit Step", "description": "Faster, and slowing blocks slow you less.", "icon": "minecraft:soul_torch", "weight": 8},
+  "giant_grasp": {"name": "Giant Grasp", "description": "Reach further for blocks and enemies.", "icon": "minecraft:lead", "weight": 8},
+  "lancer": {"name": "Lancer", "description": "Longer reach and a stronger hit.", "icon": "minecraft:trident", "weight": 8},
+  "whirlwind": {"name": "Whirlwind", "description": "Sweeping attacks hit harder.", "icon": "minecraft:iron_axe", "weight": 8},
+  "flurry": {"name": "Flurry", "description": "Swing and mine faster.", "icon": "minecraft:golden_pickaxe", "weight": 8},
+  "thorn_hide": {"name": "Thorn Hide", "description": "+1 armor and +1 toughness.", "icon": "minecraft:sweet_berries", "weight": 8},
+  "bulwark": {"name": "Bulwark", "description": "+1 heart and a little knockback resistance.", "icon": "minecraft:shield", "weight": 8},
+  "corruption": {"peco_always_watcher": true}
+}

@@ -1,0 +1,196 @@
+{
+  "arrival": [
+    "You were given a task. You failed it.",
+    "Did you think we would not notice?",
+    "Your gifts were never yours to keep."
+  ],
+  "waiting": [
+    "We are always watching.",
+    "The one who runs your game was one of us. Ask him why he fell.",
+    "He looks for something here. Do not help him find it.",
+    "Every life you lose returns to us.",
+    "How many lives do you have left? We know."
+  ],
+  "waiting_friend": [
+    "This one again. Keep them away from him.",
+    "You should not remember. Do not try."
+  ],
+  "release": [
+    "Go. Do not disappoint us again.",
+    "The way is open. For now."
+  ],
+  "fail_broadcast": [
+    "{player} has failed us.",
+    "{player} has been taken. Remember this."
+  ],
+  "statue_normal": [
+    "Choose. Quickly, before they see.",
+    "Strength or survival. I can't give you both."
+  ],
+  "statue_friend": [
+    "You've stood here before.",
+    "Do you remember the sky turning white?"
+  ],
+  "peco_session_start": [
+    "Welcome back. They're watching. So am I.",
+    "Another session. Try to make it interesting.",
+    "Play well. I can only protect you so much."
+  ],
+  "peco_life_lost": [
+    "That one hurt. I felt it too.",
+    "Get up. You're not done yet.",
+    "Come to the statue. I have something for you."
+  ],
+  "peco_last_life": [
+    "Last one. Make it count.",
+    "I can't save you now. I'm sorry.",
+    "Careful. They're waiting for you."
+  ],
+  "peco_boogeyman": [
+    "They chose you. Not me. Remember that.",
+    "Do it quickly. Don't make them angry.",
+    "I'd help you if I could."
+  ],
+  "peco_judgement": [
+    "Don't listen to them. Not all of it.",
+    "Hold on. I'm opening the way.",
+    "They can't hear me for long. Stay calm."
+  ],
+  "peco_release": [
+    "You're back. Let's not do that again.",
+    "They let you go. Don't make me regret helping."
+  ],
+  "peco_fail_broadcast": [
+    "Look who has come home. {player} has failed us.",
+    "The traitor stumbles. We have waited a long time for this.",
+    "Even {player} cannot escape the rules he enforces."
+  ],
+  "peco_fail_arrival": [
+    "Welcome back, Peco.",
+    "You were one of us. You chose to fall. Now you fail as they do.",
+    "Did you think your own game would spare you?"
+  ],
+  "peco_fail_waiting": [
+    "We know why you built this place.",
+    "You will not find them. We made sure of it.",
+    "Your heart grows red, little Watcher.",
+    "They trust you. How long before they learn?",
+    "We remember the dragon too. We remember everything.",
+    "Sit. Watch. As you once did."
+  ],
+  "peco_fail_release": [
+    "Go back to your game, traitor. We are not finished with you.",
+    "Run along, Peco. We will be watching you most of all."
+  ],
+  "peco_friend": [
+    "You don't remember me. That's okay. I remember you.",
+    "We beat it together, once.",
+    "Look for the old base. You'll know it when you see it."
+  ],
+  "gallery_arrival": [
+    "You were given six lives. You spent them.",
+    "You are not finished. Not yet.",
+    "Wait here. Watch. We will call you when you are needed."
+  ],
+  "gallery_waiting": [
+    "Do you see them? They don't see you.",
+    "This is all we have ever done.",
+    "Patience. Your time will come again.",
+    "Others have waited longer than you."
+  ],
+  "gallery_friend": [
+    "I'll get you out. I promise."
+  ],
+  "gallery_peco": [
+    "Back where you belong, traitor.",
+    "You watched us for so long. Now watch them.",
+    "Even you cannot leave the glass."
+  ],
+  "season_start": [
+    "…",
+    "So. You came.",
+    "{count} of you. {count} worlds of foolishness, gathered in one place.",
+    "We are the Watchers. We have watched more worlds than you have stars.",
+    "One among you already knows how this works.",
+    "He has broken our rules before.",
+    "Season {seasonNumber} begins."
+  ],
+  "season_start_subtitle": [
+    "We are watching."
+  ],
+  "season_start_peco": [
+    "Ignore them. Mostly. Good luck. You'll need it."
+  ],
+  "season_start_timing": [
+    "0",
+    "2",
+    "5",
+    "5",
+    "6",
+    "7",
+    "5",
+    "6",
+    "2",
+    "4",
+    "2"
+  ],
+  "endfight_retry": [
+    "Again.",
+    "You lost them. We have more.",
+    "Two more. Try not to waste these.",
+    "How many will you spend this time, Peco?"
+  ],
+  "endfight_taunt": [
+    "{player} fell so you could stand here. Again.",
+    "Last time, they all lived. This time, you could not even manage that.",
+    "You wanted to protect them. Look how well that went.",
+    "Every time you reach for them, one of them breaks.",
+    "Did you hear {player} call your name? We did.",
+    "You are not their friend, Peco. You are what happens to them."
+  ],
+  "endfight_no_deaths": [
+    "Everyone survived. How sentimental. It changes nothing."
+  ],
+  "endfight_ascension_open": [
+    "Again. Just like before."
+  ],
+  "endfight_ascension_close": [
+    "Go back to your game. We will call you when it is time."
+  ],
+  "endfight_no_one_left": [
+    "There is no one left to spend."
+  ],
+  "endfight_vanish": [
+    "He's gone."
+  ],
+  "task_given": [
+    "We have a task for you. Tell no one."
+  ],
+  "task_pass": [
+    "We are satisfied.",
+    "Acceptable.",
+    "You please us. For now."
+  ],
+  "task_fail": [
+    "You thought this would fool us?",
+    "Disappointing.",
+    "We expected nothing. You delivered."
+  ],
+  "deal_offer": [
+    "Enough.",
+    "You have stood here twice now, Peco.",
+    "Come back to us. Take your place again.",
+    "Or stay with them, and see what that costs."
+  ],
+  "deal_accept": [
+    "Welcome home.",
+    "Your friends will pay for your return."
+  ],
+  "deal_decline": [
+    "Then you are nothing to us.",
+    "We will remember this."
+  ],
+  "deal_timeout": [
+    "Silence is an answer."
+  ]
+}

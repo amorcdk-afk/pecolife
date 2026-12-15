@@ -1,0 +1,167 @@
+{
+  "announce_watcher": "Tonight, we test you with…",
+  "announce_peco": "No. Not tonight. Mine instead.",
+  "no_gifts_peco": "I'm sorry. They took them.",
+  "cards": {
+    "blind_hour": {
+      "name": "The Blind Hour",
+      "flavour": "See as we see."
+    },
+    "borrowed_hearts": {
+      "name": "Borrowed Hearts",
+      "flavour": "Your hearts were only ever loaned."
+    },
+    "the_mark": {
+      "name": "The Mark",
+      "flavour": "We have marked one of you."
+    },
+    "glass_rain": {
+      "name": "Glass Rain",
+      "flavour": "We wish to look closer."
+    },
+    "no_gifts": {
+      "name": "No Gifts",
+      "flavour": "The traitor's toys are confiscated."
+    },
+    "double_boogeyman": {
+      "name": "Double Boogeyman",
+      "flavour": "We are hungry tonight."
+    },
+    "peco_mercy": {
+      "name": "Peco's Mercy",
+      "flavour": "Just this once."
+    },
+    "open_hands": {
+      "name": "Open Hands",
+      "flavour": "Take what you need."
+    },
+    "second_chance": {
+      "name": "Second Chance",
+      "flavour": "They don't need to know."
+    },
+    "peco_trade": {
+      "name": "Peco's Trade",
+      "flavour": "Share. Carefully."
+    },
+    "size_shift": {
+      "name": "Size Shift",
+      "flavour": "Let us see you differently."
+    },
+    "low_gravity": {
+      "name": "Low Gravity",
+      "flavour": "The world grows light."
+    },
+    "swap": {
+      "name": "Swap",
+      "flavour": "Who stands where?"
+    },
+    "blood_hunger": {
+      "name": "Blood Hunger",
+      "flavour": "Feed on each other."
+    },
+    "mob_surge": {
+      "name": "Mob Surge",
+      "flavour": "Our creatures stir."
+    },
+    "return_to_end": {
+      "name": "Return to the End",
+      "flavour": "Show them where it began, Peco."
+    },
+    "capped": {
+      "name": "Capped",
+      "flavour": "Every step is counted."
+    },
+    "watchers_hand": {
+      "name": "The Watchers' Hand",
+      "flavour": "One is never enough."
+    },
+    "the_wind": {
+      "name": "The Wind",
+      "flavour": "Something is breathing on your world."
+    },
+    "the_herd": {
+      "name": "The Herd",
+      "flavour": "We counted them. Now you will."
+    },
+    "cartoon_logic": {
+      "name": "Cartoon Logic",
+      "flavour": "We are bored. Entertain us."
+    },
+    "the_fog": {
+      "name": "The Fog",
+      "flavour": "Breathe deeply."
+    },
+    "all_wildcards": {
+      "name": "Every Wildcard",
+      "flavour": "All of it. At once."
+    },
+    "infection": {
+      "name": "Infection",
+      "flavour": "Something lives in the stone."
+    },
+    "peco_wildcards": {
+      "name": "All of Peco's Cards",
+      "flavour": "Mercy, open hands, a second chance and a trade. All at once."
+    },
+    "the_patient_ones": {
+      "name": "The Patient Ones",
+      "flavour": "We are patient. So are they."
+    }
+  },
+  "watchers_hand_another": "Another.",
+  "settings": {
+    "capped": {
+      "jumps": 300,
+      "sprint_minutes": 8,
+      "walk_minutes": 25,
+      "breaks": 400,
+      "places": 400,
+      "warn_percents": [
+        25,
+        10
+      ]
+    },
+    "the_fog": {
+      "start_y": 0,
+      "max_y": 80,
+      "gone_y": -64,
+      "peak_at": 0.5,
+      "hold_until": 0.75,
+      "fallback_session_minutes": 120,
+      "poison_every_ticks": 40,
+      "poison_duration_ticks": 80
+    },
+    "infection": {
+      "chance_percent": 4
+    }
+  },
+  "announce_return_to_end": "Tonight, the traitor goes home. And he does not go alone.",
+  "return_arrival": [
+    "Remember this place?",
+    "This is where we found you.",
+    "Fight it again. Let us see what you have become."
+  ],
+  "return_peco": "Stay close to me. I've done this before.",
+  "return_dragon": "Again. Just like before. Interesting…",
+  "return_friend": "Careful, Peco. Some things should stay forgotten.",
+  "deal_next_accepted": "He chose us. You will feel it.",
+  "deal_next_declined_peco": "I said no to them. This one's on me.",
+  "deal_offer": [
+    "Enough.",
+    "You have stood here twice now, Peco.",
+    "Come back to us. Take your place again.",
+    "Or stay with them, and see what that costs."
+  ],
+  "deal_accept": [
+    "Welcome home.",
+    "Your friends will pay for your return."
+  ],
+  "deal_decline": [
+    "Then you are nothing to us.",
+    "We will remember this."
+  ],
+  "deal_timeout": "Silence is an answer.",
+  "snail_start_whisper": "Yours is coming. It has all the time in the world.",
+  "snail_found_you": "It found you again.",
+  "snail_end": "They will remember your scent."
+}

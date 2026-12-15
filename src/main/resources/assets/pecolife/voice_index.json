@@ -1,0 +1,1632 @@
+[
+{
+"sound": "voice.watchers.arrival_1",
+"pattern": "youweregivenataskyoufailedit",
+"literal": 28
+},
+{
+"sound": "voice.watchers.arrival_2",
+"pattern": "didyouthinkwewouldnotnotice",
+"literal": 27
+},
+{
+"sound": "voice.watchers.arrival_3",
+"pattern": "yourgiftswereneveryourstokeep",
+"literal": 29
+},
+{
+"sound": "voice.watchers.waiting_1",
+"pattern": "wearealwayswatching",
+"literal": 19
+},
+{
+"sound": "voice.watchers.waiting_2",
+"pattern": "theonewhorunsyourgamewasoneofusaskhimwhyhefell",
+"literal": 46
+},
+{
+"sound": "voice.watchers.waiting_3",
+"pattern": "helooksforsomethingheredonothelphimfindit",
+"literal": 41
+},
+{
+"sound": "voice.watchers.waiting_4",
+"pattern": "everylifeyoulosereturnstous",
+"literal": 27
+},
+{
+"sound": "voice.watchers.waiting_5",
+"pattern": "howmanylivesdoyouhaveleftweknow",
+"literal": 31
+},
+{
+"sound": "voice.watchers.waiting_friend_1",
+"pattern": "thisoneagainkeepthemawayfromhim",
+"literal": 31
+},
+{
+"sound": "voice.watchers.waiting_friend_2",
+"pattern": "youshouldnotrememberdonottry",
+"literal": 28
+},
+{
+"sound": "voice.watchers.release_1",
+"pattern": "godonotdisappointusagain",
+"literal": 24
+},
+{
+"sound": "voice.watchers.release_2",
+"pattern": "thewayisopenfornow",
+"literal": 18
+},
+{
+"sound": "voice.watchers.fail_broadcast_1",
+"pattern": ".+?hasfailedus",
+"literal": 11
+},
+{
+"sound": "voice.watchers.fail_broadcast_2",
+"pattern": ".+?hasbeentakenrememberthis",
+"literal": 24
+},
+{
+"sound": "voice.watchers.statue_normal_1",
+"pattern": "choosequicklybeforetheysee",
+"literal": 26
+},
+{
+"sound": "voice.watchers.statue_normal_2",
+"pattern": "strengthorsurvivalicantgiveyouboth",
+"literal": 34
+},
+{
+"sound": "voice.watchers.statue_friend_1",
+"pattern": "youvestoodherebefore",
+"literal": 20
+},
+{
+"sound": "voice.watchers.statue_friend_2",
+"pattern": "doyouremembertheskyturningwhite",
+"literal": 31
+},
+{
+"sound": "voice.peco.peco_session_start_1",
+"pattern": "welcomebacktheyrewatchingsoami",
+"literal": 30
+},
+{
+"sound": "voice.peco.peco_session_start_2",
+"pattern": "anothersessiontrytomakeitinteresting",
+"literal": 36
+},
+{
+"sound": "voice.peco.peco_session_start_3",
+"pattern": "playwellicanonlyprotectyousomuch",
+"literal": 32
+},
+{
+"sound": "voice.peco.peco_life_lost_1",
+"pattern": "thatonehurtifeltittoo",
+"literal": 21
+},
+{
+"sound": "voice.peco.peco_life_lost_2",
+"pattern": "getupyourenotdoneyet",
+"literal": 20
+},
+{
+"sound": "voice.peco.peco_life_lost_3",
+"pattern": "cometothestatueihavesomethingforyou",
+"literal": 35
+},
+{
+"sound": "voice.peco.peco_last_life_1",
+"pattern": "lastonemakeitcount",
+"literal": 18
+},
+{
+"sound": "voice.peco.peco_last_life_2",
+"pattern": "icantsaveyounowimsorry",
+"literal": 22
+},
+{
+"sound": "voice.peco.peco_last_life_3",
+"pattern": "carefultheyrewaitingforyou",
+"literal": 26
+},
+{
+"sound": "voice.peco.peco_boogeyman_1",
+"pattern": "theychoseyounotmerememberthat",
+"literal": 29
+},
+{
+"sound": "voice.peco.peco_boogeyman_2",
+"pattern": "doitquicklydontmakethemangry",
+"literal": 28
+},
+{
+"sound": "voice.peco.peco_boogeyman_3",
+"pattern": "idhelpyouificould",
+"literal": 17
+},
+{
+"sound": "voice.peco.peco_judgement_1",
+"pattern": "dontlistentothemnotallofit",
+"literal": 26
+},
+{
+"sound": "voice.peco.peco_judgement_2",
+"pattern": "holdonimopeningtheway",
+"literal": 21
+},
+{
+"sound": "voice.peco.peco_judgement_3",
+"pattern": "theycanthearmeforlongstaycalm",
+"literal": 29
+},
+{
+"sound": "voice.peco.peco_release_1",
+"pattern": "yourebackletsnotdothatagain",
+"literal": 27
+},
+{
+"sound": "voice.peco.peco_release_2",
+"pattern": "theyletyougodontmakemeregrethelping",
+"literal": 35
+},
+{
+"sound": "voice.watchers.peco_fail_broadcast_1",
+"pattern": "lookwhohascomehome.+?hasfailedus",
+"literal": 29
+},
+{
+"sound": "voice.watchers.peco_fail_broadcast_2",
+"pattern": "thetraitorstumbleswehavewaitedalongtimeforthis",
+"literal": 46
+},
+{
+"sound": "voice.watchers.peco_fail_broadcast_3",
+"pattern": "even.+?cannotescapetherulesheenforces",
+"literal": 34
+},
+{
+"sound": "voice.watchers.peco_fail_arrival_1",
+"pattern": "welcomebackpeco",
+"literal": 15
+},
+{
+"sound": "voice.watchers.peco_fail_arrival_2",
+"pattern": "youwereoneofusyouchosetofallnowyoufailastheydo",
+"literal": 46
+},
+{
+"sound": "voice.watchers.peco_fail_arrival_3",
+"pattern": "didyouthinkyourowngamewouldspareyou",
+"literal": 35
+},
+{
+"sound": "voice.watchers.peco_fail_waiting_1",
+"pattern": "weknowwhyyoubuiltthisplace",
+"literal": 26
+},
+{
+"sound": "voice.watchers.peco_fail_waiting_2",
+"pattern": "youwillnotfindthemwemadesureofit",
+"literal": 32
+},
+{
+"sound": "voice.watchers.peco_fail_waiting_3",
+"pattern": "yourheartgrowsredlittlewatcher",
+"literal": 30
+},
+{
+"sound": "voice.watchers.peco_fail_waiting_4",
+"pattern": "theytrustyouhowlongbeforetheylearn",
+"literal": 34
+},
+{
+"sound": "voice.watchers.peco_fail_waiting_5",
+"pattern": "werememberthedragontooweremembereverything",
+"literal": 42
+},
+{
+"sound": "voice.watchers.peco_fail_waiting_6",
+"pattern": "sitwatchasyouoncedid",
+"literal": 20
+},
+{
+"sound": "voice.watchers.peco_fail_release_1",
+"pattern": "gobacktoyourgametraitorwearenotfinishedwithyou",
+"literal": 46
+},
+{
+"sound": "voice.watchers.peco_fail_release_2",
+"pattern": "runalongpecowewillbewatchingyoumostofall",
+"literal": 40
+},
+{
+"sound": "voice.peco.peco_friend_1",
+"pattern": "youdontremembermethatsokayirememberyou",
+"literal": 38
+},
+{
+"sound": "voice.peco.peco_friend_2",
+"pattern": "webeatittogetheronce",
+"literal": 20
+},
+{
+"sound": "voice.peco.peco_friend_3",
+"pattern": "lookfortheoldbaseyoullknowitwhenyouseeit",
+"literal": 40
+},
+{
+"sound": "voice.watchers.gallery_arrival_1",
+"pattern": "youweregivensixlivesyouspentthem",
+"literal": 32
+},
+{
+"sound": "voice.watchers.gallery_arrival_2",
+"pattern": "youarenotfinishednotyet",
+"literal": 23
+},
+{
+"sound": "voice.watchers.gallery_arrival_3",
+"pattern": "waitherewatchwewillcallyouwhenyouareneeded",
+"literal": 42
+},
+{
+"sound": "voice.watchers.gallery_waiting_1",
+"pattern": "doyouseethemtheydontseeyou",
+"literal": 26
+},
+{
+"sound": "voice.watchers.gallery_waiting_2",
+"pattern": "thisisallwehaveeverdone",
+"literal": 23
+},
+{
+"sound": "voice.watchers.gallery_waiting_3",
+"pattern": "patienceyourtimewillcomeagain",
+"literal": 29
+},
+{
+"sound": "voice.watchers.gallery_waiting_4",
+"pattern": "othershavewaitedlongerthanyou",
+"literal": 29
+},
+{
+"sound": "voice.watchers.gallery_friend_1",
+"pattern": "illgetyououtipromise",
+"literal": 20
+},
+{
+"sound": "voice.watchers.gallery_peco_1",
+"pattern": "backwhereyoubelongtraitor",
+"literal": 25
+},
+{
+"sound": "voice.watchers.gallery_peco_2",
+"pattern": "youwatchedusforsolongnowwatchthem",
+"literal": 33
+},
+{
+"sound": "voice.watchers.gallery_peco_3",
+"pattern": "evenyoucannotleavetheglass",
+"literal": 26
+},
+{
+"sound": "voice.watchers.season_start_2",
+"pattern": "soyoucame",
+"literal": 9
+},
+{
+"sound": "voice.watchers.season_start_3",
+"pattern": ".+?ofyou.+?worldsoffoolishnessgatheredinoneplace",
+"literal": 42
+},
+{
+"sound": "voice.watchers.season_start_4",
+"pattern": "wearethewatcherswehavewatchedmoreworldsthanyouhavestars",
+"literal": 55
+},
+{
+"sound": "voice.watchers.season_start_5",
+"pattern": "oneamongyoualreadyknowshowthisworks",
+"literal": 35
+},
+{
+"sound": "voice.watchers.season_start_6",
+"pattern": "hehasbrokenourrulesbefore",
+"literal": 25
+},
+{
+"sound": "voice.watchers.season_start_7",
+"pattern": "season.+?begins",
+"literal": 12
+},
+{
+"sound": "voice.watchers.season_start_subtitle_1",
+"pattern": "wearewatching",
+"literal": 13
+},
+{
+"sound": "voice.peco.season_start_peco_1",
+"pattern": "ignorethemmostlygoodluckyoullneedit",
+"literal": 35
+},
+{
+"sound": "voice.watchers.endfight_retry_1",
+"pattern": "again",
+"literal": 5
+},
+{
+"sound": "voice.watchers.endfight_retry_2",
+"pattern": "youlostthemwehavemore",
+"literal": 21
+},
+{
+"sound": "voice.watchers.endfight_retry_3",
+"pattern": "twomoretrynottowastethese",
+"literal": 25
+},
+{
+"sound": "voice.watchers.endfight_retry_4",
+"pattern": "howmanywillyouspendthistimepeco",
+"literal": 31
+},
+{
+"sound": "voice.watchers.endfight_taunt_1",
+"pattern": ".+?fellsoyoucouldstandhereagain",
+"literal": 28
+},
+{
+"sound": "voice.watchers.endfight_taunt_2",
+"pattern": "lasttimetheyalllivedthistimeyoucouldnotevenmanagethat",
+"literal": 53
+},
+{
+"sound": "voice.watchers.endfight_taunt_3",
+"pattern": "youwantedtoprotectthemlookhowwellthatwent",
+"literal": 41
+},
+{
+"sound": "voice.watchers.endfight_taunt_4",
+"pattern": "everytimeyoureachforthemoneofthembreaks",
+"literal": 39
+},
+{
+"sound": "voice.watchers.endfight_taunt_5",
+"pattern": "didyouhear.+?callyournamewedid",
+"literal": 27
+},
+{
+"sound": "voice.watchers.endfight_taunt_6",
+"pattern": "youarenottheirfriendpecoyouarewhathappenstothem",
+"literal": 47
+},
+{
+"sound": "voice.watchers.endfight_no_deaths_1",
+"pattern": "everyonesurvivedhowsentimentalitchangesnothing",
+"literal": 46
+},
+{
+"sound": "voice.watchers.endfight_ascension_open_1",
+"pattern": "againjustlikebefore",
+"literal": 19
+},
+{
+"sound": "voice.watchers.endfight_ascension_close_1",
+"pattern": "gobacktoyourgamewewillcallyouwhenitistime",
+"literal": 41
+},
+{
+"sound": "voice.watchers.endfight_no_one_left_1",
+"pattern": "thereisnoonelefttospend",
+"literal": 23
+},
+{
+"sound": "voice.watchers.endfight_vanish_1",
+"pattern": "hesgone",
+"literal": 7
+},
+{
+"sound": "voice.watchers.task_given_1",
+"pattern": "wehaveataskforyoutellnoone",
+"literal": 26
+},
+{
+"sound": "voice.watchers.task_pass_1",
+"pattern": "wearesatisfied",
+"literal": 14
+},
+{
+"sound": "voice.watchers.task_pass_2",
+"pattern": "acceptable",
+"literal": 10
+},
+{
+"sound": "voice.watchers.task_pass_3",
+"pattern": "youpleaseusfornow",
+"literal": 17
+},
+{
+"sound": "voice.watchers.task_fail_1",
+"pattern": "youthoughtthiswouldfoolus",
+"literal": 25
+},
+{
+"sound": "voice.watchers.task_fail_2",
+"pattern": "disappointing",
+"literal": 13
+},
+{
+"sound": "voice.watchers.task_fail_3",
+"pattern": "weexpectednothingyoudelivered",
+"literal": 29
+},
+{
+"sound": "voice.watchers.deal_offer_1",
+"pattern": "enough",
+"literal": 6
+},
+{
+"sound": "voice.watchers.deal_offer_2",
+"pattern": "youhavestoodheretwicenowpeco",
+"literal": 28
+},
+{
+"sound": "voice.watchers.deal_offer_3",
+"pattern": "comebacktoustakeyourplaceagain",
+"literal": 30
+},
+{
+"sound": "voice.watchers.deal_offer_4",
+"pattern": "orstaywiththemandseewhatthatcosts",
+"literal": 33
+},
+{
+"sound": "voice.watchers.deal_accept_1",
+"pattern": "welcomehome",
+"literal": 11
+},
+{
+"sound": "voice.watchers.deal_accept_2",
+"pattern": "yourfriendswillpayforyourreturn",
+"literal": 31
+},
+{
+"sound": "voice.watchers.deal_decline_1",
+"pattern": "thenyouarenothingtous",
+"literal": 21
+},
+{
+"sound": "voice.watchers.deal_decline_2",
+"pattern": "wewillrememberthis",
+"literal": 18
+},
+{
+"sound": "voice.watchers.deal_timeout_1",
+"pattern": "silenceisananswer",
+"literal": 17
+},
+{
+"sound": "voice.peco.no_gifts_peco_1",
+"pattern": "imsorrytheytookthem",
+"literal": 19
+},
+{
+"sound": "voice.peco.announce_peco_1",
+"pattern": "nonottonightmineinstead",
+"literal": 23
+},
+{
+"sound": "voice.peco.deal_next_declined_peco_1",
+"pattern": "isaidnotothemthisonesonme",
+"literal": 25
+},
+{
+"sound": "voice.peco.return_peco_1",
+"pattern": "stayclosetomeivedonethisbefore",
+"literal": 30
+},
+{
+"sound": "voice.watchers.announce_watcher_1",
+"pattern": "tonightwetestyouwith",
+"literal": 20
+},
+{
+"sound": "voice.watchers.watchers_hand_another_1",
+"pattern": "another",
+"literal": 7
+},
+{
+"sound": "voice.watchers.announce_return_to_end_1",
+"pattern": "tonightthetraitorgoeshomeandhedoesnotgoalone",
+"literal": 44
+},
+{
+"sound": "voice.watchers.return_dragon_1",
+"pattern": "againjustlikebeforeinteresting",
+"literal": 30
+},
+{
+"sound": "voice.watchers.return_friend_1",
+"pattern": "carefulpecosomethingsshouldstayforgotten",
+"literal": 40
+},
+{
+"sound": "voice.watchers.deal_next_accepted_1",
+"pattern": "hechoseusyouwillfeelit",
+"literal": 22
+},
+{
+"sound": "voice.watchers.return_arrival_1",
+"pattern": "rememberthisplace",
+"literal": 17
+},
+{
+"sound": "voice.watchers.return_arrival_2",
+"pattern": "thisiswherewefoundyou",
+"literal": 21
+},
+{
+"sound": "voice.watchers.return_arrival_3",
+"pattern": "fightitagainletusseewhatyouhavebecome",
+"literal": 37
+},
+{
+"sound": "voice.watchers.card_blind_hour_name",
+"pattern": "theblindhour",
+"literal": 12
+},
+{
+"sound": "voice.watchers.card_blind_hour_flavour",
+"pattern": "seeaswesee",
+"literal": 10
+},
+{
+"sound": "voice.watchers.card_borrowed_hearts_name",
+"pattern": "borrowedhearts",
+"literal": 14
+},
+{
+"sound": "voice.watchers.card_borrowed_hearts_flavour",
+"pattern": "yourheartswereonlyeverloaned",
+"literal": 28
+},
+{
+"sound": "voice.watchers.card_the_mark_name",
+"pattern": "themark",
+"literal": 7
+},
+{
+"sound": "voice.watchers.card_the_mark_flavour",
+"pattern": "wehavemarkedoneofyou",
+"literal": 20
+},
+{
+"sound": "voice.watchers.card_glass_rain_name",
+"pattern": "glassrain",
+"literal": 9
+},
+{
+"sound": "voice.watchers.card_glass_rain_flavour",
+"pattern": "wewishtolookcloser",
+"literal": 18
+},
+{
+"sound": "voice.watchers.card_no_gifts_name",
+"pattern": "nogifts",
+"literal": 7
+},
+{
+"sound": "voice.watchers.card_no_gifts_flavour",
+"pattern": "thetraitorstoysareconfiscated",
+"literal": 29
+},
+{
+"sound": "voice.watchers.card_double_boogeyman_name",
+"pattern": "doubleboogeyman",
+"literal": 15
+},
+{
+"sound": "voice.watchers.card_double_boogeyman_flavour",
+"pattern": "wearehungrytonight",
+"literal": 18
+},
+{
+"sound": "voice.peco.card_peco_mercy_name",
+"pattern": "pecosmercy",
+"literal": 10
+},
+{
+"sound": "voice.peco.card_peco_mercy_flavour",
+"pattern": "justthisonce",
+"literal": 12
+},
+{
+"sound": "voice.peco.card_open_hands_name",
+"pattern": "openhands",
+"literal": 9
+},
+{
+"sound": "voice.peco.card_open_hands_flavour",
+"pattern": "takewhatyouneed",
+"literal": 15
+},
+{
+"sound": "voice.peco.card_second_chance_name",
+"pattern": "secondchance",
+"literal": 12
+},
+{
+"sound": "voice.peco.card_second_chance_flavour",
+"pattern": "theydontneedtoknow",
+"literal": 18
+},
+{
+"sound": "voice.peco.card_peco_trade_name",
+"pattern": "pecostrade",
+"literal": 10
+},
+{
+"sound": "voice.peco.card_peco_trade_flavour",
+"pattern": "sharecarefully",
+"literal": 14
+},
+{
+"sound": "voice.watchers.card_size_shift_name",
+"pattern": "sizeshift",
+"literal": 9
+},
+{
+"sound": "voice.watchers.card_size_shift_flavour",
+"pattern": "letusseeyoudifferently",
+"literal": 22
+},
+{
+"sound": "voice.watchers.card_low_gravity_name",
+"pattern": "lowgravity",
+"literal": 10
+},
+{
+"sound": "voice.watchers.card_low_gravity_flavour",
+"pattern": "theworldgrowslight",
+"literal": 18
+},
+{
+"sound": "voice.watchers.card_swap_name",
+"pattern": "swap",
+"literal": 4
+},
+{
+"sound": "voice.watchers.card_swap_flavour",
+"pattern": "whostandswhere",
+"literal": 14
+},
+{
+"sound": "voice.watchers.card_blood_hunger_name",
+"pattern": "bloodhunger",
+"literal": 11
+},
+{
+"sound": "voice.watchers.card_blood_hunger_flavour",
+"pattern": "feedoneachother",
+"literal": 15
+},
+{
+"sound": "voice.watchers.card_mob_surge_name",
+"pattern": "mobsurge",
+"literal": 8
+},
+{
+"sound": "voice.watchers.card_mob_surge_flavour",
+"pattern": "ourcreaturesstir",
+"literal": 16
+},
+{
+"sound": "voice.watchers.card_return_to_end_name",
+"pattern": "returntotheend",
+"literal": 14
+},
+{
+"sound": "voice.watchers.card_return_to_end_flavour",
+"pattern": "showthemwhereitbeganpeco",
+"literal": 24
+},
+{
+"sound": "voice.watchers.card_capped_name",
+"pattern": "capped",
+"literal": 6
+},
+{
+"sound": "voice.watchers.card_capped_flavour",
+"pattern": "everystepiscounted",
+"literal": 18
+},
+{
+"sound": "voice.watchers.card_watchers_hand_name",
+"pattern": "thewatchershand",
+"literal": 15
+},
+{
+"sound": "voice.watchers.card_watchers_hand_flavour",
+"pattern": "oneisneverenough",
+"literal": 16
+},
+{
+"sound": "voice.watchers.card_the_wind_name",
+"pattern": "thewind",
+"literal": 7
+},
+{
+"sound": "voice.watchers.card_the_wind_flavour",
+"pattern": "somethingisbreathingonyourworld",
+"literal": 31
+},
+{
+"sound": "voice.watchers.card_the_herd_name",
+"pattern": "theherd",
+"literal": 7
+},
+{
+"sound": "voice.watchers.card_the_herd_flavour",
+"pattern": "wecountedthemnowyouwill",
+"literal": 23
+},
+{
+"sound": "voice.watchers.card_cartoon_logic_name",
+"pattern": "cartoonlogic",
+"literal": 12
+},
+{
+"sound": "voice.watchers.card_cartoon_logic_flavour",
+"pattern": "weareboredentertainus",
+"literal": 21
+},
+{
+"sound": "voice.watchers.card_the_fog_name",
+"pattern": "thefog",
+"literal": 6
+},
+{
+"sound": "voice.watchers.card_the_fog_flavour",
+"pattern": "breathedeeply",
+"literal": 13
+},
+{
+"sound": "voice.watchers.card_all_wildcards_name",
+"pattern": "everywildcard",
+"literal": 13
+},
+{
+"sound": "voice.watchers.card_all_wildcards_flavour",
+"pattern": "allofitatonce",
+"literal": 13
+},
+{
+"sound": "voice.watchers.card_infection_name",
+"pattern": "infection",
+"literal": 9
+},
+{
+"sound": "voice.watchers.card_infection_flavour",
+"pattern": "somethinglivesinthestone",
+"literal": 24
+},
+{
+"sound": "voice.peco.card_peco_wildcards_name",
+"pattern": "allofpecoscards",
+"literal": 15
+},
+{
+"sound": "voice.peco.card_peco_wildcards_flavour",
+"pattern": "mercyopenhandsasecondchanceandatradeallatonce",
+"literal": 45
+},
+{
+"sound": "voice.watchers.task_eye_of_beginning_text",
+"pattern": "bringustheeyethatleadstowhereitallbegan",
+"literal": 39
+},
+{
+"sound": "voice.watchers.task_eye_of_beginning_reveal",
+"pattern": "hefollowedtheeyesoncetoo",
+"literal": 24
+},
+{
+"sound": "voice.watchers.task_tears_text",
+"pattern": "bringus4tearsoftheworld",
+"literal": 23
+},
+{
+"sound": "voice.watchers.task_tears_reveal",
+"pattern": "eventhestoneremembers",
+"literal": 21
+},
+{
+"sound": "voice.watchers.task_glass_text",
+"pattern": "bringuswindowstowatchthrough",
+"literal": 28
+},
+{
+"sound": "voice.watchers.task_glass_reveal",
+"pattern": "everywindowisaneye",
+"literal": 18
+},
+{
+"sound": "voice.watchers.task_candles_text",
+"pattern": "bringuslightforthosewhoaregone",
+"literal": 30
+},
+{
+"sound": "voice.watchers.task_candles_reveal",
+"pattern": "someoneusedtolighttheseeverynight",
+"literal": 33
+},
+{
+"sound": "voice.watchers.task_spyglass_text",
+"pattern": "bringussomethingthatseesfar",
+"literal": 27
+},
+{
+"sound": "voice.watchers.task_spyglass_reveal",
+"pattern": "wewatchnowsocanyou",
+"literal": 18
+},
+{
+"sound": "voice.watchers.task_shards_text",
+"pattern": "bringusthecrystalstheyusedtocollect",
+"literal": 35
+},
+{
+"sound": "voice.watchers.task_shards_reveal",
+"pattern": "hekeptonehestillhasit",
+"literal": 21
+},
+{
+"sound": "voice.watchers.task_torches_text",
+"pattern": "lightthewayback",
+"literal": 15
+},
+{
+"sound": "voice.watchers.task_torches_reveal",
+"pattern": "helitapathhomeonceithasgonedark",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_bread_text",
+"pattern": "bringfoodforalongjourney",
+"literal": 24
+},
+{
+"sound": "voice.watchers.task_bread_reveal",
+"pattern": "theypackedbreadforthewalktotheendhestillremembersthesmell",
+"literal": 57
+},
+{
+"sound": "voice.watchers.task_cobble_text",
+"pattern": "bringusstonetobuildabridgetothedragonsisland",
+"literal": 44
+},
+{
+"sound": "voice.watchers.task_cobble_reveal",
+"pattern": "theypillareduptoreachthecrystalshewasthescaredone",
+"literal": 49
+},
+{
+"sound": "voice.watchers.task_water_text",
+"pattern": "bringuswhatbreaksafall",
+"literal": 22
+},
+{
+"sound": "voice.watchers.task_water_reveal",
+"pattern": "hefellfromthedragonstowerwatersavedhimthattime",
+"literal": 46
+},
+{
+"sound": "voice.watchers.task_compass_text",
+"pattern": "bringussomethingthatpointshome",
+"literal": 30
+},
+{
+"sound": "voice.watchers.task_compass_reveal",
+"pattern": "theircompassesallpointedthesamewayhisdoesntanymore",
+"literal": 50
+},
+{
+"sound": "voice.watchers.task_bed_text",
+"pattern": "bringussomewheretorest",
+"literal": 22
+},
+{
+"sound": "voice.watchers.task_bed_reveal",
+"pattern": "oneofthemtriedtosleepintheendtheylaughedaboutitfordays",
+"literal": 54
+},
+{
+"sound": "voice.watchers.task_bottles_text",
+"pattern": "bringusemptyvessels",
+"literal": 19
+},
+{
+"sound": "voice.watchers.task_bottles_reveal",
+"pattern": "theyfilledbottleswiththedragonsbreathjusttosaytheyhad",
+"literal": 53
+},
+{
+"sound": "voice.watchers.task_snowballs_text",
+"pattern": "bringussomethingtothrow",
+"literal": 23
+},
+{
+"sound": "voice.watchers.task_snowballs_reveal",
+"pattern": "theythrewtheseatendermenitwasaterribleideaitwasworthit",
+"literal": 54
+},
+{
+"sound": "voice.watchers.task_banner_text",
+"pattern": "bringaflagforaworldyoullleavebehind",
+"literal": 35
+},
+{
+"sound": "voice.watchers.task_banner_reveal",
+"pattern": "theyplantedoneattheirbaseitsstillthere",
+"literal": 38
+},
+{
+"sound": "voice.watchers.task_apples_text",
+"pattern": "bringusfruittoshare",
+"literal": 19
+},
+{
+"sound": "voice.watchers.task_apples_reveal",
+"pattern": "theysharedapplesonthewayhealwaystookthelastone",
+"literal": 46
+},
+{
+"sound": "voice.watchers.task_iron_sword_text",
+"pattern": "bringusabladeliketheirs",
+"literal": 23
+},
+{
+"sound": "voice.watchers.task_iron_sword_reveal",
+"pattern": "fourbladeswentintotheendthreecamebackout",
+"literal": 40
+},
+{
+"sound": "voice.watchers.task_shield_text",
+"pattern": "bringussomethingtoholdtheline",
+"literal": 29
+},
+{
+"sound": "voice.watchers.task_shield_reveal",
+"pattern": "heheldthelinewhiletheyclimbed",
+"literal": 29
+},
+{
+"sound": "voice.watchers.task_dandelions_text",
+"pattern": "bringussomethingthatgrowsinsunlight",
+"literal": 35
+},
+{
+"sound": "voice.watchers.task_dandelions_reveal",
+"pattern": "thereisnosunwherewearehemissesit",
+"literal": 32
+},
+{
+"sound": "voice.watchers.task_lead_text",
+"pattern": "bringussomethingthatholdson",
+"literal": 27
+},
+{
+"sound": "voice.watchers.task_lead_reveal",
+"pattern": "theytiedtheirpetsupbeforetheyleftsomeonenevercamebackfortheirs",
+"literal": 62
+},
+{
+"sound": "voice.watchers.task_painting_text",
+"pattern": "bringusapicture",
+"literal": 15
+},
+{
+"sound": "voice.watchers.task_painting_reveal",
+"pattern": "hetriestoremembertheirfacesitgetsharder",
+"literal": 39
+},
+{
+"sound": "voice.watchers.task_book_text",
+"pattern": "bringusemptypages",
+"literal": 17
+},
+{
+"sound": "voice.watchers.task_book_reveal",
+"pattern": "hehaswritteneverythingdownheisrunningoutofpages",
+"literal": 47
+},
+{
+"sound": "voice.watchers.task_oak_logs_text",
+"pattern": "bringwoodforahome",
+"literal": 17
+},
+{
+"sound": "voice.watchers.task_oak_logs_reveal",
+"pattern": "theirfirsthousewasoakitburneddowntheybuiltanother",
+"literal": 49
+},
+{
+"sound": "voice.watchers.task_lantern_text",
+"pattern": "bringusalightthatdoesntgoout",
+"literal": 28
+},
+{
+"sound": "voice.watchers.task_lantern_reveal",
+"pattern": "inthegallerynothingburnsnothingchanges",
+"literal": 38
+},
+{
+"sound": "voice.watchers.task_bell_text",
+"pattern": "bringussomethingthatcallssomeonehome",
+"literal": 36
+},
+{
+"sound": "voice.watchers.task_bell_reveal",
+"pattern": "theyrangabellwhensomeonecamehomenooneringsitforhim",
+"literal": 50
+},
+{
+"sound": "voice.watchers.task_boat_text",
+"pattern": "bringusawayacrossthewater",
+"literal": 25
+},
+{
+"sound": "voice.watchers.task_boat_reveal",
+"pattern": "theysailedtothestrongholdhesteeredbadly",
+"literal": 39
+},
+{
+"sound": "voice.watchers.task_feathers_text",
+"pattern": "bringussomethinglight",
+"literal": 21
+},
+{
+"sound": "voice.watchers.task_feathers_reveal",
+"pattern": "whenthedragonfellhefeltlightthenherose",
+"literal": 38
+},
+{
+"sound": "voice.watchers.task_pearls_text",
+"pattern": "bringustheheartsofthedragonschildren",
+"literal": 36
+},
+{
+"sound": "voice.watchers.task_pearls_reveal",
+"pattern": "thedragonhadmanychildrenfewrememberit",
+"literal": 37
+},
+{
+"sound": "voice.watchers.task_name_text",
+"pattern": "bringusthenameoftheonewhofellinyourownhand",
+"literal": 42
+},
+{
+"sound": "voice.watchers.task_name_reveal",
+"pattern": "soyouveheardofhim",
+"literal": 17
+},
+{
+"sound": "voice.watchers.task_soul_light_text",
+"pattern": "bringusthelightofwatchedsouls",
+"literal": 29
+},
+{
+"sound": "voice.watchers.task_soul_light_reveal",
+"pattern": "soulsburnbluewhentheyarewatched",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_the_way_text",
+"pattern": "bringusthestonethatopenstheway",
+"literal": 30
+},
+{
+"sound": "voice.watchers.task_the_way_reveal",
+"pattern": "thisishowtheyreachedthedragonallofthemtogether",
+"literal": 46
+},
+{
+"sound": "voice.watchers.task_golden_apple_text",
+"pattern": "bringusthegifthenevergottogive",
+"literal": 30
+},
+{
+"sound": "voice.watchers.task_golden_apple_reveal",
+"pattern": "hesavedoneforafriendtheyneverateit",
+"literal": 34
+},
+{
+"sound": "voice.watchers.task_recovery_text",
+"pattern": "bringusacompassthatrememberswhereyoufell",
+"literal": 40
+},
+{
+"sound": "voice.watchers.task_recovery_reveal",
+"pattern": "hewisheshehadonetofindhiswayback",
+"literal": 32
+},
+{
+"sound": "voice.watchers.task_end_stone_text",
+"pattern": "bringusapieceofthedragonsisland",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_end_stone_reveal",
+"pattern": "hewillgobackandhewillnotgoalone",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_glass_bottle_fog_text",
+"pattern": "bringussomethingtoholdyourbreathin",
+"literal": 34
+},
+{
+"sound": "voice.watchers.task_glass_bottle_fog_reveal",
+"pattern": "onedaytheairitselfwillriseagainstyou",
+"literal": 36
+},
+{
+"sound": "voice.watchers.task_glass_rain_text",
+"pattern": "bringusglassandwewilllookcloser",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_glass_rain_reveal",
+"pattern": "soonwewillpullyouthroughonebyonejusttolook",
+"literal": 42
+},
+{
+"sound": "voice.watchers.task_glow_ink_text",
+"pattern": "bringussomethingthatglowsinthedark",
+"literal": 34
+},
+{
+"sound": "voice.watchers.task_glow_ink_reveal",
+"pattern": "oneofyouwillbemarkedeveryonewillsee",
+"literal": 35
+},
+{
+"sound": "voice.watchers.task_clock_text",
+"pattern": "bringussomethingthatcounts",
+"literal": 26
+},
+{
+"sound": "voice.watchers.task_clock_reveal",
+"pattern": "everystepwillbecountedeveryjumpeverybreath",
+"literal": 42
+},
+{
+"sound": "voice.watchers.task_bone_text",
+"pattern": "bringuswhatsleftafterthehunt",
+"literal": 28
+},
+{
+"sound": "voice.watchers.task_bone_reveal",
+"pattern": "onehunterisneverenoughforus",
+"literal": 27
+},
+{
+"sound": "voice.watchers.task_silverfish_stone_text",
+"pattern": "bringusstonethatisntquitestone",
+"literal": 30
+},
+{
+"sound": "voice.watchers.task_silverfish_stone_reveal",
+"pattern": "somethinglivesinsidethestonesomethingiswaking",
+"literal": 45
+},
+{
+"sound": "voice.watchers.task_echo_shard_text",
+"pattern": "bringusasoundthatremembers",
+"literal": 26
+},
+{
+"sound": "voice.watchers.task_echo_shard_reveal",
+"pattern": "theonesinthegalleryarenotgonesomewillbecalledback",
+"literal": 49
+},
+{
+"sound": "voice.watchers.task_amethyst_cluster_text",
+"pattern": "bringussomethingthatringswhenitbreaks",
+"literal": 37
+},
+{
+"sound": "voice.watchers.task_amethyst_cluster_reveal",
+"pattern": "oneofthethreewillremembersoon",
+"literal": 29
+},
+{
+"sound": "voice.watchers.task_crying_obsidian_hard_text",
+"pattern": "bringusmoretearsthanbefore",
+"literal": 26
+},
+{
+"sound": "voice.watchers.task_crying_obsidian_hard_reveal",
+"pattern": "wearegrowingsuspiciousofhimtellnoone",
+"literal": 36
+},
+{
+"sound": "voice.watchers.task_dragon_breath_text",
+"pattern": "bringusthedragonsbreathifyoudare",
+"literal": 32
+},
+{
+"sound": "voice.watchers.task_dragon_breath_reveal",
+"pattern": "thedragonisnotfinishedneitherarewe",
+"literal": 34
+},
+{
+"sound": "voice.watchers.task_stone_bricks_base_text",
+"pattern": "bringusbricksfromanoldhome",
+"literal": 26
+},
+{
+"sound": "voice.watchers.task_stone_bricks_base_reveal",
+"pattern": "hisoldhomeisburieditwillriseagain",
+"literal": 33
+},
+{
+"sound": "voice.watchers.task_ink_text",
+"pattern": "bringusinkforwordsnotyetwritten",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_ink_reveal",
+"pattern": "pageswillbefoundreadthemcarefully",
+"literal": 33
+},
+{
+"sound": "voice.watchers.task_tinted_glass_text",
+"pattern": "bringusglassthathideswhatitshows",
+"literal": 32
+},
+{
+"sound": "voice.watchers.task_tinted_glass_reveal",
+"pattern": "onedayourwindowwillshowyouwhereitbegan",
+"literal": 38
+},
+{
+"sound": "voice.watchers.task_goat_horn_text",
+"pattern": "bringussomethingloudenoughtowakeaworld",
+"literal": 38
+},
+{
+"sound": "voice.watchers.task_goat_horn_reveal",
+"pattern": "soonwewillspeaktoallofyouatonce",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_oak_sign_text",
+"pattern": "bringussomethingtocarveanameinto",
+"literal": 32
+},
+{
+"sound": "voice.watchers.task_oak_sign_reveal",
+"pattern": "anameiscarvedsomewhereitbelongstooneofyou",
+"literal": 41
+},
+{
+"sound": "voice.watchers.task_gold_nugget_text",
+"pattern": "bringussomethingwithamarkonit",
+"literal": 29
+},
+{
+"sound": "voice.watchers.task_gold_nugget_reveal",
+"pattern": "lookcloselyathisgiftshesignsthem",
+"literal": 32
+},
+{
+"sound": "voice.watchers.task_redstone_text",
+"pattern": "bringussomethingthatcarriesasignal",
+"literal": 34
+},
+{
+"sound": "voice.watchers.task_redstone_reveal",
+"pattern": "someoneiswhisperingtotheoneswetakewewillfindoutwho",
+"literal": 50
+},
+{
+"sound": "voice.watchers.task_chain_text",
+"pattern": "bringuschains",
+"literal": 13
+},
+{
+"sound": "voice.watchers.task_chain_reveal",
+"pattern": "thetraitorwillbejudgedtoowatchforit",
+"literal": 35
+},
+{
+"sound": "voice.watchers.task_crown_text",
+"pattern": "bringusgoldfitforacrown",
+"literal": 23
+},
+{
+"sound": "voice.watchers.task_crown_reveal",
+"pattern": "whenthelastheartfadesanewoneofuswillrise",
+"literal": 40
+},
+{
+"sound": "voice.watchers.task_skull_text",
+"pattern": "bringustheheadofsomethingthatneverrests",
+"literal": 39
+},
+{
+"sound": "voice.watchers.task_skull_reveal",
+"pattern": "wearecomingforhimnotthisseasonbutwearecoming",
+"literal": 44
+},
+{
+"sound": "voice.watchers.task_name_tag_text",
+"pattern": "bringussomethingthatgivesaname",
+"literal": 30
+},
+{
+"sound": "voice.watchers.task_name_tag_reveal",
+"pattern": "younamedthingstogetheroncedoyourememberyours",
+"literal": 44
+},
+{
+"sound": "voice.watchers.task_cake_text",
+"pattern": "bringuswhatyoucelebratedwiththatnight",
+"literal": 37
+},
+{
+"sound": "voice.watchers.task_cake_reveal",
+"pattern": "thenightthedragonfellyoucelebratedhedidntcomebacktoeat",
+"literal": 54
+},
+{
+"sound": "voice.watchers.task_friend_map_text",
+"pattern": "bringusamapofsomewhereyouveneverbeen",
+"literal": 36
+},
+{
+"sound": "voice.watchers.task_friend_map_reveal",
+"pattern": "youdrewamaplikethisoncewithhimyoujustdontremember",
+"literal": 49
+},
+{
+"sound": "voice.watchers.task_friend_fireworks_text",
+"pattern": "bringuswhatlituptheskythatnight",
+"literal": 31
+},
+{
+"sound": "voice.watchers.task_friend_fireworks_reveal",
+"pattern": "yousettheseoffwhenthedragonfellhewatchedthemfromabove",
+"literal": 53
+},
+{
+"sound": "voice.watchers.task_friend_pie_text",
+"pattern": "bringushisfavourite",
+"literal": 19
+},
+{
+"sound": "voice.watchers.task_friend_pie_reveal",
+"pattern": "healwaysbakedtheseyoualwaysatethelastslice",
+"literal": 42
+},
+{
+"sound": "voice.watchers.task_friend_jukebox_text",
+"pattern": "bringussomethingthatplaystheoldsong",
+"literal": 35
+},
+{
+"sound": "voice.watchers.task_friend_jukebox_reveal",
+"pattern": "thesamesongeverynightyoudknowitifyouheardit",
+"literal": 43
+},
+{
+"sound": "voice.watchers.task_friend_wool_text",
+"pattern": "bringussomethingsoft",
+"literal": 20
+},
+{
+"sound": "voice.watchers.task_friend_wool_reveal",
+"pattern": "youallsleptinoneroomthenightbeforetheend",
+"literal": 40
+},
+{
+"sound": "voice.watchers.task_friend_table_text",
+"pattern": "bringuswhereeverythingstarted",
+"literal": 29
+},
+{
+"sound": "voice.watchers.task_friend_table_reveal",
+"pattern": "thefirstthingyouevermadetogetherdoyourememberwhoseitwas",
+"literal": 55
+},
+{
+"sound": "voice.watchers.task_friend_brush_text",
+"pattern": "bringussomethingthatuncoversburiedthings",
+"literal": 40
+},
+{
+"sound": "voice.watchers.task_friend_brush_reveal",
+"pattern": "digwhereheusedtolivesomethingofyoursisstillthere",
+"literal": 48
+},
+{
+"sound": "voice.watchers.task_friend_armor_stand_text",
+"pattern": "bringussomethingthatstandsstillandwaits",
+"literal": 39
+},
+{
+"sound": "voice.watchers.task_friend_armor_stand_reveal",
+"pattern": "hehasbeenwaitingforyoulongerthanyouknow",
+"literal": 39
+},
+{
+"sound": "voice.watchers.task_poppies_text",
+"pattern": "bringflowersforwhenyoujointhegallery",
+"literal": 36
+},
+{
+"sound": "voice.watchers.task_poppies_reveal",
+"pattern": "notyetbutsoon",
+"literal": 13
+},
+{
+"sound": "voice.watchers.task_red_blade_text",
+"pattern": "theyleftyoualoneattheendbringusabladeandrememberwhoitsfor",
+"literal": 57
+},
+{
+"sound": "voice.watchers.task_red_blade_reveal",
+"pattern": "goodnowyouunderstandus",
+"literal": 22
+},
+{
+"sound": "voice.watchers.task_red_eyes_text",
+"pattern": "bringuseyesthatseeyourfriendsforwhattheyreallyare",
+"literal": 49
+},
+{
+"sound": "voice.watchers.task_red_eyes_reveal",
+"pattern": "theywereneveryourfriendstheywerewaitingforyoutofall",
+"literal": 51
+},
+{
+"sound": "voice.watchers.task_red_spark_text",
+"pattern": "theysleepsafewhileyoucountyourlastbreathsbringussomethingtowakethem",
+"literal": 67
+},
+{
+"sound": "voice.watchers.task_red_spark_reveal",
+"pattern": "useitwellwellbewatching",
+"literal": 23
+},
+{
+"sound": "voice.watchers.task_red_flesh_text",
+"pattern": "thisiswhattheythinkyouarenowbringittous",
+"literal": 39
+},
+{
+"sound": "voice.watchers.task_red_flesh_reveal",
+"pattern": "rottenforgottenunlessyoumakethemremember",
+"literal": 40
+},
+{
+"sound": "voice.watchers.task_red_poison_text",
+"pattern": "bringuspoisonyoualreadyknowwhodeservesit",
+"literal": 40
+},
+{
+"sound": "voice.watchers.task_red_poison_reveal",
+"pattern": "onesipthatsallitwouldtake",
+"literal": 25
+},
+{
+"sound": "voice.watchers.task_red_fire_text",
+"pattern": "firemakeseverythingequalbringussome",
+"literal": 35
+},
+{
+"sound": "voice.watchers.task_red_fire_reveal",
+"pattern": "burnwhattheybuilttheyddothesametoyou",
+"literal": 36
+},
+{
+"sound": "voice.watchers.task_red_crossbow_text",
+"pattern": "fromfarawaytheyllneverseeyoucoming",
+"literal": 34
+},
+{
+"sound": "voice.watchers.task_red_crossbow_reveal",
+"pattern": "patiencepickyourmoment",
+"literal": 22
+},
+{
+"sound": "voice.watchers.task_red_gunpowder_text",
+"pattern": "bringuswhatsleftafteranexplosion",
+"literal": 32
+},
+{
+"sound": "voice.watchers.task_red_gunpowder_reveal",
+"pattern": "onemorelifeisallyouneedsomeoneelsehasplenty",
+"literal": 43
+},
+{
+"sound": "voice.watchers.meteor_look_up",
+"pattern": "lookup",
+"literal": 6
+},
+{
+"sound": "voice.watchers.meteor_fell",
+"pattern": "somethinghasfallenitisnotmeanttobecrafted",
+"literal": 41
+},
+{
+"sound": "voice.watchers.task_offer",
+"pattern": "offerwhatweaskedforthereisnotakingitback",
+"literal": 40
+},
+{
+"sound": "voice.watchers.gallery_joined",
+"pattern": "anotherhasjoinedthegallery",
+"literal": 26
+},
+{
+"sound": "voice.watchers.gallery_needed",
+"pattern": "youareneededagain",
+"literal": 17
+},
+{
+"sound": "voice.watchers.wildcard_swap",
+"pattern": "thegroundshifts",
+"literal": 15
+},
+{
+"sound": "voice.watchers.corruption_up",
+"pattern": "youarebecomingoneofus",
+"literal": 21
+},
+{
+"sound": "voice.watchers.corruption_down",
+"pattern": "wetakebackwhatwegave",
+"literal": 20
+},
+{
+"sound": "voice.watchers.boogeyman_title",
+"pattern": "youaretheboogeyman",
+"literal": 18
+},
+{
+"sound": "voice.watchers.not_boogeyman_title",
+"pattern": "youarenottheboogeyman",
+"literal": 21
+},
+{
+"sound": "voice.peco.trade_agreed",
+"pattern": "agreedeachofyouofferaperkyouhavethirtyseconds",
+"literal": 45
+},
+{
+"sound": "voice.peco.trade_request",
+"pattern": "requestsent",
+"literal": 11
+},
+{
+"sound": "voice.peco.trade_asked",
+"pattern": "someonewantstotradeacceptwithinthirtyseconds",
+"literal": 44
+},
+{
+"sound": "voice.peco.trade_noted",
+"pattern": "offernotedwaitingfortheotherplayer",
+"literal": 34
+},
+{
+"sound": "voice.peco.trade_failed",
+"pattern": "thetradefellthrough",
+"literal": 19
+}
+]

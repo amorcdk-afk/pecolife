@@ -1,0 +1,25 @@
+{
+  "_comment": "Built-in preset. Server overrides go in config/pecolife-seasons/season1.json.",
+  "id": "season1",
+  "name": "Reborn Life",
+  "number": 1,
+  "lives": 6,
+  "features": [
+    "statue",
+    "boogeyman_rules",
+    "judgement",
+    "watcher_messages",
+    "gallery",
+    "statue_tasks",
+    "wildcards",
+    "season_intro",
+    "snail_skin_uploads"
+  ],
+  "powers": ["air_dash", "bouncy", "night_heart", "woolly", "watchers_eyes", "ward_protection", "climb", "crawl"],
+  "wildcards": {
+    "watcher": ["no_gifts", "the_fog"],
+    "peco": ["peco_mercy"],
+    "chaos": ["the_wind", "mob_surge"]
+  },
+  "tasks": ["easy", "friends"]
+}

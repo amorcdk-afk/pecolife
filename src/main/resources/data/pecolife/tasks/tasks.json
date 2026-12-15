@@ -1,0 +1,991 @@
+{
+  "_comment": "Rewards and penalties are placeholders: pass/fail values are extra_choice, extra_choice_3, gain_life, lose_buff or none.",
+  "rewards": {
+    "easy": {
+      "pass": "extra_choice",
+      "fail": "lose_buff"
+    },
+    "hard": {
+      "pass": "extra_choice_3",
+      "fail": "none"
+    },
+    "red": {
+      "pass": "gain_life",
+      "fail": "none"
+    }
+  },
+  "easy_chance_percent": 70,
+  "tasks": [
+    {
+      "id": "eye_of_beginning",
+      "difficulty": "easy",
+      "text": "Bring us the eye that leads to where it all began.",
+      "items": [
+        {
+          "item": "minecraft:ender_eye",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He followed the eyes once too."
+    },
+    {
+      "id": "tears",
+      "difficulty": "easy",
+      "text": "Bring us 4 tears of the world.",
+      "items": [
+        {
+          "item": "minecraft:crying_obsidian",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Even the stone remembers."
+    },
+    {
+      "id": "glass",
+      "difficulty": "easy",
+      "text": "Bring us windows to watch through.",
+      "items": [
+        {
+          "item": "minecraft:glass_pane",
+          "count": 16
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Every window is an eye."
+    },
+    {
+      "id": "candles",
+      "difficulty": "easy",
+      "text": "Bring us light for those who are gone.",
+      "items": [
+        {
+          "item": "#minecraft:candles",
+          "count": 3
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Someone used to light these every night."
+    },
+    {
+      "id": "spyglass",
+      "difficulty": "easy",
+      "text": "Bring us something that sees far.",
+      "items": [
+        {
+          "item": "minecraft:spyglass",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "We watch. Now so can you."
+    },
+    {
+      "id": "shards",
+      "difficulty": "easy",
+      "text": "Bring us the crystals they used to collect.",
+      "items": [
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He kept one. He still has it."
+    },
+    {
+      "id": "torches",
+      "difficulty": "easy",
+      "text": "Light the way back.",
+      "items": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He lit a path home once. It has gone dark."
+    },
+    {
+      "id": "bread",
+      "difficulty": "easy",
+      "text": "Bring food for a long journey.",
+      "items": [
+        {
+          "item": "minecraft:bread",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They packed bread for the walk to the End. He still remembers the smell."
+    },
+    {
+      "id": "cobble",
+      "difficulty": "easy",
+      "text": "Bring us stone to build a bridge to the dragon's island.",
+      "items": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 32
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They pillared up to reach the crystals. He was the scared one."
+    },
+    {
+      "id": "water",
+      "difficulty": "easy",
+      "text": "Bring us what breaks a fall.",
+      "items": [
+        {
+          "item": "minecraft:water_bucket",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He fell from the dragon's tower. Water saved him that time."
+    },
+    {
+      "id": "compass",
+      "difficulty": "easy",
+      "text": "Bring us something that points home.",
+      "items": [
+        {
+          "item": "minecraft:compass",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Their compasses all pointed the same way. His doesn't any more."
+    },
+    {
+      "id": "bed",
+      "difficulty": "easy",
+      "text": "Bring us somewhere to rest.",
+      "items": [
+        {
+          "item": "#minecraft:beds",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One of them tried to sleep in the End. They laughed about it for days."
+    },
+    {
+      "id": "bottles",
+      "difficulty": "easy",
+      "text": "Bring us empty vessels.",
+      "items": [
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They filled bottles with the dragon's breath. Just to say they had."
+    },
+    {
+      "id": "snowballs",
+      "difficulty": "easy",
+      "text": "Bring us something to throw.",
+      "items": [
+        {
+          "item": "minecraft:snowball",
+          "count": 16
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They threw these at Endermen. It was a terrible idea. It was worth it."
+    },
+    {
+      "id": "banner",
+      "difficulty": "easy",
+      "text": "Bring a flag for a world you'll leave behind.",
+      "items": [
+        {
+          "item": "minecraft:white_banner",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They planted one at their base. It's still there."
+    },
+    {
+      "id": "apples",
+      "difficulty": "easy",
+      "text": "Bring us fruit to share.",
+      "items": [
+        {
+          "item": "minecraft:apple",
+          "count": 5
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They shared apples on the way. He always took the last one."
+    },
+    {
+      "id": "iron_sword",
+      "difficulty": "easy",
+      "text": "Bring us a blade like theirs.",
+      "items": [
+        {
+          "item": "minecraft:iron_sword",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Four blades went into the End. Three came back out."
+    },
+    {
+      "id": "shield",
+      "difficulty": "easy",
+      "text": "Bring us something to hold the line.",
+      "items": [
+        {
+          "item": "minecraft:shield",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He held the line while they climbed."
+    },
+    {
+      "id": "dandelions",
+      "difficulty": "easy",
+      "text": "Bring us something that grows in sunlight.",
+      "items": [
+        {
+          "item": "minecraft:dandelion",
+          "count": 3
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "There is no sun where we are. He misses it."
+    },
+    {
+      "id": "lead",
+      "difficulty": "easy",
+      "text": "Bring us something that holds on.",
+      "items": [
+        {
+          "item": "minecraft:lead",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They tied their pets up before they left. Someone never came back for theirs."
+    },
+    {
+      "id": "painting",
+      "difficulty": "easy",
+      "text": "Bring us a picture.",
+      "items": [
+        {
+          "item": "minecraft:painting",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He tries to remember their faces. It gets harder."
+    },
+    {
+      "id": "book",
+      "difficulty": "easy",
+      "text": "Bring us empty pages.",
+      "items": [
+        {
+          "item": "minecraft:book",
+          "count": 2
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He has written everything down. He is running out of pages."
+    },
+    {
+      "id": "oak_logs",
+      "difficulty": "easy",
+      "text": "Bring wood for a home.",
+      "items": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 16
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Their first house was oak. It burned down. They built another."
+    },
+    {
+      "id": "lantern",
+      "difficulty": "easy",
+      "text": "Bring us a light that doesn't go out.",
+      "items": [
+        {
+          "item": "minecraft:lantern",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "In the Gallery, nothing burns. Nothing changes."
+    },
+    {
+      "id": "bell",
+      "difficulty": "easy",
+      "text": "Bring us something that calls someone home.",
+      "items": [
+        {
+          "item": "minecraft:bell",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They rang a bell when someone came home. No one rings it for him."
+    },
+    {
+      "id": "boat",
+      "difficulty": "easy",
+      "text": "Bring us a way across the water.",
+      "items": [
+        {
+          "item": "#minecraft:boats",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They sailed to the stronghold. He steered. Badly."
+    },
+    {
+      "id": "feathers",
+      "difficulty": "easy",
+      "text": "Bring us something light.",
+      "items": [
+        {
+          "item": "minecraft:feather",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "When the dragon fell, he felt light. Then he rose."
+    },
+    {
+      "id": "pearls",
+      "difficulty": "hard",
+      "text": "Bring us the hearts of the dragon's children.",
+      "items": [
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "The dragon had many children. Few remember it."
+    },
+    {
+      "id": "name",
+      "difficulty": "hard",
+      "text": "Bring us the name of the one who fell, in your own hand.",
+      "items": [
+        {
+          "item": "minecraft:written_book",
+          "count": 1,
+          "bookContains": "Peco"
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "So you've heard of him."
+    },
+    {
+      "id": "soul_light",
+      "difficulty": "hard",
+      "text": "Bring us the light of watched souls.",
+      "items": [
+        {
+          "item": "minecraft:soul_lantern",
+          "count": 2
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Souls burn blue when they are watched."
+    },
+    {
+      "id": "the_way",
+      "difficulty": "hard",
+      "text": "Bring us the stone that opens the way.",
+      "items": [
+        {
+          "item": "minecraft:obsidian",
+          "count": 10
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "This is how they reached the dragon. All of them, together."
+    },
+    {
+      "id": "golden_apple",
+      "difficulty": "hard",
+      "text": "Bring us the gift he never got to give.",
+      "items": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He saved one for a friend. They never ate it."
+    },
+    {
+      "id": "recovery",
+      "difficulty": "hard",
+      "text": "Bring us a compass that remembers where you fell.",
+      "items": [
+        {
+          "item": "minecraft:recovery_compass",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He wishes he had one. To find his way back."
+    },
+    {
+      "id": "end_stone",
+      "difficulty": "hard",
+      "text": "Bring us a piece of the dragon's island.",
+      "items": [
+        {
+          "item": "minecraft:end_stone",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "He will go back. And he will not go alone.",
+      "hint": "Return to the End wildcard"
+    },
+    {
+      "id": "glass_bottle_fog",
+      "difficulty": "easy",
+      "text": "Bring us something to hold your breath in.",
+      "items": [
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 3
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One day the air itself will rise against you.",
+      "hint": "The Fog wildcard"
+    },
+    {
+      "id": "glass_rain",
+      "difficulty": "easy",
+      "text": "Bring us glass, and we will look closer.",
+      "items": [
+        {
+          "item": "minecraft:glass",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Soon we will pull you through, one by one, just to look.",
+      "hint": "Glass Rain wildcard"
+    },
+    {
+      "id": "glow_ink",
+      "difficulty": "easy",
+      "text": "Bring us something that glows in the dark.",
+      "items": [
+        {
+          "item": "minecraft:glow_ink_sac",
+          "count": 2
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One of you will be marked. Everyone will see.",
+      "hint": "The Mark wildcard"
+    },
+    {
+      "id": "clock",
+      "difficulty": "easy",
+      "text": "Bring us something that counts.",
+      "items": [
+        {
+          "item": "minecraft:clock",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Every step will be counted. Every jump. Every breath.",
+      "hint": "Capped wildcard"
+    },
+    {
+      "id": "bone",
+      "difficulty": "easy",
+      "text": "Bring us what's left after the hunt.",
+      "items": [
+        {
+          "item": "minecraft:bone",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One hunter is never enough for us.",
+      "hint": "The Watchers' Hand wildcard"
+    },
+    {
+      "id": "silverfish_stone",
+      "difficulty": "easy",
+      "text": "Bring us stone that isn't quite stone.",
+      "items": [
+        {
+          "item": "minecraft:stone_bricks",
+          "count": 16
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Something lives inside the stone. Something is waking.",
+      "hint": "Infection wildcard"
+    },
+    {
+      "id": "echo_shard",
+      "difficulty": "hard",
+      "text": "Bring us a sound that remembers.",
+      "items": [
+        {
+          "item": "minecraft:echo_shard",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "The ones in the Gallery are not gone. Some will be called back.",
+      "hint": "Gallery returns"
+    },
+    {
+      "id": "amethyst_cluster",
+      "difficulty": "hard",
+      "text": "Bring us something that rings when it breaks.",
+      "items": [
+        {
+          "item": "minecraft:amethyst_cluster",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One of the three will remember. Soon.",
+      "hint": "Season 2: friends remember"
+    },
+    {
+      "id": "crying_obsidian_hard",
+      "difficulty": "hard",
+      "text": "Bring us more tears than before.",
+      "items": [
+        {
+          "item": "minecraft:crying_obsidian",
+          "count": 12
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "We are growing suspicious of him. Tell no one.",
+      "hint": "Season 2: Watchers turn on Peco"
+    },
+    {
+      "id": "dragon_breath",
+      "difficulty": "hard",
+      "text": "Bring us the dragon's breath, if you dare.",
+      "items": [
+        {
+          "item": "minecraft:dragon_breath",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "The dragon is not finished. Neither are we.",
+      "hint": "Late seasons: the dragon rematch"
+    },
+    {
+      "id": "stone_bricks_base",
+      "difficulty": "easy",
+      "text": "Bring us bricks from an old home.",
+      "items": [
+        {
+          "item": "minecraft:mossy_stone_bricks",
+          "count": 16
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "His old home is buried. It will rise again.",
+      "hint": "The old base appearing"
+    },
+    {
+      "id": "ink",
+      "difficulty": "easy",
+      "text": "Bring us ink, for words not yet written.",
+      "items": [
+        {
+          "item": "minecraft:ink_sac",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Pages will be found. Read them carefully.",
+      "hint": "Peco's journal pages"
+    },
+    {
+      "id": "tinted_glass",
+      "difficulty": "hard",
+      "text": "Bring us glass that hides what it shows.",
+      "items": [
+        {
+          "item": "minecraft:tinted_glass",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One day our window will show you where it began.",
+      "hint": "The glass window showing the End portal"
+    },
+    {
+      "id": "goat_horn",
+      "difficulty": "hard",
+      "text": "Bring us something loud enough to wake a world.",
+      "items": [
+        {
+          "item": "minecraft:goat_horn",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Soon we will speak to all of you at once.",
+      "hint": "The Watchers addressing the whole server"
+    },
+    {
+      "id": "oak_sign",
+      "difficulty": "easy",
+      "text": "Bring us something to carve a name into.",
+      "items": [
+        {
+          "item": "minecraft:oak_sign",
+          "count": 3
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "A name is carved somewhere. It belongs to one of you.",
+      "hint": "The friend's carved name"
+    },
+    {
+      "id": "gold_nugget",
+      "difficulty": "easy",
+      "text": "Bring us something with a mark on it.",
+      "items": [
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Look closely at his gifts. He signs them.",
+      "hint": "Statue gifts signed \"- P\""
+    },
+    {
+      "id": "redstone",
+      "difficulty": "easy",
+      "text": "Bring us something that carries a signal.",
+      "items": [
+        {
+          "item": "minecraft:redstone",
+          "count": 16
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Someone is whispering to the ones we take. We will find out who.",
+      "hint": "Peco's voice in the Judgement"
+    },
+    {
+      "id": "chain",
+      "difficulty": "hard",
+      "text": "Bring us chains.",
+      "items": [
+        {
+          "item": "minecraft:chain",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "The traitor will be judged too. Watch for it.",
+      "hint": "Peco failing as Boogeyman"
+    },
+    {
+      "id": "crown",
+      "difficulty": "hard",
+      "text": "Bring us gold fit for a crown.",
+      "items": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "When the last heart fades, a new one of us will rise.",
+      "hint": "New Watchers rising from players"
+    },
+    {
+      "id": "skull",
+      "difficulty": "hard",
+      "text": "Bring us the head of something that never rests.",
+      "items": [
+        {
+          "item": "minecraft:skeleton_skull",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "We are coming for him. Not this season. But we are coming.",
+      "hint": "The Watchers collecting Peco"
+    },
+    {
+      "id": "name_tag",
+      "difficulty": "easy",
+      "text": "Bring us something that gives a name.",
+      "items": [
+        {
+          "item": "minecraft:name_tag",
+          "count": 1
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "You named things together once. Do you remember yours?"
+    },
+    {
+      "id": "cake",
+      "difficulty": "easy",
+      "text": "Bring us what you celebrated with, that night.",
+      "items": [
+        {
+          "item": "minecraft:cake",
+          "count": 1
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "The night the dragon fell, you celebrated. He didn't come back to eat."
+    },
+    {
+      "id": "friend_map",
+      "difficulty": "easy",
+      "text": "Bring us a map of somewhere you've never been.",
+      "items": [
+        {
+          "item": "minecraft:map",
+          "count": 1
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "You drew a map like this once, with him. You just don't remember."
+    },
+    {
+      "id": "friend_fireworks",
+      "difficulty": "easy",
+      "text": "Bring us what lit up the sky that night.",
+      "items": [
+        {
+          "item": "minecraft:firework_rocket",
+          "count": 3
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "You set these off when the dragon fell. He watched them from above."
+    },
+    {
+      "id": "friend_pie",
+      "difficulty": "easy",
+      "text": "Bring us his favourite.",
+      "items": [
+        {
+          "item": "minecraft:pumpkin_pie",
+          "count": 2
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "He always baked these. You always ate the last slice."
+    },
+    {
+      "id": "friend_jukebox",
+      "difficulty": "easy",
+      "text": "Bring us something that plays the old song.",
+      "items": [
+        {
+          "item": "minecraft:jukebox",
+          "count": 1
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "The same song every night. You'd know it if you heard it."
+    },
+    {
+      "id": "friend_wool",
+      "difficulty": "easy",
+      "text": "Bring us something soft.",
+      "items": [
+        {
+          "item": "minecraft:white_wool",
+          "count": 4
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "You all slept in one room the night before the End."
+    },
+    {
+      "id": "friend_table",
+      "difficulty": "easy",
+      "text": "Bring us where everything started.",
+      "items": [
+        {
+          "item": "minecraft:crafting_table",
+          "count": 1
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "The first thing you ever made together. Do you remember whose it was?"
+    },
+    {
+      "id": "friend_brush",
+      "difficulty": "easy",
+      "text": "Bring us something that uncovers buried things.",
+      "items": [
+        {
+          "item": "minecraft:brush",
+          "count": 1
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "Dig where he used to live. Something of yours is still there."
+    },
+    {
+      "id": "friend_armor_stand",
+      "difficulty": "easy",
+      "text": "Bring us something that stands still and waits.",
+      "items": [
+        {
+          "item": "minecraft:armor_stand",
+          "count": 1
+        }
+      ],
+      "friendsOnly": true,
+      "loreReveal": "He has been waiting for you. Longer than you know."
+    },
+    {
+      "id": "poppies",
+      "difficulty": "red",
+      "text": "Bring flowers, for when you join the Gallery.",
+      "items": [
+        {
+          "item": "minecraft:poppy",
+          "count": 6
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Not yet. But soon."
+    },
+    {
+      "id": "red_blade",
+      "difficulty": "red",
+      "text": "They left you alone at the end. Bring us a blade, and remember who it's for.",
+      "items": [
+        {
+          "item": "minecraft:iron_sword",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Good. Now you understand us."
+    },
+    {
+      "id": "red_eyes",
+      "difficulty": "red",
+      "text": "Bring us eyes that see your friends for what they really are.",
+      "items": [
+        {
+          "item": "minecraft:spider_eye",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "They were never your friends. They were waiting for you to fall."
+    },
+    {
+      "id": "red_spark",
+      "difficulty": "red",
+      "text": "They sleep safe while you count your last breaths. Bring us something to wake them.",
+      "items": [
+        {
+          "item": "minecraft:tnt",
+          "count": 2
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Use it well. We'll be watching."
+    },
+    {
+      "id": "red_flesh",
+      "difficulty": "red",
+      "text": "This is what they think you are now. Bring it to us.",
+      "items": [
+        {
+          "item": "minecraft:rotten_flesh",
+          "count": 8
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Rotten. Forgotten. Unless you make them remember."
+    },
+    {
+      "id": "red_poison",
+      "difficulty": "red",
+      "text": "Bring us poison. You already know who deserves it.",
+      "items": [
+        {
+          "item": "minecraft:fermented_spider_eye",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One sip. That's all it would take."
+    },
+    {
+      "id": "red_fire",
+      "difficulty": "red",
+      "text": "Fire makes everything equal. Bring us some.",
+      "items": [
+        {
+          "item": "minecraft:lava_bucket",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Burn what they built. They'd do the same to you."
+    },
+    {
+      "id": "red_crossbow",
+      "difficulty": "red",
+      "text": "From far away, they'll never see you coming.",
+      "items": [
+        {
+          "item": "minecraft:crossbow",
+          "count": 1
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "Patience. Pick your moment."
+    },
+    {
+      "id": "red_gunpowder",
+      "difficulty": "red",
+      "text": "Bring us what's left after an explosion.",
+      "items": [
+        {
+          "item": "minecraft:gunpowder",
+          "count": 4
+        }
+      ],
+      "friendsOnly": false,
+      "loreReveal": "One more life is all you need. Someone else has plenty."
+    }
+  ]
+}

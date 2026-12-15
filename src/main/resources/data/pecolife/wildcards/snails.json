@@ -1,0 +1,80 @@
+{
+  "_comment": "All tunables for the_patient_ones wildcard (docs/tasks/wildcard-snails.md). Read via WcConfig.num/str(\"snails\", key, default).",
+
+  "subtitle": "The Patient Ones",
+
+  "speed_fraction_of_owner": 0.6,
+  "float_speed_blocks_per_second": 0.4,
+  "fall_cap_blocks_per_tick": 0.15,
+
+  "spawn_min_distance": 40,
+  "spawn_max_distance": 60,
+  "respawn_after_kill_min_distance": 60,
+  "respawn_after_kill_max_distance": 80,
+  "respawn_after_kill_seconds": 30,
+
+  "teleport_trigger_distance": 120,
+  "teleport_min_distance": 50,
+  "teleport_max_distance": 70,
+
+  "heartbeat_range": 16,
+  "vignette_range": 6,
+
+  "heartbeat_min_interval_ticks": 40,
+  "heartbeat_max_interval_ticks": 10,
+
+  "anim_idle_breathe_period_ticks": 60,
+  "anim_idle_breathe_scale": 0.03,
+
+  "anim_eye_wobble_period_ticks": 34,
+  "anim_eye_wobble_radians": 0.15,
+  "anim_eye_wobble_near_multiplier": 1.8,
+
+  "anim_walk_squish_scale": 0.05,
+
+  "anim_propeller_spin_speed_flying": 25.0,
+  "anim_propeller_spin_speed_fast": 55.0,
+
+  "anim_float_bob_period_ticks": 40,
+  "anim_float_bob_pixels": 1.5,
+
+  "anim_swim_sway_period_ticks": 70,
+
+  "anim_climb_wobble_period_ticks": 14,
+
+  "anim_gear_pop_in_ticks": 5,
+  "anim_gear_pop_out_ticks": 3,
+  "anim_gear_pop_overshoot": 1.15,
+
+  "anim_teleport_fade_ticks": 10,
+
+  "anim_despawn_sink_ticks": 20,
+
+  "default_names": [
+    "Gary",
+    "Patience",
+    "Slow Death",
+    "Mr. Shell",
+    "The Inevitable",
+    "Herald",
+    "Tiny",
+    "Keeper",
+    "The Watcher's Hand",
+    "Bramble",
+    "Dusk",
+    "The Patient One"
+  ],
+
+  "name_deny_list": [
+    "admin",
+    "owner",
+    "nigger",
+    "nigga",
+    "fuck",
+    "shit",
+    "cunt",
+    "rape",
+    "nazi",
+    "hitler"
+  ]
+}

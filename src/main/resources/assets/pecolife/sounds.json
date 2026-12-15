@@ -1,0 +1,2702 @@
+{
+  "music.inbetween": {
+    "sounds": [
+      {
+        "name": "pecolife:inbetween",
+        "stream": true
+      }
+    ]
+  },
+  "entity.snail.walk": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/walk" }
+    ]
+  },
+  "entity.snail.attack": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/attack1" },
+      { "name": "pecolife:entity/snail/attack2" },
+      { "name": "pecolife:entity/snail/attack3" },
+      { "name": "pecolife:entity/snail/attack4" },
+      { "name": "pecolife:entity/snail/attack5" },
+      { "name": "pecolife:entity/snail/attack6" },
+      { "name": "pecolife:entity/snail/attack7" },
+      { "name": "pecolife:entity/snail/attack8" },
+      { "name": "pecolife:entity/snail/attack9" }
+    ]
+  },
+  "entity.snail.fall": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/fall1" },
+      { "name": "pecolife:entity/snail/fall2" },
+      { "name": "pecolife:entity/snail/fall3" },
+      { "name": "pecolife:entity/snail/fall4" },
+      { "name": "pecolife:entity/snail/fall5" }
+    ]
+  },
+  "entity.snail.fly": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/fly1" },
+      { "name": "pecolife:entity/snail/fly2" },
+      { "name": "pecolife:entity/snail/fly3" },
+      { "name": "pecolife:entity/snail/fly4" },
+      { "name": "pecolife:entity/snail/fly5" },
+      { "name": "pecolife:entity/snail/fly6" },
+      { "name": "pecolife:entity/snail/fly7" },
+      { "name": "pecolife:entity/snail/fly8" }
+    ]
+  },
+  "entity.snail.propeller": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/propeller" }
+    ]
+  },
+  "entity.snail.drown": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/drown1" },
+      { "name": "pecolife:entity/snail/drown2" },
+      { "name": "pecolife:entity/snail/drown3" },
+      { "name": "pecolife:entity/snail/drown4" },
+      { "name": "pecolife:entity/snail/drown5" },
+      { "name": "pecolife:entity/snail/drown6" },
+      { "name": "pecolife:entity/snail/drown7" },
+      { "name": "pecolife:entity/snail/drown8" },
+      { "name": "pecolife:entity/snail/drown9" }
+    ]
+  },
+  "entity.snail.burn": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/burn1" },
+      { "name": "pecolife:entity/snail/burn2" },
+      { "name": "pecolife:entity/snail/burn3" },
+      { "name": "pecolife:entity/snail/burn4" },
+      { "name": "pecolife:entity/snail/burn5" },
+      { "name": "pecolife:entity/snail/burn6" },
+      { "name": "pecolife:entity/snail/burn7" },
+      { "name": "pecolife:entity/snail/burn8" },
+      { "name": "pecolife:entity/snail/burn9" }
+    ]
+  },
+  "entity.snail.lava": {
+    "sounds": [
+      { "name": "pecolife:entity/snail/lava1" },
+      { "name": "pecolife:entity/snail/lava2" }
+    ]
+  },
+  "voice.watchers.arrival_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/arrival_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.arrival_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/arrival_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.arrival_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/arrival_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.waiting_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/waiting_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.waiting_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/waiting_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.waiting_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/waiting_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.waiting_4": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/waiting_4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.waiting_5": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/waiting_5",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.waiting_friend_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/waiting_friend_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.waiting_friend_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/waiting_friend_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.release_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/release_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.release_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/release_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.fail_broadcast_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/fail_broadcast_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.fail_broadcast_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/fail_broadcast_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.statue_normal_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/statue_normal_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.statue_normal_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/statue_normal_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.statue_friend_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/statue_friend_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.statue_friend_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/statue_friend_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_session_start_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_session_start_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_session_start_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_session_start_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_session_start_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_session_start_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_life_lost_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_life_lost_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_life_lost_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_life_lost_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_life_lost_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_life_lost_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_last_life_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_last_life_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_last_life_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_last_life_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_last_life_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_last_life_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_boogeyman_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_boogeyman_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_boogeyman_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_boogeyman_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_boogeyman_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_boogeyman_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_judgement_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_judgement_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_judgement_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_judgement_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_judgement_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_judgement_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_release_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_release_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_release_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_release_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_broadcast_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_broadcast_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_broadcast_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_broadcast_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_broadcast_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_broadcast_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_arrival_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_arrival_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_arrival_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_arrival_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_arrival_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_arrival_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_waiting_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_waiting_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_waiting_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_waiting_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_waiting_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_waiting_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_waiting_4": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_waiting_4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_waiting_5": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_waiting_5",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_waiting_6": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_waiting_6",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_release_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_release_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.peco_fail_release_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/peco_fail_release_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_friend_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_friend_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_friend_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_friend_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.peco_friend_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/peco_friend_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_arrival_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_arrival_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_arrival_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_arrival_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_arrival_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_arrival_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_waiting_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_waiting_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_waiting_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_waiting_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_waiting_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_waiting_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_waiting_4": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_waiting_4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_friend_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_friend_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_peco_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_peco_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_peco_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_peco_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_peco_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_peco_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_4": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_5": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_5",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_6": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_6",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_7": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_7",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.season_start_subtitle_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/season_start_subtitle_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.season_start_peco_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/season_start_peco_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_retry_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_retry_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_retry_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_retry_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_retry_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_retry_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_retry_4": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_retry_4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_taunt_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_taunt_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_taunt_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_taunt_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_taunt_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_taunt_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_taunt_4": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_taunt_4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_taunt_5": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_taunt_5",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_taunt_6": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_taunt_6",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_no_deaths_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_no_deaths_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_ascension_open_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_ascension_open_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_ascension_close_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_ascension_close_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_no_one_left_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_no_one_left_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.endfight_vanish_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/endfight_vanish_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_given_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_given_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_pass_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_pass_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_pass_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_pass_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_pass_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_pass_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_fail_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_fail_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_fail_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_fail_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_fail_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_fail_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_offer_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_offer_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_offer_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_offer_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_offer_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_offer_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_offer_4": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_offer_4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_accept_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_accept_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_accept_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_accept_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_decline_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_decline_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_decline_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_decline_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_timeout_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_timeout_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.no_gifts_peco_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/no_gifts_peco_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.announce_peco_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/announce_peco_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.deal_next_declined_peco_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/deal_next_declined_peco_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.return_peco_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/return_peco_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.announce_watcher_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/announce_watcher_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.watchers_hand_another_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/watchers_hand_another_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.announce_return_to_end_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/announce_return_to_end_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.return_dragon_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/return_dragon_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.return_friend_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/return_friend_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.deal_next_accepted_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/deal_next_accepted_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.return_arrival_1": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/return_arrival_1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.return_arrival_2": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/return_arrival_2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.return_arrival_3": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/return_arrival_3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_blind_hour_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_blind_hour_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_blind_hour_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_blind_hour_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_borrowed_hearts_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_borrowed_hearts_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_borrowed_hearts_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_borrowed_hearts_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_mark_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_mark_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_mark_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_mark_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_glass_rain_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_glass_rain_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_glass_rain_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_glass_rain_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_no_gifts_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_no_gifts_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_no_gifts_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_no_gifts_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_double_boogeyman_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_double_boogeyman_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_double_boogeyman_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_double_boogeyman_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_peco_mercy_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_peco_mercy_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_peco_mercy_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_peco_mercy_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_open_hands_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_open_hands_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_open_hands_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_open_hands_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_second_chance_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_second_chance_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_second_chance_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_second_chance_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_peco_trade_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_peco_trade_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_peco_trade_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_peco_trade_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_size_shift_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_size_shift_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_size_shift_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_size_shift_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_low_gravity_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_low_gravity_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_low_gravity_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_low_gravity_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_swap_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_swap_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_swap_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_swap_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_blood_hunger_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_blood_hunger_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_blood_hunger_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_blood_hunger_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_mob_surge_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_mob_surge_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_mob_surge_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_mob_surge_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_return_to_end_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_return_to_end_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_return_to_end_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_return_to_end_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_capped_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_capped_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_capped_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_capped_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_watchers_hand_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_watchers_hand_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_watchers_hand_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_watchers_hand_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_wind_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_wind_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_wind_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_wind_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_herd_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_herd_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_herd_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_herd_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_cartoon_logic_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_cartoon_logic_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_cartoon_logic_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_cartoon_logic_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_fog_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_fog_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_the_fog_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_the_fog_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_all_wildcards_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_all_wildcards_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_all_wildcards_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_all_wildcards_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_infection_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_infection_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.card_infection_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/card_infection_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_peco_wildcards_name": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_peco_wildcards_name",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.card_peco_wildcards_flavour": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/card_peco_wildcards_flavour",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_eye_of_beginning_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_eye_of_beginning_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_eye_of_beginning_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_eye_of_beginning_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_tears_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_tears_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_tears_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_tears_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glass_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glass_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glass_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glass_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_candles_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_candles_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_candles_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_candles_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_spyglass_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_spyglass_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_spyglass_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_spyglass_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_shards_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_shards_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_shards_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_shards_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_torches_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_torches_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_torches_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_torches_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bread_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bread_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bread_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bread_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_cobble_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_cobble_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_cobble_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_cobble_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_water_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_water_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_water_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_water_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_compass_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_compass_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_compass_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_compass_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bed_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bed_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bed_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bed_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bottles_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bottles_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bottles_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bottles_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_snowballs_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_snowballs_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_snowballs_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_snowballs_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_banner_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_banner_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_banner_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_banner_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_apples_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_apples_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_apples_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_apples_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_iron_sword_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_iron_sword_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_iron_sword_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_iron_sword_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_shield_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_shield_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_shield_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_shield_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_dandelions_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_dandelions_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_dandelions_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_dandelions_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_lead_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_lead_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_lead_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_lead_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_painting_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_painting_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_painting_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_painting_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_book_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_book_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_book_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_book_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_oak_logs_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_oak_logs_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_oak_logs_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_oak_logs_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_lantern_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_lantern_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_lantern_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_lantern_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bell_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bell_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bell_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bell_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_boat_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_boat_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_boat_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_boat_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_feathers_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_feathers_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_feathers_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_feathers_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_pearls_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_pearls_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_pearls_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_pearls_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_name_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_name_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_name_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_name_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_soul_light_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_soul_light_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_soul_light_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_soul_light_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_the_way_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_the_way_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_the_way_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_the_way_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_golden_apple_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_golden_apple_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_golden_apple_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_golden_apple_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_recovery_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_recovery_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_recovery_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_recovery_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_end_stone_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_end_stone_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_end_stone_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_end_stone_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glass_bottle_fog_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glass_bottle_fog_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glass_bottle_fog_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glass_bottle_fog_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glass_rain_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glass_rain_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glass_rain_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glass_rain_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glow_ink_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glow_ink_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_glow_ink_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_glow_ink_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_clock_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_clock_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_clock_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_clock_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bone_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bone_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_bone_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_bone_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_silverfish_stone_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_silverfish_stone_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_silverfish_stone_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_silverfish_stone_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_echo_shard_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_echo_shard_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_echo_shard_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_echo_shard_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_amethyst_cluster_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_amethyst_cluster_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_amethyst_cluster_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_amethyst_cluster_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_crying_obsidian_hard_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_crying_obsidian_hard_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_crying_obsidian_hard_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_crying_obsidian_hard_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_dragon_breath_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_dragon_breath_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_dragon_breath_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_dragon_breath_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_stone_bricks_base_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_stone_bricks_base_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_stone_bricks_base_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_stone_bricks_base_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_ink_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_ink_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_ink_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_ink_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_tinted_glass_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_tinted_glass_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_tinted_glass_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_tinted_glass_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_goat_horn_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_goat_horn_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_goat_horn_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_goat_horn_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_oak_sign_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_oak_sign_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_oak_sign_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_oak_sign_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_gold_nugget_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_gold_nugget_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_gold_nugget_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_gold_nugget_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_redstone_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_redstone_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_redstone_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_redstone_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_chain_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_chain_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_chain_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_chain_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_crown_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_crown_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_crown_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_crown_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_skull_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_skull_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_skull_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_skull_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_name_tag_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_name_tag_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_name_tag_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_name_tag_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_cake_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_cake_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_cake_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_cake_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_map_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_map_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_map_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_map_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_fireworks_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_fireworks_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_fireworks_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_fireworks_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_pie_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_pie_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_pie_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_pie_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_jukebox_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_jukebox_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_jukebox_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_jukebox_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_wool_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_wool_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_wool_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_wool_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_table_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_table_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_table_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_table_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_brush_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_brush_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_brush_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_brush_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_armor_stand_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_armor_stand_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_friend_armor_stand_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_friend_armor_stand_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_poppies_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_poppies_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_poppies_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_poppies_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_blade_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_blade_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_blade_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_blade_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_eyes_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_eyes_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_eyes_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_eyes_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_spark_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_spark_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_spark_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_spark_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_flesh_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_flesh_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_flesh_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_flesh_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_poison_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_poison_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_poison_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_poison_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_fire_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_fire_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_fire_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_fire_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_crossbow_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_crossbow_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_crossbow_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_crossbow_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_gunpowder_text": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_gunpowder_text",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_red_gunpowder_reveal": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_red_gunpowder_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.meteor_look_up": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/meteor_look_up",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.meteor_fell": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/meteor_fell",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.task_offer": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/task_offer",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_joined": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_joined",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.gallery_needed": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/gallery_needed",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.wildcard_swap": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/wildcard_swap",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.corruption_up": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/corruption_up",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.corruption_down": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/corruption_down",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.boogeyman_title": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/boogeyman_title",
+        "stream": true
+      }
+    ]
+  },
+  "voice.watchers.not_boogeyman_title": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/watchers/not_boogeyman_title",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.trade_agreed": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/trade_agreed",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.trade_request": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/trade_request",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.trade_asked": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/trade_asked",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.trade_noted": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/trade_noted",
+        "stream": true
+      }
+    ]
+  },
+  "voice.peco.trade_failed": {
+    "sounds": [
+      {
+        "name": "pecolife:voice/peco/trade_failed",
+        "stream": true
+      }
+    ]
+  }
+}

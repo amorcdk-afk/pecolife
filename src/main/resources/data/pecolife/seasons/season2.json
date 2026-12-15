@@ -1,0 +1,46 @@
+{
+  "_comment": "Built-in preset. Name is a placeholder - task doc did not specify one for season2. Server overrides go in config/pecolife-seasons/season2.json.",
+  "id": "season2",
+  "name": "Season 2",
+  "number": 2,
+  "lives": 6,
+  "features": [
+    "statue",
+    "boogeyman_rules",
+    "judgement",
+    "watcher_messages",
+    "gallery",
+    "statue_tasks",
+    "wildcards",
+    "season_intro",
+    "watcher_corruption",
+    "power_visuals",
+    "end_fight",
+    "ascension_deal",
+    "snail_skin_uploads"
+  ],
+  "powers": [
+    "air_dash",
+    "bouncy",
+    "night_heart",
+    "woolly",
+    "watchers_eyes",
+    "ward_protection",
+    "climb",
+    "crawl",
+    "air_launch",
+    "camel_dash",
+    "momentum",
+    "sticky",
+    "ward_fire",
+    "ward_blast",
+    "ward_projectile",
+    "ward_fall"
+  ],
+  "wildcards": {
+    "watcher": ["no_gifts", "the_fog", "glass_rain", "the_mark", "watchers_hand"],
+    "peco": ["peco_mercy", "open_hands", "second_chance", "peco_trade"],
+    "chaos": ["the_wind", "mob_surge", "infection"]
+  },
+  "tasks": ["easy", "friends", "hard", "foreshadowing", "red"]
+}

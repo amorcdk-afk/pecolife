@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "pecolife",
+	"version": "1.1.0",
+	"name": "PecoLife",
+	"description": "Die, wake in The Inbetween, pick a permanent powerup, and return to your spawn. Six lives, coloured names, abilities, a powerups menu (K), and optional Tapo light sync. Needs the mod on the client for the menu and music.",
+	"authors": ["Allan"],
+	"license": "CC0-1.0",
+	"icon": "assets/pecolife/icon.png",
+	"environment": "*",
+	"mixins": ["pecolife.mixins.json"],
+	"entrypoints": {
+		"main": ["com.deathdimension.DeathDimension"],
+		"client": ["com.deathdimension.client.DeathDimensionClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

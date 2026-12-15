@@ -1,0 +1,21 @@
+{
+  "coyote_drop_blocks": 6,
+  "coyote_seconds": 2,
+  "coyote_accel": 0.02,
+  "coyote_friction": 0.985,
+  "coyote_max_speed": 0.2,
+  "squash_seconds": 1.5,
+  "burn_speed": 0.4,
+  "ash_damage": 8,
+  "ash_window_seconds": 10,
+  "ash_seconds": 4,
+  "ash_cooldown_seconds": 60,
+  "ash_health": 4,
+  "bounce_min_fall": 3,
+  "bounce_fraction": 0.6,
+  "bounce_min_height": 1,
+  "jiggle_degrees": 3,
+  "land_shake_min_fall": 6,
+  "land_shake_ticks": 8,
+  "jiggle_min_fall": 3
+}
