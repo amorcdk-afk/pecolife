@@ -173,7 +173,7 @@ public class SnailModel extends EntityModel<SnailRenderState> {
 
       float rootY = ROOT_REST_Y;
       float rootScale = 1.0F;
-      boolean wantGear = false;
+      boolean wantGear = true;
       double gearSpeed = num("anim_propeller_spin_speed_flying", 25.0);
 
       switch (vs) {

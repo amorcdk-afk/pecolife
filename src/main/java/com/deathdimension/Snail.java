@@ -249,7 +249,7 @@ public class Snail extends PathfinderMob {
       // plainly walking into them - gives a clear, dramatic warning right before the kill, and
       // fires well before the death itself, unlike the catch sound which can get cut off by the
       // player's own screen immediately cutting to their death/respawn.
-      double lungeTriggerDistance = WcConfig.num("snails", "lunge_trigger_distance", 4.0);
+      double lungeTriggerDistance = WcConfig.num("snails", "lunge_trigger_distance", 7.0);
       double lungeMinDistance = WcConfig.num("snails", "lunge_min_distance", 1.2);
       if (this.lungeCooldown <= 0 && this.onGround() && distToOwner <= lungeTriggerDistance && distToOwner > lungeMinDistance) {
          Vec3 toOwnerFull = owner.position().subtract(this.position());
@@ -262,8 +262,8 @@ public class Snail extends PathfinderMob {
             this.yHeadRot = yaw;
          }
 
-         double lungeHorizontal = WcConfig.num("snails", "lunge_horizontal_speed", 0.5);
-         double lungeVertical = WcConfig.num("snails", "lunge_vertical_speed", 0.4);
+         double lungeHorizontal = WcConfig.num("snails", "lunge_horizontal_speed", 0.65);
+         double lungeVertical = WcConfig.num("snails", "lunge_vertical_speed", 0.45);
          this.setDeltaMovement(horiz.x * lungeHorizontal, lungeVertical, horiz.z * lungeHorizontal);
          this.lungeCooldown = (int) WcConfig.num("snails", "lunge_cooldown_ticks", 30);
          this.playSound(Sounds.SNAIL_ATTACK, 1.0F, 0.8F);
@@ -349,7 +349,6 @@ public class Snail extends PathfinderMob {
       }
 
       if (owner instanceof ServerPlayer sp && this.getBoundingBox().intersects(sp.getBoundingBox())) {
-         this.playSound(Sounds.SNAIL_ATTACK, 1.0F, 1.0F);
          Snails.onCaught(sp, this);
       }
    }
