@@ -103,22 +103,26 @@ public class SnailModel extends EntityModel<SnailRenderState> {
          PartPose.offset(0.0F, 0.0F, -1.0F)
       );
 
+      // The exported pivot sat at the hat's origin while the blade cross actually sits at z=4,
+      // so spinning it around Y swung the whole assembly in a wide circle instead of in place.
+      // Pivot moved to the blades' real center (z=4) and every box shifted by -4z to compensate,
+      // so the rendered geometry is unchanged but now rotates around its own hub.
       hat.addOrReplaceChild(
          "propeller",
          CubeListBuilder.create()
             .texOffs(8, 31)
-            .addBox(-0.5F, -11.0F, 3.5F, 1.0F, 2.0F, 1.0F, CubeDeformation.NONE)
+            .addBox(-0.5F, -11.0F, -0.5F, 1.0F, 2.0F, 1.0F, CubeDeformation.NONE)
             .texOffs(26, 22)
-            .addBox(-1.0F, -11.0F, 3.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
+            .addBox(-1.0F, -11.0F, -1.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
             .texOffs(26, 24)
-            .addBox(-1.0F, -11.0F, 1.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
+            .addBox(-1.0F, -11.0F, -3.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
             .texOffs(28, 26)
-            .addBox(-1.0F, -11.0F, 5.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
+            .addBox(-1.0F, -11.0F, 1.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
             .texOffs(28, 28)
-            .addBox(-3.0F, -11.0F, 3.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
+            .addBox(-3.0F, -11.0F, -1.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE)
             .texOffs(28, 30)
-            .addBox(1.0F, -11.0F, 3.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE),
-         PartPose.offset(0.0F, 0.0F, 0.0F)
+            .addBox(1.0F, -11.0F, -1.0F, 2.0F, 0.0F, 2.0F, CubeDeformation.NONE),
+         PartPose.offset(0.0F, 0.0F, 4.0F)
       );
 
       top.addOrReplaceChild(
