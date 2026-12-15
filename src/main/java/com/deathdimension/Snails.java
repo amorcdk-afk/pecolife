@@ -45,7 +45,6 @@ import net.minecraft.world.phys.Vec3;
 public final class Snails {
    private static final Random RNG = new Random();
    private static final Map<UUID, Snail> LIVE = new HashMap<>();
-   private static final Map<UUID, Integer> RESPAWN_TICKS = new HashMap<>();
    private static final Map<UUID, Integer> HEARTBEAT_COOLDOWN = new HashMap<>();
    private static final Map<Snail, Integer> SINKING = new HashMap<>();
    private static int saveCounter;
@@ -134,13 +133,11 @@ public final class Snails {
          sink(snail);
       }
       LIVE.clear();
-      RESPAWN_TICKS.clear();
       HEARTBEAT_COOLDOWN.clear();
    }
 
    static void tick(MinecraftServer server) {
-      // Sink/respawn timers run even if the wildcard just ended, so a kill right at the edge
-      // of the session still plays out and a late-ticking removal doesn't get stuck forever.
+      // Sink timers run even if the wildcard just ended, so a late-ticking removal doesn't get stuck forever.
       Iterator<Map.Entry<Snail, Integer>> sinkIt = SINKING.entrySet().iterator();
       while (sinkIt.hasNext()) {
          Map.Entry<Snail, Integer> e = sinkIt.next();
@@ -148,21 +145,6 @@ public final class Snails {
          if (left <= 0) {
             sinkIt.remove();
             e.getKey().discard();
-         } else {
-            e.setValue(left);
-         }
-      }
-
-      Iterator<Map.Entry<UUID, Integer>> it = RESPAWN_TICKS.entrySet().iterator();
-      while (it.hasNext()) {
-         Map.Entry<UUID, Integer> e = it.next();
-         int left = e.getValue() - 1;
-         if (left <= 0) {
-            it.remove();
-            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-            if (p != null && data(server).active) {
-               spawnNear(server, p, num("respawn_after_kill_min_distance", 60), num("respawn_after_kill_max_distance", 80), Snail.STATE_TELEPORTING);
-            }
          } else {
             e.setValue(left);
          }
@@ -366,14 +348,21 @@ public final class Snails {
          return;
       }
 
-      LIVE.remove(sp.getUUID());
       ServerLevel level = (ServerLevel) sp.level();
       DamageSource source = snailDamageSource(level, snail);
       sp.hurtServer(level, source, Float.MAX_VALUE);
-      sink(snail);
-
-      int delay = (int) (num("respawn_after_kill_seconds", 30) * 20);
-      RESPAWN_TICKS.put(sp.getUUID(), delay);
+      level.sendParticles(
+         new BlockParticleOption(ParticleTypes.BLOCK, Blocks.TINTED_GLASS.defaultBlockState()),
+         snail.getX(),
+         snail.getY() + 0.3,
+         snail.getZ(),
+         24,
+         0.3,
+         0.3,
+         0.3,
+         0.0
+      );
+      level.playSound(null, snail.getX(), snail.getY(), snail.getZ(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 0.6F, 1.4F);
    }
 
    private static DamageSource snailDamageSource(ServerLevel level, Snail snail) {
@@ -479,7 +468,6 @@ public final class Snails {
                                        if (snail != null) {
                                           snail.discard();
                                        }
-                                       RESPAWN_TICKS.remove(target.getUUID());
                                        src.sendSuccess(() -> Component.literal("Despawned " + target.getName().getString() + "'s snail."), true);
                                        return 1;
                                     })
@@ -514,7 +502,6 @@ public final class Snails {
                                     snail.discard();
                                  }
                                  LIVE.clear();
-                                 RESPAWN_TICKS.clear();
                                  src.sendSuccess(() -> Component.literal("Removed every snail."), true);
                                  return 1;
                               })

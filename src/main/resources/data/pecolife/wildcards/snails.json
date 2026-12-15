@@ -9,9 +9,6 @@
 
   "spawn_min_distance": 40,
   "spawn_max_distance": 60,
-  "respawn_after_kill_min_distance": 60,
-  "respawn_after_kill_max_distance": 80,
-  "respawn_after_kill_seconds": 30,
 
   "teleport_trigger_distance": 120,
   "teleport_min_distance": 50,
