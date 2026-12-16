@@ -177,7 +177,17 @@ public final class Snails {
       saveCounter++;
       for (ServerPlayer p : server.getPlayerList().getPlayers()) {
          Snail snail = LIVE.get(p.getUUID());
-         if (snail == null || !snail.isAlive()) {
+         if (snail == null) {
+            continue;
+         }
+         if (snail.isRemoved() || !snail.isAlive()) {
+            // The snail entity is gone (chunk unloaded while its owner was away, or it was removed): bring a
+            // new one back, otherwise this stale entry would leave the owner un-hunted for good.
+            if (!d.globallyPaused && !isPausedDimension(p) && p.isAlive() && p.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) {
+               unforceChunk(p.getUUID());
+               spawnNear(server, p, num("teleport_min_distance", 50), num("teleport_max_distance", 70), Snail.STATE_TELEPORTING);
+               Watchers.whisper(p, Wildcards.text("snail_found_you", "It found you again."));
+            }
             continue;
          }
 
