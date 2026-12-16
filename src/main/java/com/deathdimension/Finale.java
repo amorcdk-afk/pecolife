@@ -142,6 +142,10 @@ public final class Finale {
       return on;
    }
 
+   static boolean openingRunning() {
+      return opening;
+   }
+
    public static boolean statueClosed() {
       return on && live.statueClosed;
    }
@@ -410,6 +414,9 @@ public final class Finale {
       sched(at[8], () -> {
          opening = false;
          ANCHOR.clear();
+         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            Freeze.release(p);
+         }
          Data d = data(server);
          d.openingDone = true;
          d.setDirty();
@@ -441,6 +448,9 @@ public final class Finale {
       opening = false;
       SCHED.clear();
       ANCHOR.clear();
+      for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+         Freeze.release(p);
+      }
       stopMusic(server);
       if (bar != null) {
          bar.removeAllPlayers();
@@ -537,9 +547,8 @@ public final class Finale {
             r.run();
          }
          for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            Vec3 a = ANCHOR.get(p.getUUID());
-            if (a != null && p.position().distanceToSqr(a) > 0.0025) {
-               p.connection.teleport(new PositionMoveRotation(a, Vec3.ZERO, 0.0F, 0.0F), Set.of(Relative.X_ROT, Relative.Y_ROT));
+            if (ANCHOR.containsKey(p.getUUID())) {
+               Freeze.apply(p);
             }
          }
       }
@@ -650,6 +659,7 @@ public final class Finale {
       });
       ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
          ANCHOR.remove(handler.getPlayer().getUUID());
+         Freeze.release(handler.getPlayer());
          if (bar != null) {
             bar.removePlayer(handler.getPlayer());
          }

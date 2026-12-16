@@ -19,7 +19,7 @@ public final class CrownLayer extends RenderLayer<AvatarRenderState, PlayerModel
 
    @Override
    public void submit(PoseStack ps, SubmitNodeCollector c, int light, AvatarRenderState state, float yRot, float xRot) {
-      if (state.isInvisible || !SeasonsClient.isEnabled("winner_ceremony")) {
+      if (state.isInvisible) {
          return;
       }
       Minecraft mc = Minecraft.getInstance();
@@ -27,9 +27,12 @@ public final class CrownLayer extends RenderLayer<AvatarRenderState, PlayerModel
          UUID id = p.getUUID();
          int type = CrownView.type(id);
          if (type != 0) {
+            PlayerModel m = (PlayerModel)this.getParentModel();
+            m.setupAnim(state);
             ps.pushPose();
-            // Highest of all visuals: above the head (head spans y -8..0 in model space).
-            CrownView.render(c, ps, type, state.ageInTicks, light, -15.0F, 0.75F);
+            // Sits on the head and follows its rotation (head spans y -8..0 in head space).
+            m.head.translateAndRotate(ps);
+            CrownView.render(c, ps, type, state.ageInTicks, light, -8.4F, 1.05F, false);
             ps.popPose();
          }
       }

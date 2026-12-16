@@ -15,7 +15,7 @@ public final class SnailCrownLayer extends RenderLayer<SnailRenderState, SnailMo
    public void submit(PoseStack ps, SubmitNodeCollector c, int light, SnailRenderState state, float yRot, float xRot) {
       if (state.crown != 0) {
          ps.pushPose();
-         CrownView.render(c, ps, state.crown, state.ageInTicks, light, 9.0F, 0.5F);
+         CrownView.render(c, ps, state.crown, state.ageInTicks, light, 14.5F, 0.5F, false);
          ps.popPose();
       }
    }

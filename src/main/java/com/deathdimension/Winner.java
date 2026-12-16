@@ -158,7 +158,6 @@ public final class Winner {
    private static String winnerName = "";
    private static long watchLeft;
    private static boolean endingB;
-   private static boolean winnerYFree;
    private static Vec3 center = Vec3.ZERO;
    private static ServerLevel centerLevel;
    private static final Map<UUID, Vec3> ANCHOR = new HashMap<>();
@@ -482,7 +481,6 @@ public final class Winner {
       testMode = test;
       endingB = b;
       phase = CEREMONY;
-      winnerYFree = false;
       SCHED.clear();
       ANCHOR.clear();
       RINGED.clear();
@@ -691,7 +689,6 @@ public final class Winner {
       });
       at(t[4], () -> {
          if (!peco) {
-            winnerYFree = true;
             ServerPlayer w = winner(server);
             if (w != null) {
                w.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 80, 2, false, false));
@@ -785,19 +782,10 @@ public final class Winner {
       for (Runnable r : due) {
          r.run();
       }
-      // movement lock: everyone can look, nobody can move.
+      // everyone can look around, nobody can move (no teleporting: speed and jump are zeroed).
       for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-         Vec3 a = ANCHOR.get(p.getUUID());
-         if (a == null) {
-            continue;
-         }
-         boolean isWinner = p.getUUID().equals(winnerId);
-         double dx = p.getX() - a.x;
-         double dz = p.getZ() - a.z;
-         double dy = isWinner && winnerYFree ? 0.0 : p.getY() - a.y;
-         if (dx * dx + dz * dz + dy * dy > 0.0025) {
-            Vec3 to = isWinner && winnerYFree ? new Vec3(a.x, p.getY(), a.z) : a;
-            p.connection.teleport(new PositionMoveRotation(to, Vec3.ZERO, 0.0F, 0.0F), Set.of(Relative.X_ROT, Relative.Y_ROT));
+         if (ANCHOR.containsKey(p.getUUID())) {
+            Freeze.apply(p);
          }
       }
    }
@@ -805,7 +793,9 @@ public final class Winner {
    private static void finish(MinecraftServer server) {
       phase = IDLE;
       ANCHOR.clear();
-      winnerYFree = false;
+      for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+         Freeze.release(p);
+      }
       SCHED.clear();
       if (!testMode) {
          Data d = data(server);
@@ -929,7 +919,6 @@ public final class Winner {
          sawAlive = false;
          testMode = false;
          winnerId = null;
-         winnerYFree = false;
          SCHED.clear();
          CONTS.clear();
          ANCHOR.clear();
@@ -973,6 +962,9 @@ public final class Winner {
       UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> frozen(player) ? InteractionResult.FAIL : InteractionResult.PASS);
       ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
          ServerPlayer p = handler.getPlayer();
+         if (phase != CEREMONY && !Finale.openingRunning()) {
+            Freeze.release(p);
+         }
          if (ServerPlayNetworking.canSend(p, Net.CrownSync.TYPE)) {
             ServerPlayNetworking.send(p, new Net.CrownSync(crowns(server)));
          }
@@ -986,7 +978,10 @@ public final class Winner {
             }
          }
       });
-      ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ANCHOR.remove(handler.getPlayer().getUUID()));
+      ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+         ANCHOR.remove(handler.getPlayer().getUUID());
+         Freeze.release(handler.getPlayer());
+      });
       CommandRegistrationCallback.EVENT.register((dispatcher, ctx, sel) -> {
          dispatcher.register(
             Commands.literal("peco")

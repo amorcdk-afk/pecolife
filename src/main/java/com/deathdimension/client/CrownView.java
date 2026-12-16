@@ -3,6 +3,7 @@ package com.deathdimension.client;
 import com.deathdimension.DeathDimension;
 import com.deathdimension.Net;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -96,14 +97,6 @@ public final class CrownView {
       });
    }
 
-   private static void pose(ModelPart p, float y, float ry, float s) {
-      p.setPos(0.0F, y, 0.0F);
-      p.setRotation(0.0F, ry, 0.0F);
-      p.xScale = s;
-      p.yScale = s;
-      p.zScale = s;
-   }
-
    private static void draw(SubmitNodeCollector c, PoseStack ps, ModelPart part, RenderType rt, int light, int tint) {
       c.submitModelPart(part, ps, rt, light, OverlayTexture.NO_OVERLAY, null, tint, null);
    }
@@ -111,23 +104,27 @@ public final class CrownView {
    /**
     * Draws the crown. {@code y} is the model-space height of the crown's base (negative is up), {@code scale} its size.
     */
-   public static void render(SubmitNodeCollector c, PoseStack ps, int type, float age, int light, float y, float scale) {
+   public static void render(SubmitNodeCollector c, PoseStack ps, int type, float age, int light, float y, float scale, boolean floating) {
       if (type == 0) {
          return;
       }
-      float bob = (float)Math.sin(age * 0.1F) * 0.8F * scale;
-      float spin = age * 0.04F;
+      float bob = floating ? (float)Math.sin(age * 0.1F) * 0.8F * scale : 0.0F;
+      float spin = floating ? age * 0.04F : 0.0F;
+      // Parts are shared and drawn later, so their own pose must never change: all transforms go on the PoseStack.
+      ps.pushPose();
+      ps.translate(0.0F, (y + bob) / 16.0F, 0.0F);
+      if (spin != 0.0F) {
+         ps.mulPose(Axis.YP.rotation(spin));
+      }
+      ps.scale(scale, scale, scale);
       if (type == 2) {
-         pose(WHOLE, y + bob, spin, scale);
          draw(c, ps, WHOLE, RenderTypes.entityCutout(TEX_FREED), light, -1);
          float pulse = 0.55F + 0.25F * (float)Math.sin(age * 0.12F);
-         pose(WHOLE_GLOW, y + bob, spin, scale);
          draw(c, ps, WHOLE_GLOW, RenderTypes.entityTranslucentEmissive(TEX_GLOW), 15728880, ((int)(pulse * 255.0F) << 24) | 0xFFFFFF);
       } else {
-         pose(CRACKED, y + bob, spin, scale);
          draw(c, ps, CRACKED, RenderTypes.entityCutout(TEX_TRAPPED), light, -1);
-         pose(CHAINS, y + bob, spin, scale);
          draw(c, ps, CHAINS, RenderTypes.entityTranslucent(TEX_CHAIN), light, -1);
       }
+      ps.popPose();
    }
 }
