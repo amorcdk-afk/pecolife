@@ -39,6 +39,8 @@ public final class FailRealm {
    private FailRealm() {
    }
 
+   private static final java.util.Set<UUID> LEAVING = new java.util.LinkedHashSet<>();
+
    public static void register() {
       CommandRegistrationCallback.EVENT
          .register(
@@ -76,8 +78,25 @@ public final class FailRealm {
                double y = p.getY() - origin.getY();
                double z = p.getZ() - origin.getZ();
                if (x < 1.6 && x > -1.0 && z >= 1.7 && z < 4.3 && y >= 0.9 && y < 5.5 && Watchers.released(p)) {
+                  // Don't change dimension inside the end-of-tick event: do it at the start of the next tick.
+                  LEAVING.add(p.getUUID());
+               }
+            }
+         }
+      });
+      ServerTickEvents.START_SERVER_TICK.register(server -> {
+         if (LEAVING.isEmpty()) {
+            return;
+         }
+         for (UUID id : new ArrayList<>(LEAVING)) {
+            LEAVING.remove(id);
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null && p.isAlive() && !p.isRemoved() && p.level().dimension() == KEY) {
+               try {
                   Watchers.leave(p);
                   DeathDimension.returnToSpawn(p);
+               } catch (RuntimeException e) {
+                  DeathDimension.LOGGER.error("Could not return {} from the Judgement", p.getScoreboardName(), e);
                }
             }
          }
