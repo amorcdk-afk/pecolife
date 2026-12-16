@@ -10,4 +10,5 @@ public class SnailRenderState extends LivingEntityRenderState {
    public int ticksInState;
    public float distanceToOwner = 1000.0F;
    public Identifier skinTexture;
+   public int crown;
 }

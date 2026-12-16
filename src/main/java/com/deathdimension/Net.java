@@ -50,6 +50,7 @@ public final class Net {
       PayloadTypeRegistry.clientboundPlay().register(Net.SnailSkinData.TYPE, Net.SnailSkinData.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.SnailWarn.TYPE, Net.SnailWarn.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.LivesSync.TYPE, Net.LivesSync.CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(Net.CrownSync.TYPE, Net.CrownSync.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.SessionTime.TYPE, Net.SessionTime.CODEC);
       PayloadTypeRegistry.serverboundPlay().register(Net.OpenMenu.TYPE, Net.OpenMenu.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.PerkList.TYPE, Net.PerkList.CODEC);
@@ -283,6 +284,30 @@ public final class Net {
          }
 
          return new Net.Healths(l);
+      });
+
+      public Type<? extends CustomPacketPayload> type() {
+         return TYPE;
+      }
+   }
+
+   /** All winner crowns: player uuid -> 1 (cracked, trapped/denied) or 2 (whole, freed). */
+   public record CrownSync(java.util.Map<UUID, Integer> crowns) implements CustomPacketPayload {
+      public static final Type<Net.CrownSync> TYPE = new Type(DeathDimension.id("crown_sync"));
+      public static final StreamCodec<RegistryFriendlyByteBuf, Net.CrownSync> CODEC = CustomPacketPayload.codec((p, buf) -> {
+         buf.writeVarInt(p.crowns.size());
+         for (java.util.Map.Entry<UUID, Integer> e : p.crowns.entrySet()) {
+            buf.writeUUID(e.getKey());
+            buf.writeByte(e.getValue());
+         }
+      }, buf -> {
+         int n = buf.readVarInt();
+         java.util.Map<UUID, Integer> m = new java.util.HashMap<>();
+         for (int i = 0; i < n; i++) {
+            UUID id = buf.readUUID();
+            m.put(id, (int)buf.readByte());
+         }
+         return new Net.CrownSync(m);
       });
 
       public Type<? extends CustomPacketPayload> type() {

@@ -237,6 +237,11 @@ public final class TaskSystem {
          return false;
       }
 
+      if (isFinale(t)) {
+         finishFinaleTask(server, p, null);
+         return true;
+      }
+
       removeBooks(p);
       setActive(server, p.getUUID(), null);
       pass(server, p, t, p.level(), p.blockPosition());
@@ -250,10 +255,68 @@ public final class TaskSystem {
          return false;
       }
 
+      if (isFinale(t)) {
+         finishFinaleTask(server, p, null);
+         return true;
+      }
+
       removeBooks(p);
       setActive(server, p.getUUID(), null);
       fail(server, p, t, false);
       return true;
+   }
+
+   // ------------------------------------------------------------ finale ("The Last Task")
+
+   public static final String FINALE_TASK = "finale_win";
+   /** Season name shown in the Last Task book; set by Finale. */
+   static String finaleSeasonName = "";
+
+   private static boolean isFinale(TaskSystem.Task t) {
+      return t != null && "finale".equals(t.type);
+   }
+
+   /** Replaces whatever the player holds with the Last Task. No reward or penalty for the old one. */
+   static void giveFinaleTask(MinecraftServer server, ServerPlayer p) {
+      TaskSystem.Task t = byId(FINALE_TASK);
+      if (t != null) {
+         removeBooks(p);
+         setActive(server, p.getUUID(), t.id);
+         giveBook(p, makeBook(t, p.getUUID()));
+      }
+   }
+
+   static boolean hasFinaleTask(MinecraftServer server, UUID id) {
+      return FINALE_TASK.equals(activeId(server, id));
+   }
+
+   /** Ends the player's Last Task with no reward or penalty. {@code reveal} (if not null) is shown to that player only. */
+   static void finishFinaleTask(MinecraftServer server, ServerPlayer p, String reveal) {
+      if (p != null) {
+         removeBooks(p);
+      }
+      if (p != null && !hasFinaleTask(server, p.getUUID())) {
+         return;
+      }
+      if (p != null) {
+         setActive(server, p.getUUID(), null);
+         if (reveal != null) {
+            p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 100, 30));
+            p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("Task complete").withStyle(new ChatFormatting[]{ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD})));
+            p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal(reveal).withStyle(new ChatFormatting[]{ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC})));
+         }
+      }
+   }
+
+   /** Drops every Last Task (used when the finale ends or is cancelled). */
+   static void removeFinaleTasks(MinecraftServer server) {
+      TaskSystem.Data d = data(server);
+      d.active.removeIf(e -> e.endsWith("|" + FINALE_TASK));
+      d.setDirty();
+      for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+         removeBooks(p);
+         ensureBook(p);
+      }
    }
 
    public static void setPlannedTask(UUID player, String taskId) {
@@ -318,6 +381,23 @@ public final class TaskSystem {
    }
 
    private static ItemStack makeBook(TaskSystem.Task t, UUID owner) {
+      if (isFinale(t)) {
+         ItemStack last = new ItemStack(Items.WRITTEN_BOOK);
+         MutableComponent lastPage = Component.literal("The Last Task\n\n")
+            .withStyle(new ChatFormatting[]{ChatFormatting.DARK_RED, ChatFormatting.BOLD})
+            .append(Component.literal(t.text.replace("{season}", finaleSeasonName) + "\n\n").withStyle(new ChatFormatting[]{ChatFormatting.BLACK, ChatFormatting.ITALIC}))
+            .append(Component.literal("Only the last heart may finish this.").withStyle(ChatFormatting.DARK_GRAY));
+         last.set(
+            DataComponents.WRITTEN_BOOK_CONTENT,
+            new WrittenBookContent(Filterable.passThrough("The Last Task"), "The Watchers", 0, List.of(Filterable.passThrough(lastPage)), true)
+         );
+         CompoundTag lastTag = new CompoundTag();
+         lastTag.putString("pecolife_task", t.id);
+         lastTag.putString("owner", owner.toString());
+         last.set(DataComponents.CUSTOM_DATA, CustomData.of(lastTag));
+         return last;
+      }
+
       boolean social = "social".equals(t.type);
       boolean damage = "damage_player".equals(t.type);
       boolean kill = "kill_player".equals(t.type);
@@ -455,6 +535,7 @@ public final class TaskSystem {
 
          for (TaskSystem.Task t : tasks()) {
             if (t.difficulty.equals(diff)
+               && !isFinale(t)
                && !had.contains(t.id)
                && (!t.friendsOnly || friend)
                && Seasons.isTaskAllowed(t.id, t.difficulty, t.friendsOnly)) {
@@ -485,7 +566,7 @@ public final class TaskSystem {
    }
 
    public static void sessionStart(MinecraftServer server) {
-      if (!Seasons.isEnabled("statue_tasks")) {
+      if (!Seasons.isEnabled("statue_tasks") || Finale.active()) {
          return;
       }
       guessedThisSession.clear();
@@ -523,13 +604,15 @@ public final class TaskSystem {
             if (t != null) {
                d.owed.add(id + "|" + t.id);
             }
+         } else if (isFinale(t)) {
+            continue;
          } else if (t != null) {
             removeBooks(p);
             fail(server, p, t, false);
          }
       }
 
-      d.active.clear();
+      d.active.removeIf(e -> !e.endsWith("|" + FINALE_TASK));
       PENDING.clear();
       d.setDirty();
    }
@@ -741,7 +824,7 @@ public final class TaskSystem {
                   if (p != null && p.isAlive() && p.level() == level) {
                      String id = activeId(server, owner);
                      TaskSystem.Task t = id == null ? null : byId(id);
-                     if (t != null && id.equals(taskOf(bookEntity.getItem()))) {
+                     if (t != null && !isFinale(t) && id.equals(taskOf(bookEntity.getItem()))) {
                         List<ItemEntity> others = new ArrayList<>();
                         List<ItemStack> stacks = new ArrayList<>();
 
@@ -913,6 +996,10 @@ public final class TaskSystem {
       if (pend != null && server.getTickCount() <= pend.expires) {
          String id = activeId(server, p.getUUID());
          TaskSystem.Task t = id == null ? null : byId(id);
+         if (isFinale(t)) {
+            p.sendSystemMessage(Watchers.chat(line("finale_handin", "Only the last heart may finish this.")));
+            return 0;
+         }
          if (t != null && hasBook(p)) {
             String[] parts = pend.statue.split(";");
             ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(parts[0])));
@@ -961,6 +1048,9 @@ public final class TaskSystem {
    }
 
    private static void pass(MinecraftServer server, ServerPlayer p, TaskSystem.Task t, ServerLevel level, BlockPos pos) {
+      if (isFinale(t)) {
+         return;
+      }
       effects(level, pos, true);
       p.sendSystemMessage(Watchers.chat(line("task_pass", "We are satisfied.")));
       giveReward(p, t, reward(t.difficulty, "pass"));
@@ -1001,6 +1091,9 @@ public final class TaskSystem {
    }
 
    private static void fail(MinecraftServer server, ServerPlayer p, TaskSystem.Task t, boolean atStatue, ServerLevel level, BlockPos pos) {
+      if (isFinale(t)) {
+         return;
+      }
       if (level != null) {
          effects(level, pos, false);
       }

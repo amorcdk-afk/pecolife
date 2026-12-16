@@ -1361,6 +1361,16 @@
       "items": [],
       "friendsOnly": false,
       "loreReveal": "Mercy is easy to promise and hard to need."
+    },
+    {
+      "id": "finale_win",
+      "difficulty": "finale",
+      "text": "Win {season}.",
+      "type": "finale",
+      "neverRandom": true,
+      "items": [],
+      "friendsOnly": false,
+      "loreReveal": "You did what we asked. Now see what it costs."
     }
   ]
 }

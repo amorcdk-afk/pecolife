@@ -321,7 +321,7 @@ public final class Choice {
    }
 
    public static boolean tryChoose(ServerPlayer p, Entity target) {
-      if (!Seasons.isEnabled("statue")) {
+      if (!Seasons.isEnabled("statue") || Finale.statueClosed()) {
          return false;
       }
       if (p.level().dimension() != DeathDimension.REALM) {

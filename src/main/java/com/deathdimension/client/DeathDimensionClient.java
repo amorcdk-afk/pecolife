@@ -54,6 +54,7 @@ public class DeathDimensionClient implements ClientModInitializer {
       GalleryLock.register();
       RedAura.register();
       SnailClient.register();
+      CrownView.register();
       TETHER_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.tether", 89, CATEGORY));
       SKIN_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.skins", 74, CATEGORY));
       ClientPlayConnectionEvents.JOIN.register((Join)(handler, sender, client) -> SkinManager.resend());

@@ -78,6 +78,7 @@ public final class Lives {
                      .withStyle(new ChatFormatting[]{ChatFormatting.DARK_RED, ChatFormatting.BOLD}),
                   false
                );
+            Finale.onEliminated(p.level().getServer(), p);
             ServerLevel level = p.level();
             LightningBolt bolt = (LightningBolt)EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
             if (bolt != null) {

@@ -54,6 +54,11 @@ public final class Boogey {
    private Boogey() {
    }
 
+   /** Boogeyman rules are on this season and the finale hasn't switched them off. */
+   public static boolean rules() {
+      return Seasons.isEnabled("boogeyman_rules") && !Finale.boogeymanOff();
+   }
+
    public static boolean isBoogeyman(ServerPlayer p) {
       return boogeymen.contains(p.getUUID());
    }
@@ -69,7 +74,7 @@ public final class Boogey {
                (LiteralArgumentBuilder)Commands.literal("peco")
                   .then(
                      ((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("boogy").executes(c -> {
-                              if (!Seasons.isEnabled("boogeyman_rules")) {
+                              if (!Boogey.rules()) {
                                  ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("Not active this season."));
                                  return 0;
                               }
@@ -80,7 +85,7 @@ public final class Boogey {
                               ((LiteralArgumentBuilder)Commands.literal("on").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
                                  .executes(
                                     c -> {
-                                       if (!Seasons.isEnabled("boogeyman_rules")) {
+                                       if (!Boogey.rules()) {
                                           ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("Not active this season."));
                                           return 0;
                                        }
@@ -95,7 +100,7 @@ public final class Boogey {
                                  )
                            ))
                         .then(((LiteralArgumentBuilder)Commands.literal("off").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))).executes(c -> {
-                           if (!Seasons.isEnabled("boogeyman_rules")) {
+                           if (!Boogey.rules()) {
                               ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("Not active this season."));
                               return 0;
                            }
@@ -105,7 +110,7 @@ public final class Boogey {
                            return 1;
                         }))
                         .then(((LiteralArgumentBuilder)Commands.literal("force").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))).executes(c -> {
-                           if (!Seasons.isEnabled("boogeyman_rules")) {
+                           if (!Boogey.rules()) {
                               ((CommandSourceStack)c.getSource()).sendFailure(Component.literal("Not active this season."));
                               return 0;
                            }
@@ -179,7 +184,7 @@ public final class Boogey {
             }
          }
 
-         if (Seasons.isEnabled("boogeyman_rules")
+         if (Boogey.rules()
             && enabled
             && Session.running()
             && assignedForSession != Session.id()
@@ -267,7 +272,7 @@ public final class Boogey {
    }
 
    public static boolean chooseAnother(MinecraftServer server) {
-      if (!Seasons.isEnabled("boogeyman_rules")) {
+      if (!Boogey.rules()) {
          return false;
       }
       List<ServerPlayer> pool = new ArrayList<>();
@@ -288,7 +293,7 @@ public final class Boogey {
    }
 
    public static void onKill(ServerPlayer killer) {
-      if (!Seasons.isEnabled("boogeyman_rules")) {
+      if (!Boogey.rules()) {
          return;
       }
       if (boogeymen.remove(killer.getUUID())) {
@@ -325,7 +330,7 @@ public final class Boogey {
    }
 
    public static void fail(ServerPlayer p, MinecraftServer server) {
-      if (!Seasons.isEnabled("boogeyman_rules")) {
+      if (!Boogey.rules()) {
          return;
       }
       p.entityTags().remove("dd_boogeyman");

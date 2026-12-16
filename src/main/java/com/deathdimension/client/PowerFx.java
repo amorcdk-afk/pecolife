@@ -43,6 +43,7 @@ public final class PowerFx {
             helper.register(new CorruptionLayer(ar));
             helper.register(new PowerLayer(ar));
             helper.register(new RedAura.Layer(ar));
+            helper.register(new CrownLayer(ar));
          }
       });
       PowerView.LISTENERS.add(PowerFx::onSync);

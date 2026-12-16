@@ -52,6 +52,21 @@ public final class Skins {
       }
    }
 
+   /** Shows the Watcher skin on the owner for everyone (used while Peco is bound). */
+   public static void showWatcher(MinecraftServer server) {
+      UUID owner = Watchers.data(server).owner;
+      byte[] png = watcherPng();
+      if (owner != null && png.length > 0) {
+         CURRENT.put(owner, png);
+         Net.SkinShow show = new Net.SkinShow(owner, png);
+         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (ServerPlayNetworking.canSend(p, Net.SkinShow.TYPE)) {
+               ServerPlayNetworking.send(p, show);
+            }
+         }
+      }
+   }
+
    public static void register() {
       ServerPlayNetworking.registerGlobalReceiver(Net.SkinUpload.TYPE, (payload, ctx) -> {
          byte[] png = payload.png();

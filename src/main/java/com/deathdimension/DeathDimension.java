@@ -55,6 +55,8 @@ public class DeathDimension implements ModInitializer {
       Skins.register();
       Powers.register();
       Gallery.register();
+      Winner.register();
+      Finale.register();
       NoHelmets.register();
       Border.register();
       SeasonStart.register();
@@ -196,7 +198,7 @@ public class DeathDimension implements ModInitializer {
    }
 
    private static void sendToRealm(ServerPlayer player, ServerLevel realm) {
-      if (!Seasons.isEnabled("statue")) {
+      if (!Seasons.isEnabled("statue") || Finale.statueClosed()) {
          return;
       }
       BlockPos base = Choice.baseOf(realm.getServer(), player.getUUID());

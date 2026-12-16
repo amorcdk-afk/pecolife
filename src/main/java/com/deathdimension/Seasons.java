@@ -59,7 +59,9 @@ public final class Seasons {
       "end_fight",
       "ascension_deal",
       "snail_skin_uploads",
-      "season_intro"
+      "season_intro",
+      "winner_ceremony",
+      "finale"
    );
 
    private static final Map<String, Set<String>> DEPENDENCIES = Map.of(
@@ -70,7 +72,9 @@ public final class Seasons {
       "judgement",
       Set.of("boogeyman_rules"),
       "ascension_deal",
-      Set.of("end_fight", "wildcards")
+      Set.of("end_fight", "wildcards"),
+      "finale",
+      Set.of("winner_ceremony")
    );
 
    private static final List<String> BUILTIN_IDS = List.of("season1", "season2", "season3");

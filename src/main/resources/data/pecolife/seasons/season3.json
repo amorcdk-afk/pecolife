@@ -17,7 +17,9 @@
     "end_fight",
     "ascension_deal",
     "snail_skin_uploads",
-    "season_intro"
+    "season_intro",
+    "winner_ceremony",
+    "finale"
   ],
   "powers": [
     "air_dash", "bouncy", "night_heart", "woolly", "watchers_eyes", "climb", "crawl",

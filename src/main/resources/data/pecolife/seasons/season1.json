@@ -13,6 +13,8 @@
     "statue_tasks",
     "wildcards",
     "season_intro",
+    "winner_ceremony",
+    "finale",
     "snail_skin_uploads"
   ],
   "powers": ["air_dash", "bouncy", "night_heart", "woolly", "watchers_eyes", "ward_protection", "climb", "crawl"],

@@ -11,6 +11,7 @@ public class SnailRenderer extends MobRenderer<Snail, SnailRenderState, SnailMod
 
    public SnailRenderer(EntityRendererProvider.Context ctx) {
       super(ctx, new SnailModel(ctx.bakeLayer(SnailClient.SNAIL_LAYER)), 0.3F);
+      this.addLayer(new SnailCrownLayer(this));
    }
 
    @Override
@@ -26,6 +27,7 @@ public class SnailRenderer extends MobRenderer<Snail, SnailRenderState, SnailMod
       state.ticksInState = entity.ticksInVisualState();
       state.distanceToOwner = entity.distanceToOwnerClient();
       state.skinTexture = SnailClient.resolveSkin(entity.owner(), state.snailName);
+      state.crown = CrownView.type(entity.owner());
    }
 
    @Override
