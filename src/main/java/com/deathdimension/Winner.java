@@ -102,7 +102,7 @@ public final class Winner {
    private static final Random RNG = new Random();
    private static final double RING_RADIUS = 8.0;
 
-   public record HallEntry(int season, String seasonName, String winnerName, UUID uuid, String date, String ending) {
+   public record HallEntry(int season, String seasonName, String winnerName, UUID uuid, String date, String ending, boolean peco) {
       static final Codec<HallEntry> CODEC = RecordCodecBuilder.create(
          i -> i.group(
                Codec.INT.fieldOf("season").forGetter(HallEntry::season),
@@ -110,7 +110,8 @@ public final class Winner {
                Codec.STRING.optionalFieldOf("winner_name", "").forGetter(HallEntry::winnerName),
                UUIDUtil.CODEC.fieldOf("uuid").forGetter(HallEntry::uuid),
                Codec.STRING.optionalFieldOf("date", "").forGetter(HallEntry::date),
-               Codec.STRING.optionalFieldOf("ending", "trapped").forGetter(HallEntry::ending)
+               Codec.STRING.optionalFieldOf("ending", "trapped").forGetter(HallEntry::ending),
+               Codec.BOOL.optionalFieldOf("peco", false).forGetter(HallEntry::peco)
             )
             .apply(i, HallEntry::new)
       );
@@ -493,7 +494,7 @@ public final class Winner {
          d.ceremonySeason = season(server);
          d.watchLeft = 0;
          d.seasonWinner = winnerId;
-         d.hall.add(new HallEntry(season(server), SeasonStart.data(server).name, winnerName, winnerId, LocalDate.now().toString(), ending));
+         d.hall.add(new HallEntry(season(server), SeasonStart.data(server).name, winnerName, winnerId, LocalDate.now().toString(), ending, peco));
          d.setDirty();
          ops(server, "Ceremony started: ending " + ending + ".");
          Finale.onCeremonyStart(server, w);
@@ -817,7 +818,8 @@ public final class Winner {
    static Map<UUID, Integer> crowns(MinecraftServer server) {
       Map<UUID, Integer> out = new HashMap<>();
       for (HallEntry e : data(server).hall) {
-         out.put(e.uuid(), e.ending().equals("freed") ? 2 : 1);
+         // 1 cracked obsidian, 2 freed gold, 3 Peco bound thorns, 4 Peco denied thorns
+         out.put(e.uuid(), e.ending().equals("freed") ? 2 : (e.peco() ? (e.ending().equals("denied") ? 4 : 3) : 1));
       }
       return out;
    }
@@ -1029,7 +1031,12 @@ public final class Winner {
          if (hall.isEmpty()) {
             return;
          }
-         for (HallEntry e : hall) {
+         // Only each player's newest win counts (a later "freed" ends the old glow).
+         Map<UUID, HallEntry> newest = new HashMap<>();
+         for (HallEntry h : hall) {
+            newest.put(h.uuid(), h);
+         }
+         for (HallEntry e : newest.values()) {
             if (e.ending().equals("trapped") && !(phase == CEREMONY && e.uuid().equals(winnerId))) {
                ServerPlayer p = server.getPlayerList().getPlayer(e.uuid());
                if (p != null && p.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) {

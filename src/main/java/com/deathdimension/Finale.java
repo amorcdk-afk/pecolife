@@ -275,7 +275,7 @@ public final class Finale {
          Settings s = loadConfig();
          err = applyOptions(s, options);
          if (err == null) {
-            String cmd = "/finale confirm" + (options == null || options.isBlank() ? "" : " " + options.trim());
+            String cmd = "/peco finale confirm" + (options == null || options.isBlank() ? "" : " " + options.trim());
             MutableComponent msg = Component.literal("Start the season finale? Settings: " + describe(s) + "  ").withStyle(ChatFormatting.GOLD);
             msg.append(
                Component.literal("[Begin the finale]")
@@ -672,21 +672,23 @@ public final class Finale {
       UseItemCallback.EVENT.register((player, level, hand) -> frozen(player) ? InteractionResult.FAIL : InteractionResult.PASS);
       UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> frozen(player) ? InteractionResult.FAIL : InteractionResult.PASS);
       CommandRegistrationCallback.EVENT.register((dispatcher, ctx, sel) -> dispatcher.register(
-         Commands.literal("finale")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-            .then(
-               Commands.literal("start")
-                  .executes(c -> gate(c.getSource()) ? askStart(c.getSource(), "") : 0)
-                  .then(Commands.argument("options", StringArgumentType.greedyString()).executes(c -> gate(c.getSource()) ? askStart(c.getSource(), StringArgumentType.getString(c, "options")) : 0))
-            )
-            .then(
-               Commands.literal("confirm")
-                  .executes(c -> gate(c.getSource()) ? confirmStart(c.getSource(), "") : 0)
-                  .then(Commands.argument("options", StringArgumentType.greedyString()).executes(c -> gate(c.getSource()) ? confirmStart(c.getSource(), StringArgumentType.getString(c, "options")) : 0))
-            )
-            .then(Commands.literal("stop").executes(c -> stop(c.getSource())))
-            .then(Commands.literal("status").executes(c -> status(c.getSource())))
-            .then(Commands.literal("settings").executes(c -> settings(c.getSource())))
+         Commands.literal("peco").then(
+            Commands.literal("finale")
+               .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+               .then(
+                  Commands.literal("start")
+                     .executes(c -> gate(c.getSource()) ? askStart(c.getSource(), "") : 0)
+                     .then(Commands.argument("options", StringArgumentType.greedyString()).executes(c -> gate(c.getSource()) ? askStart(c.getSource(), StringArgumentType.getString(c, "options")) : 0))
+               )
+               .then(
+                  Commands.literal("confirm")
+                     .executes(c -> gate(c.getSource()) ? confirmStart(c.getSource(), "") : 0)
+                     .then(Commands.argument("options", StringArgumentType.greedyString()).executes(c -> gate(c.getSource()) ? confirmStart(c.getSource(), StringArgumentType.getString(c, "options")) : 0))
+               )
+               .then(Commands.literal("stop").executes(c -> stop(c.getSource())))
+               .then(Commands.literal("status").executes(c -> status(c.getSource())))
+               .then(Commands.literal("settings").executes(c -> settings(c.getSource())))
+         )
       ));
    }
 }

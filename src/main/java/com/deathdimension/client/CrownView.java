@@ -55,6 +55,14 @@ public final class CrownView {
       -3, 0, -4, 1, 5, 1, 2, 0, 3, 1, 4, 1, -4, 0, 1, 1, 6, 1, 3, 0, -1, 1, 3, 1,
       -4, -1, -4, 8, 1, 1, -4, -1, 3, 8, 1, 1);
 
+   private static final Identifier TEX_THORN_BOUND = DeathDimension.id("textures/entity/crown/thorn_bound.png");
+   private static final Identifier TEX_THORN_DENIED = DeathDimension.id("textures/entity/crown/thorn_denied.png");
+   // Peco's crowns are crowns of thorns: bound (survived) and denied (died, refused release).
+   private static final ModelPart THORN_BOUND = thorns(0.0F, 4.5F, 2.0F, false);
+   private static final ModelPart THORN_BOUND_GLOW = thorns(0.4F, 4.5F, 2.0F, false);
+   private static final ModelPart THORN_DENIED = thorns(0.0F, 8.0F, 3.0F, true);
+   private static final ModelPart THORN_DENIED_GLOW = thorns(0.4F, 8.0F, 3.0F, true);
+
    private CrownView() {
    }
 
@@ -66,6 +74,42 @@ public final class CrownView {
       }
       mesh.getRoot().addOrReplaceChild("c", b, PartPose.ZERO);
       return mesh.getRoot().bake(64, 64);
+   }
+
+   private static void box(java.util.List<Float> b, float x, float y, float z, float w, float h, float d) {
+      b.add(x);
+      b.add(y);
+      b.add(z);
+      b.add(w);
+      b.add(h);
+      b.add(d);
+   }
+
+   /** A thin bramble band with tall thorns on top and short ones pointing outward. */
+   private static ModelPart thorns(float grow, float tall, float out, boolean broken) {
+      java.util.List<Float> b = new java.util.ArrayList<>();
+      box(b, -4, -1.5F, -4, 8, 1.5F, 1);
+      box(b, -4, -1.5F, 3, 8, 1.5F, 1);
+      box(b, -4, -1.5F, -3, 1, 1.5F, 6);
+      box(b, 3, -1.5F, -3, 1, 1.5F, broken ? 3 : 6);
+      float[][] pos = {{-4, -4}, {-1.5F, -4}, {1, -4}, {3, -4}, {-4, 3}, {-1.5F, 3}, {1, 3}, {3, 3}, {-4, -1.5F}, {-4, 1}, {3, -1.5F}, {3, 1}};
+      for (int i = 0; i < pos.length; i++) {
+         float h = tall * (0.5F + 0.5F * ((i * 5) % 4) / 3.0F);
+         box(b, pos[i][0], -1.5F - h, pos[i][1], 1, h, 1);
+      }
+      box(b, -4 - out, -1.2F, -2, out, 0.8F, 0.8F);
+      box(b, -4 - out, -1.2F, 1.5F, out, 0.8F, 0.8F);
+      box(b, 4, -1.2F, -2, out, 0.8F, 0.8F);
+      box(b, 4, -1.2F, 1.5F, out, 0.8F, 0.8F);
+      box(b, -2, -1.2F, -4 - out, 0.8F, 0.8F, out);
+      box(b, 1.5F, -1.2F, -4 - out, 0.8F, 0.8F, out);
+      box(b, -2, -1.2F, 4, 0.8F, 0.8F, out);
+      box(b, 1.5F, -1.2F, 4, 0.8F, 0.8F, out);
+      float[] arr = new float[b.size()];
+      for (int i = 0; i < arr.length; i++) {
+         arr[i] = b.get(i);
+      }
+      return mk(grow, arr);
    }
 
    public static int type(UUID id) {
@@ -84,9 +128,10 @@ public final class CrownView {
             return;
          }
          for (Player p : client.level.players()) {
-            if (type(p.getUUID()) == 1 && !p.isInvisible() && RNG.nextInt(3) == 0) {
+            int t = type(p.getUUID());
+            if ((t == 1 || t == 3 || t == 4) && !p.isInvisible() && RNG.nextInt(3) == 0) {
                client.level.addParticle(
-                  ParticleTypes.DRIPPING_OBSIDIAN_TEAR,
+                  t == 4 ? ParticleTypes.CRIMSON_SPORE : ParticleTypes.DRIPPING_OBSIDIAN_TEAR,
                   p.getX() + (RNG.nextDouble() - 0.5) * 0.5,
                   p.getY() + p.getBbHeight() + 0.45,
                   p.getZ() + (RNG.nextDouble() - 0.5) * 0.5,
@@ -121,6 +166,15 @@ public final class CrownView {
          draw(c, ps, WHOLE, RenderTypes.entityCutout(TEX_FREED), light, -1);
          float pulse = 0.55F + 0.25F * (float)Math.sin(age * 0.12F);
          draw(c, ps, WHOLE_GLOW, RenderTypes.entityTranslucentEmissive(TEX_GLOW), 15728880, ((int)(pulse * 255.0F) << 24) | 0xFFFFFF);
+      } else if (type == 3) {
+         draw(c, ps, THORN_BOUND, RenderTypes.entityCutout(TEX_THORN_BOUND), light, -1);
+         draw(c, ps, CHAINS, RenderTypes.entityTranslucent(TEX_CHAIN), light, -1);
+         float pulse = 0.35F + 0.2F * (float)Math.sin(age * 0.1F);
+         draw(c, ps, THORN_BOUND_GLOW, RenderTypes.entityTranslucentEmissive(TEX_GLOW), 15728880, ((int)(pulse * 255.0F) << 24) | 0x9040FF);
+      } else if (type == 4) {
+         draw(c, ps, THORN_DENIED, RenderTypes.entityCutout(TEX_THORN_DENIED), light, -1);
+         float pulse = 0.35F + 0.25F * (float)Math.sin(age * 0.14F);
+         draw(c, ps, THORN_DENIED_GLOW, RenderTypes.entityTranslucentEmissive(TEX_GLOW), 15728880, ((int)(pulse * 255.0F) << 24) | 0xFF2020);
       } else {
          draw(c, ps, CRACKED, RenderTypes.entityCutout(TEX_TRAPPED), light, -1);
          draw(c, ps, CHAINS, RenderTypes.entityTranslucent(TEX_CHAIN), light, -1);
