@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
@@ -313,9 +314,54 @@ public final class Snails {
       return snail;
    }
 
+   // Built-in default snail names by username, applied automatically the first time that
+   // player's snail would spawn - unlike presetNames (set per-UUID via the /peco snail preset
+   // command, which needs the player online), this works for anyone on the list whether or not
+   // they've ever joined yet. An explicit /peco snail preset still takes priority over this.
+   private static final Map<String, String> BUILT_IN_PRESET_NAMES_BY_USERNAME = new HashMap<>();
+
+   static {
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("cjpressplay", "CjShellPlay");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("delects", "Snailects");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("lofi_liam", "lofi_slime");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("eliroks123", "elishells123");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("geyzor", "Snailzor");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("itsjustlucca", "itsjustmollusca");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("starburst__", "Snailburst__");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("foivenss", "foivenSnail");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("evansnight", "Evansnail");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("premiumboot6130", "PremiumShell6130");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("ynsmango", "YNSnailgo");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("viddiram3", "ViddiSnail3");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("toomuchmemory", "TooMuchMollusk");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("junebugcraft", "JuneslugCraft");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("ikade0_0", "Snailkade0_0");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("pookadooks1", "pookaslugs1");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("geuftreup", "Gastreup");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("snotfaceduck", "SnotFaceSlug");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("mr_quakin", "Mr_Snailin");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("justtpython", "justtsnailthon");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("rooser", "Roosnail");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("meshon8566", "Meshell8566");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("itsshinseiki", "itsshellseiki");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("itzaxis", "itzsnaxis");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("pythonyt", "Slimethonyt");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("tangocal", "Tangastrocal");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("mastercrafter_30", "MasterSnailer_30");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("julakapoela", "JulaSnailula");
+      BUILT_IN_PRESET_NAMES_BY_USERNAME.put("pecopark78965432", "Garry");
+   }
+
+   private static String builtInPresetName(ServerPlayer p) {
+      return BUILT_IN_PRESET_NAMES_BY_USERNAME.get(p.getName().getString().toLowerCase(Locale.ROOT));
+   }
+
    private static Snails.Record newRecord(Snails.Data d, ServerPlayer p) {
       Snails.Record rec = new Snails.Record();
       String preset = d.presetNames.get(p.getUUID());
+      if (preset == null) {
+         preset = builtInPresetName(p);
+      }
       rec.name = preset != null ? preset : randomDefaultName();
       rec.dimension = p.level().dimension().identifier().toString();
       rec.x = p.getX();
