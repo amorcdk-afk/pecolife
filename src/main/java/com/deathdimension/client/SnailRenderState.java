@@ -11,4 +11,5 @@ public class SnailRenderState extends LivingEntityRenderState {
    public float distanceToOwner = 1000.0F;
    public Identifier skinTexture;
    public int crown;
+   public net.minecraft.client.model.geom.ModelPart customModel;
 }

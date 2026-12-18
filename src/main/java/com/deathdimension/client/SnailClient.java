@@ -63,6 +63,7 @@ public final class SnailClient {
       });
 
       SnailSkinClient.register();
+      SnailCustomModel.register();
    }
 
    /** Admin-supplied per-username textures, then the uploaded/approved skin, then the default. */

@@ -768,7 +768,7 @@ public final class TaskSystem {
       return out;
    }
 
-   private static boolean nearStatue(ServerLevel level, Vec3 at, double r) {
+   static boolean nearStatue(ServerLevel level, Vec3 at, double r) {
       for (BlockPos b : statuesIn(level)) {
          if (Vec3.atCenterOf(b).distanceToSqr(at) <= r * r) {
             return true;

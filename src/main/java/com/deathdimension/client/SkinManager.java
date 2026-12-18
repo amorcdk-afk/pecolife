@@ -28,6 +28,11 @@ public final class SkinManager {
    private static int counter = 0;
    private static boolean loaded = false;
    private static boolean locked = false;
+   /** The player's real Mojang skin (PNG), fetched once; shared through the mod on offline-mode servers. */
+   private static volatile byte[] realPng = new byte[0];
+   private static boolean realTried = false;
+   private static byte[] lastSent;
+   private static final java.util.Set<UUID> SLIM = new java.util.HashSet<>();
 
    private SkinManager() {
    }
@@ -48,6 +53,7 @@ public final class SkinManager {
 
       ClientPlayConnectionEvents.DISCONNECT.register((Disconnect)(handler, client) -> {
          locked = false;
+         lastSent = null;
          client.execute(() -> {
             for (ResourceTexture t : SHOWN.values()) {
                client.getTextureManager().release(t.texturePath());
@@ -56,6 +62,7 @@ public final class SkinManager {
             SHOWN.clear();
          });
       });
+      ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> fetchReal());
       ClientPlayNetworking.registerGlobalReceiver(Net.SkinShow.TYPE, (payload, ctx) -> {
          Minecraft mc = Minecraft.getInstance();
          if (mc.player != null && payload.player().equals(mc.player.getUUID())) {
@@ -138,9 +145,13 @@ public final class SkinManager {
 
    private static void push() {
       load();
-      if (!locked && SeasonsClient.isEnabled("snail_skin_uploads")) {
+      Minecraft mcNow = Minecraft.getInstance();
+      boolean feature = SeasonsClient.isEnabled("snail_skin_uploads");
+      // On an offline-mode server the game gives everyone a default skin (it is not "secure"): share the real one.
+      boolean offlineServer = mcNow.player != null && !mcNow.player.getSkin().secure();
+      if (!locked && (feature || offlineServer)) {
          byte[] png = new byte[0];
-         String name = CHOICE[lives];
+         String name = feature ? CHOICE[lives] : null;
          if (name != null) {
             try {
                Path f = folder().resolve(name).normalize();
@@ -157,8 +168,21 @@ public final class SkinManager {
             png = new byte[0];
          }
 
+         if (png.length == 0 && offlineServer) {
+            png = realPng;
+         }
+
+         // Nothing changed since the last upload: don't re-send (and re-create textures) every second.
+         if (java.util.Arrays.equals(png, lastSent)) {
+            return;
+         }
+
+         lastSent = png;
+
          Minecraft mc = Minecraft.getInstance();
-         if (mc.player != null) {
+         if (mc.player != null && png.length > 0) {
+            show(mc.player.getUUID(), png);
+         } else if (mc.player != null && !offlineServer) {
             show(mc.player.getUUID(), png);
          }
 
@@ -166,6 +190,60 @@ public final class SkinManager {
             ClientPlayNetworking.send(new Net.SkinUpload(png));
          }
       }
+   }
+
+   /** Downloads the logged-in account's skin once (its URL is in the session profile) so it can be shared. */
+   private static void fetchReal() {
+      Minecraft mc = Minecraft.getInstance();
+      if (realTried) {
+         push();
+         return;
+      }
+      realTried = true;
+      String url = skinUrl(mc.getGameProfile());
+      if (url == null && mc.getProfileResult() != null) {
+         url = skinUrl(mc.getProfileResult().profile());
+      }
+      if (url == null) {
+         DeathDimension.LOGGER.info("No skin URL on the session profile; offline-mode servers will show the default skin.");
+         return;
+      }
+      String fetch = url;
+      java.util.concurrent.CompletableFuture.runAsync(() -> {
+         try {
+            java.net.URI uri = java.net.URI.create(fetch);
+            if (!"https".equals(uri.getScheme()) || uri.getHost() == null || !uri.getHost().endsWith(".minecraft.net")) {
+               return;
+            }
+            java.net.http.HttpResponse<byte[]> r = java.net.http.HttpClient.newHttpClient().send(
+               java.net.http.HttpRequest.newBuilder(uri).timeout(java.time.Duration.ofSeconds(10)).build(),
+               java.net.http.HttpResponse.BodyHandlers.ofByteArray()
+            );
+            byte[] b = r.body();
+            if (r.statusCode() == 200 && b.length > 8 && b.length <= 30000 && (b[0] & 255) == 137 && b[1] == 80 && b[2] == 78 && b[3] == 71) {
+               realPng = b;
+               mc.execute(SkinManager::push);
+            }
+         } catch (Exception e) {
+            DeathDimension.LOGGER.warn("Could not download own skin: {}", e.toString());
+         }
+      });
+   }
+
+   private static String skinUrl(com.mojang.authlib.GameProfile gp) {
+      try {
+         if (gp == null) {
+            return null;
+         }
+         for (com.mojang.authlib.properties.Property p : gp.properties().get("textures")) {
+            String json = new String(java.util.Base64.getDecoder().decode(p.value()), java.nio.charset.StandardCharsets.UTF_8);
+            com.google.gson.JsonObject skin = com.google.gson.JsonParser.parseString(json).getAsJsonObject().getAsJsonObject("textures").getAsJsonObject("SKIN");
+            return skin.get("url").getAsString();
+         }
+      } catch (RuntimeException e) {
+         // no usable textures property
+      }
+      return null;
    }
 
    private static void show(UUID id, byte[] png) {
@@ -184,6 +262,13 @@ public final class SkinManager {
                   return;
                }
 
+               boolean slim = img.getHeight() == 64 && ((img.getPixel(55, 20) >>> 24) & 255) == 0;
+               if (slim) {
+                  SLIM.add(id);
+               } else {
+                  SLIM.remove(id);
+               }
+
                Identifier tex = DeathDimension.id("skin/" + id.toString().replace("-", "") + "_" + counter++);
                mc.getTextureManager().register(tex, new DynamicTexture(() -> "pecolife skin", img));
                SHOWN.put(id, new ResourceTexture(tex, tex));
@@ -196,6 +281,12 @@ public final class SkinManager {
 
    public static PlayerSkin override(UUID id, PlayerSkin original) {
       ResourceTexture t = SHOWN.get(id);
-      return t == null ? null : new PlayerSkin(t, original.cape(), original.elytra(), original.model(), original.secure());
+      if (t == null) {
+         return null;
+      }
+      net.minecraft.world.entity.player.PlayerModelType model = SLIM.contains(id)
+         ? net.minecraft.world.entity.player.PlayerModelType.SLIM
+         : net.minecraft.world.entity.player.PlayerModelType.WIDE;
+      return new PlayerSkin(t, original.cape(), original.elytra(), model, original.secure());
    }
 }

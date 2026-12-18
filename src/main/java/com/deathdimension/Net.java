@@ -48,6 +48,7 @@ public final class Net {
       PayloadTypeRegistry.serverboundPlay().register(Net.SnailSkinChunk.TYPE, Net.SnailSkinChunk.CODEC);
       PayloadTypeRegistry.serverboundPlay().register(Net.SnailSkinRequest.TYPE, Net.SnailSkinRequest.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.SnailSkinData.TYPE, Net.SnailSkinData.CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(Net.SnailModelData.TYPE, Net.SnailModelData.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.SnailWarn.TYPE, Net.SnailWarn.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.LivesSync.TYPE, Net.LivesSync.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(Net.CrownSync.TYPE, Net.CrownSync.CODEC);
@@ -560,6 +561,20 @@ public final class Net {
          buf.writeUtf(p.hash);
          buf.writeByteArray(p.png);
       }, buf -> new Net.SnailSkinData(buf.readUUID(), buf.readUtf(), buf.readByteArray(70000)));
+
+      public Type<? extends CustomPacketPayload> type() {
+         return TYPE;
+      }
+   }
+
+   /** A snail's custom model (Blockbench Bedrock .geo.json text), sent from the server's config folder. */
+   public record SnailModelData(UUID player, String hash, String json) implements CustomPacketPayload {
+      public static final Type<Net.SnailModelData> TYPE = new Type(DeathDimension.id("snail_model_data"));
+      public static final StreamCodec<RegistryFriendlyByteBuf, Net.SnailModelData> CODEC = CustomPacketPayload.codec((p, buf) -> {
+         buf.writeUUID(p.player);
+         buf.writeUtf(p.hash);
+         buf.writeUtf(p.json, 60000);
+      }, buf -> new Net.SnailModelData(buf.readUUID(), buf.readUtf(), buf.readUtf(60000)));
 
       public Type<? extends CustomPacketPayload> type() {
          return TYPE;

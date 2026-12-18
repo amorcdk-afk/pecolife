@@ -79,6 +79,44 @@ public final class SnailSkins {
       return skinDir(server, "pending").resolve(player + ".png");
    }
 
+   /**
+    * Skins kept only on the server: config/pecolife/snail_skins/<username>.png or <uuid>.png. They need no
+    * client file, upload or approval, and take priority over uploaded skins. (Username matches need the owner online.)
+    */
+   private static Path serverFolderFile(MinecraftServer server, UUID player) {
+      Path dir = FabricLoader.getInstance().getConfigDir().resolve("pecolife").resolve("snail_skins");
+      try {
+         Files.createDirectories(dir);
+         java.util.List<String> names = new java.util.ArrayList<>();
+         names.add(player + ".png");
+         ServerPlayer online = server.getPlayerList().getPlayer(player);
+         if (online != null) {
+            names.add(online.getGameProfile().name() + ".png");
+         }
+         try (java.util.stream.Stream<Path> files = Files.list(dir)) {
+            for (Path f : (Iterable<Path>) files::iterator) {
+               String fn = f.getFileName().toString();
+               for (String want : names) {
+                  if (fn.equalsIgnoreCase(want) && Files.isRegularFile(f)) {
+                     return f;
+                  }
+               }
+            }
+         }
+      } catch (IOException ignored) {
+      }
+      return null;
+   }
+
+   private static Path skinFor(MinecraftServer server, UUID player) {
+      Path fromConfig = serverFolderFile(server, player);
+      if (fromConfig != null) {
+         return fromConfig;
+      }
+      Path approved = approvedFile(server, player);
+      return Files.exists(approved) ? approved : null;
+   }
+
    private static Path approvedFile(MinecraftServer server, UUID player) {
       return skinDir(server, "approved").resolve(player + ".png");
    }
@@ -219,10 +257,39 @@ public final class SnailSkins {
 
    // ---------------------------------------------------------------- distribution
 
+   /** Custom snail shape, kept only on the server: config/pecolife/snail_models/<username or uuid>.json. */
+   private static void sendModel(ServerPlayer to, UUID owner) {
+      MinecraftServer server = to.level().getServer();
+      Path dir = FabricLoader.getInstance().getConfigDir().resolve("pecolife").resolve("snail_models");
+      String json = "";
+      try {
+         Files.createDirectories(dir);
+         java.util.List<String> names = new java.util.ArrayList<>();
+         names.add(owner + ".json");
+         ServerPlayer online = server.getPlayerList().getPlayer(owner);
+         if (online != null) {
+            names.add(online.getGameProfile().name() + ".json");
+         }
+         try (java.util.stream.Stream<Path> files = Files.list(dir)) {
+            for (Path f : (Iterable<Path>) files::iterator) {
+               String fn = f.getFileName().toString();
+               for (String want : names) {
+                  if (fn.equalsIgnoreCase(want) && Files.isRegularFile(f) && Files.size(f) <= 60000) {
+                     json = Files.readString(f);
+                  }
+               }
+            }
+         }
+      } catch (IOException ignored) {
+      }
+      ServerPlayNetworking.send(to, new Net.SnailModelData(owner, json.isEmpty() ? "" : hash(json.getBytes(java.nio.charset.StandardCharsets.UTF_8)), json));
+   }
+
    private static void replyWithSkin(ServerPlayer requester, UUID owner) {
       MinecraftServer server = requester.level().getServer();
-      Path approved = approvedFile(server, owner);
-      if (!Files.exists(approved)) {
+      sendModel(requester, owner);
+      Path approved = skinFor(server, owner);
+      if (approved == null) {
          ServerPlayNetworking.send(requester, new Net.SnailSkinData(owner, "", new byte[0]));
          return;
       }
@@ -236,8 +303,8 @@ public final class SnailSkins {
    }
 
    private static void pushApprovedSkin(MinecraftServer server, UUID owner) {
-      Path approved = approvedFile(server, owner);
-      if (!Files.exists(approved)) {
+      Path approved = skinFor(server, owner);
+      if (approved == null) {
          return;
       }
 

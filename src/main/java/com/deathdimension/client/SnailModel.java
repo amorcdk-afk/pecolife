@@ -230,6 +230,11 @@ public class SnailModel extends EntityModel<SnailRenderState> {
          scale(this.rootBone, rootScale);
       }
 
+      if (state.customModel != null && this.rootBone != null) {
+         // the owner's own shape is drawn by SnailCustomModel.Layer instead
+         scale(this.rootBone, 0.0F);
+      }
+
       if (this.gear != null) {
          float gearScale = wantGear ? gearPop(state) : 0.0F;
          scale(this.gear, gearScale);

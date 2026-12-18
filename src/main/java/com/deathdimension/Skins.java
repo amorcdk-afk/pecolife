@@ -78,7 +78,8 @@ public final class Skins {
                   if (w.length > 0) {
                      ServerPlayNetworking.send(from, new Net.SkinShow(from.getUUID(), w));
                   }
-               } else if (Seasons.isEnabled("snail_skin_uploads")) {
+               } else if (Seasons.isEnabled("snail_skin_uploads") || !ctx.server().usesAuthentication()) {
+                  // Offline-mode servers have no Mojang skins, so players share their real skin through the mod.
                   if (png.length == 0) {
                      CURRENT.remove(from.getUUID());
                   } else {
@@ -106,7 +107,7 @@ public final class Skins {
             }
          }
 
-         if (Seasons.isEnabled("snail_skin_uploads")) {
+         if (Seasons.isEnabled("snail_skin_uploads") || !server.usesAuthentication()) {
             for (Entry<UUID, byte[]> e : CURRENT.entrySet()) {
                if ((!watcherSkinActive || !e.getKey().equals(owner)) && ServerPlayNetworking.canSend(handler.getPlayer(), Net.SkinShow.TYPE)) {
                   ServerPlayNetworking.send(handler.getPlayer(), new Net.SkinShow(e.getKey(), e.getValue()));

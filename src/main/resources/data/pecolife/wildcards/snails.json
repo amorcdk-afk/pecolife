@@ -5,6 +5,9 @@
 
   "speed_fraction_of_owner": 0.6,
   "float_speed_blocks_per_second": 0.4,
+  "relentless_speed_blocks_per_second": 3.0,
+  "break_blocks": 1,
+  "break_interval_ticks": 8,
   "fall_cap_blocks_per_tick": 0.15,
 
   "lunge_trigger_distance": 7.0,

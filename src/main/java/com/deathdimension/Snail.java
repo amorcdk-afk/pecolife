@@ -58,6 +58,7 @@ public class Snail extends PathfinderMob {
    private int burnSoundCooldown;
    private int lavaSoundCooldown;
    private int lungeCooldown;
+   private int breakCooldown;
 
    public Snail(EntityType<? extends Snail> type, Level level) {
       super(type, level);
@@ -160,6 +161,25 @@ public class Snail extends PathfinderMob {
       }
    }
 
+   /** Smashes whatever solid blocks sit between the snail and its target (never bedrock or near a task statue). */
+   private void breakInTheWay(ServerLevel level, Vec3 toOwner) {
+      Vec3 dir = toOwner.lengthSqr() < 1.0E-4 ? Vec3.ZERO : toOwner.normalize();
+      for (double step = 0.7; step <= 1.5; step += 0.8) {
+         Vec3 at = this.position().add(dir.x * step, 0.0, dir.z * step);
+         int bx = net.minecraft.util.Mth.floor(at.x);
+         int bz = net.minecraft.util.Mth.floor(at.z);
+         int by = net.minecraft.util.Mth.floor(this.getY() + 0.25);
+         int height = toOwner.y > 0.5 ? 3 : 1;
+         for (int i = 0; i < height; i++) {
+            BlockPos pos = new BlockPos(bx, by + i, bz);
+            net.minecraft.world.level.block.state.BlockState st = level.getBlockState(pos);
+            if (!st.isAir() && st.getFluidState().isEmpty() && st.getDestroySpeed(level, pos) >= 0.0F && !TaskSystem.nearStatue(level, Vec3.atCenterOf(pos), 5.0)) {
+               level.destroyBlock(pos, false, this);
+            }
+         }
+      }
+   }
+
    public void beginTeleport() {
       this.teleportTicks = (int) WcConfig.num("snails", "anim_teleport_fade_ticks", 10);
       this.setVisualState(STATE_TELEPORTING);
@@ -174,6 +194,9 @@ public class Snail extends PathfinderMob {
    @Override
    public void tick() {
       super.tick();
+      if (!this.level().isClientSide() && this.isPaused()) {
+         this.setNoGravity(false);
+      }
       if (this.teleportTicks > 0) {
          this.teleportTicks--;
       }
@@ -282,7 +305,8 @@ public class Snail extends PathfinderMob {
          double movedThisTick = this.lastPosForProgress == null ? 1.0 : this.position().distanceTo(this.lastPosForProgress);
          if (movedThisTick < 0.01) {
             this.noProgressTicks++;
-            if (this.noProgressTicks > 10) {
+            // Relentless: stalled for a moment, or the owner is well above and no path is getting closer.
+            if (this.noProgressTicks > 10 || (owner.getY() - this.getY() > 2.5 && this.noProgressTicks > 3)) {
                this.usingFallbackApproach = true;
             }
          } else {
@@ -308,16 +332,28 @@ public class Snail extends PathfinderMob {
             this.yHeadRot = yaw;
          }
 
-         double floatSpeed = WcConfig.num("snails", "float_speed_blocks_per_second", 0.4) / 20.0;
-         Vec3 current = this.getDeltaMovement();
-         this.setDeltaMovement(horiz.x * floatSpeed, current.y, horiz.z * floatSpeed);
+         // Does anything to reach its target: breaks blocks in the way and flies up when the owner is above.
+         // (Snails never take fall damage themselves, so dropping or being dropped doesn't matter.)
+         double floatSpeed = WcConfig.num("snails", "relentless_speed_blocks_per_second", 3.0) / 20.0;
+         double dyToOwner = toOwnerFull.y;
+         boolean flyUp = dyToOwner > 0.8;
+         this.setNoGravity(flyUp);
+         double vy = flyUp ? Math.min(floatSpeed, dyToOwner * 0.2) : this.getDeltaMovement().y;
+         this.setDeltaMovement(horiz.x * floatSpeed, vy, horiz.z * floatSpeed);
+         if (this.breakCooldown > 0) {
+            this.breakCooldown--;
+         } else if (WcConfig.num("snails", "break_blocks", 1.0) > 0.0) {
+            this.breakCooldown = (int) WcConfig.num("snails", "break_interval_ticks", 8);
+            this.breakInTheWay(level, toOwnerFull);
+         }
          this.move(net.minecraft.world.entity.MoverType.SELF, this.getDeltaMovement());
+         this.fallDistance = 0.0;
 
          // This fallback also fires for an ordinary ground slide whenever real pathfinding just
          // stalls, not only when genuinely airborne over a gap - tagging all of it as "floating"
          // kept the propeller-bearing visual state (and its spinning propeller) on screen almost
          // the entire time it was chasing. Only call it floating when it's actually off the ground.
-         this.setVisualState(this.onGround() ? STATE_WALKING : STATE_FLOATING);
+         this.setVisualState(this.onGround() && !flyUp ? STATE_WALKING : STATE_FLOATING);
       } else if (submerged) {
          this.setVisualState(STATE_UNDERWATER);
       } else if (this.fallTicks > 40) {
@@ -329,6 +365,10 @@ public class Snail extends PathfinderMob {
          this.setVisualState(STATE_CLIMBING);
       } else {
          this.setVisualState(STATE_WALKING);
+      }
+
+      if (!(needsToApproach && this.usingFallbackApproach)) {
+         this.setNoGravity(false);
       }
 
       if (this.isOnFire()) {
