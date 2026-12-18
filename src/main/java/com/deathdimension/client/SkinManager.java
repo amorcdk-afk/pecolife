@@ -38,11 +38,11 @@ public final class SkinManager {
    }
 
    public static Path folder() {
-      return FabricLoader.getInstance().getConfigDir().resolve("pecolife-skins");
+      return com.deathdimension.Cfg.file("skins", "pecolife-skins");
    }
 
    private static Path settings() {
-      return FabricLoader.getInstance().getConfigDir().resolve("pecolife-skins.txt");
+      return com.deathdimension.Cfg.file("skins.txt", "pecolife-skins.txt");
    }
 
    public static void register() {

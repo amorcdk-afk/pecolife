@@ -138,6 +138,17 @@ public final class SnailSkins {
    // ---------------------------------------------------------------- networking
 
    static void register() {
+      // Create the server-side config folders and server.json up front so they are there to drop files into.
+      net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+         try {
+            Path base = FabricLoader.getInstance().getConfigDir().resolve("pecolife");
+            Files.createDirectories(base.resolve("snail_skins"));
+            Files.createDirectories(base.resolve("snail_models"));
+         } catch (IOException e) {
+            DeathDimension.LOGGER.warn("Could not create the pecolife config folders", e);
+         }
+         requireApproval();
+      });
       ServerPlayNetworking.registerGlobalReceiver(Net.SnailSkinChunk.TYPE, (payload, ctx) -> onChunk(ctx.player(), payload));
       ServerPlayNetworking.registerGlobalReceiver(Net.SnailSkinRequest.TYPE, (payload, ctx) -> replyWithSkin(ctx.player(), payload.player()));
       net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(SnailSkins::tickPreviews);

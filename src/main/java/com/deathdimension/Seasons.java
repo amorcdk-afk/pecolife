@@ -120,7 +120,7 @@ public final class Seasons {
    // ---------------------------------------------------------------- loading
 
    private static Path configDir() {
-      return FabricLoader.getInstance().getConfigDir().resolve("pecolife-seasons");
+      return Cfg.file("seasons", "pecolife-seasons");
    }
 
    private static void loadAll() {
@@ -153,7 +153,7 @@ public final class Seasons {
             }
          }
       } catch (IOException e) {
-         DeathDimension.LOGGER.error("Could not read config/pecolife-seasons", e);
+         DeathDimension.LOGGER.error("Could not read config/pecolife/seasons", e);
       }
    }
 
@@ -364,7 +364,7 @@ public final class Seasons {
          .broadcastSystemMessage(Component.literal("[Seasons] Active preset is now '" + p.name() + "'.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
    }
 
-   /** Writes a draft to config/pecolife-seasons/{id}.json. Returns an error message, or null on success. */
+   /** Writes a draft to config/pecolife/seasons/{id}.json. Returns an error message, or null on success. */
    public static String savePreset(String id, String name, Preset draft) {
       if (BUILTIN_IDS.contains(id)) {
          return "'" + id + "' is a built-in preset id and can't be overwritten.";

@@ -71,7 +71,7 @@ tuning, season presets) is read directly via Gson from classpath resources under
 This is the newest subsystem and sits as a gate in front of every other feature rather
 than owning game logic itself. Each season is a `Seasons.Preset` (parsed from
 `data/pecolife/seasons/<id>.json`, overridable/extendable by
-`config/pecolife-seasons/<id>.json` at runtime) listing which feature IDs, statue
+`config/pecolife/seasons/<id>.json` at runtime) listing which feature IDs, statue
 powers, wildcard-pool entries, and task groups are active, plus starting lives. Every
 other subsystem's entry points (command executors, tick/event listeners, networking
 receivers, client rendering, keybinds) call `Seasons.isEnabled("<feature_id>")` /

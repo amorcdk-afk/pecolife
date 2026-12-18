@@ -41,6 +41,6 @@ public class SkinScreen extends Screen {
    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
       super.extractRenderState(g, mouseX, mouseY, delta);
       g.centeredText(this.font, Component.literal("Life skins"), this.width / 2, 14, -1);
-      g.centeredText(this.font, Component.literal("Put 64x64 PNG files in config/pecolife-skins, then click to cycle."), this.width / 2, 26, -5592406);
+      g.centeredText(this.font, Component.literal("Put 64x64 PNG files in config/pecolife/skins, then click to cycle."), this.width / 2, 26, -5592406);
    }
 }

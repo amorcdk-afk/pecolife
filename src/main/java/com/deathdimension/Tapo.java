@@ -58,7 +58,7 @@ public final class Tapo {
    private static void load() {
       if (!loaded) {
          loaded = true;
-         Path file = FabricLoader.getInstance().getConfigDir().resolve("pecolife-tapo.json");
+         Path file = Cfg.file("tapo.json", "pecolife-tapo.json");
 
          try {
             if (!Files.exists(file)) {

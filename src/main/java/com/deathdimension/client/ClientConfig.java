@@ -149,15 +149,15 @@ public final class ClientConfig {
          o.add("corruptionParts", parts);
          o.addProperty("corruptionSkipArmor", cSkipArmor);
          Files.writeString(
-            FabricLoader.getInstance().getConfigDir().resolve("pecolife-client.json"), new GsonBuilder().setPrettyPrinting().create().toJson(o) + "\n"
+            com.deathdimension.Cfg.file("settings.json", "pecolife/settings.json"), new GsonBuilder().setPrettyPrinting().create().toJson(o) + "\n"
          );
       } catch (Exception var2) {
-         DeathDimension.LOGGER.warn("Could not save pecolife-client.json", var2);
+         DeathDimension.LOGGER.warn("Could not save pecolife/settings.json", var2);
       }
    }
 
    public static void load() {
-      Path file = FabricLoader.getInstance().getConfigDir().resolve("pecolife-client.json");
+      Path file = com.deathdimension.Cfg.file("settings.json", "pecolife/settings.json");
 
       try {
          if (!Files.exists(file)) {
@@ -210,7 +210,7 @@ public final class ClientConfig {
             powerParticles = o.get("powerParticles").getAsString();
          }
       } catch (Exception var3) {
-         DeathDimension.LOGGER.warn("Could not read pecolife-client.json", var3);
+         DeathDimension.LOGGER.warn("Could not read pecolife/settings.json", var3);
       }
    }
 }

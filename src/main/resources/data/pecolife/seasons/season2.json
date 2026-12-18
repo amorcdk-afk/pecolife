@@ -1,5 +1,5 @@
 {
-  "_comment": "Built-in preset. Name is a placeholder - task doc did not specify one for season2. Server overrides go in config/pecolife-seasons/season2.json.",
+  "_comment": "Built-in preset. Name is a placeholder - task doc did not specify one for season2. Server overrides go in config/pecolife/seasons/season2.json.",
   "id": "season2",
   "name": "Season 2",
   "number": 2,
