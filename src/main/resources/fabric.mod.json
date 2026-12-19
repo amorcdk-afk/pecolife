@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "pecolife",
-	"version": "1.7.2",
+	"version": "2.0.2",
 	"name": "PecoLife",
 	"description": "Die, wake in The Inbetween, pick a permanent powerup, and return to your spawn. Six lives, coloured names, abilities, a powerups menu (K), and optional Tapo light sync. Needs the mod on the client for the menu and music.",
 	"authors": ["William"],

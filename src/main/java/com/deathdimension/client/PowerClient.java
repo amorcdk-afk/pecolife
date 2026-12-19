@@ -30,7 +30,7 @@ public final class PowerClient {
    private static final Map<UUID, float[]> HEALTH = new HashMap<>();
    private static int sprintBlockTicks;
    private static long chargeStart = -1L;
-   private static final boolean[] DOWN = new boolean[4];
+   private static final boolean[] DOWN = new boolean[7];
 
    private PowerClient() {
    }
@@ -43,8 +43,7 @@ public final class PowerClient {
       return OWNED.contains(id);
    }
 
-   public static void register(KeyMapping r, KeyMapping c, KeyMapping v, KeyMapping b) {
-      KeyMapping[] keys = new KeyMapping[]{r, c, v, b};
+   public static void register(KeyMapping... keys) {
       ClientPlayNetworking.registerGlobalReceiver(Net.FlagSync.TYPE, (payload, ctx) -> {
          if (payload.flags() == 0) {
             PlayerFlags.CLIENT.remove(payload.player());
@@ -104,9 +103,7 @@ public final class PowerClient {
             if (mc.player != null && mc.level != null) {
                if (OWNED.contains("camel_dash")
                   && DOWN[0]
-                  && chargeStart >= 0L
-                  && (!OWNED.contains("air_launch") || !mc.player.onGround())
-                  && (!OWNED.contains("air_dash") || mc.player.onGround())) {
+                  && chargeStart >= 0L) {
                   double max = PowerConfig.num("camel_dash", "max_charge_ticks", 20.0);
                   float frac = (float)Math.min(1.0, (mc.level.getGameTime() - chargeStart) / max);
                   int w = 182;

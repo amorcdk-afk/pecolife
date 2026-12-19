@@ -9,12 +9,12 @@
     "max_stuck_ticks": 200, "max_stuck_ticks_doubled": 300, "cooldown_ticks": 120
   },
   "air_dash": {
-    "name": "Air Dash", "description": "Press R in mid-air to dash forward (costs hunger, 2 dashes per jump).",
+    "name": "Air Dash", "description": "Press X in mid-air to dash forward (costs hunger, 2 dashes per jump).",
     "icon": "minecraft:phantom_membrane", "weight": 10,
     "distance_blocks": 6.0, "hunger_cost": 2, "min_hunger_exclusive": 6, "cooldown_ticks": 30, "max_dashes": 2
   },
   "air_launch": {
-    "name": "Air Launch", "description": "Press R on the ground to launch upward, then glide down. You move slower when hurt.",
+    "name": "Air Launch", "description": "Press G on the ground to launch upward, then glide down. You move slower when hurt.",
     "icon": "minecraft:firework_rocket", "weight": 10,
     "height_blocks": 8.0, "cooldown_ticks": 160, "min_health_speed_penalty": 0.3
   },

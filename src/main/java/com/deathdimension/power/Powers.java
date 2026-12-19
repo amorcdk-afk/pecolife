@@ -322,23 +322,22 @@ public final class Powers {
    private static void onKey(ServerPlayer p, int key, boolean down) {
       if (!CartoonLogic.blocked(p)) {
          if (!p.isSpectator() && p.level().dimension() != DeathDimension.REALM && p.isAlive()) {
+            // Every ability has its own key: 0 Camel Dash, 1 Crawl, 2 Climb, 3 Sticky, 4 Air Launch, 5 Air Dash, 6 Shield Bash.
             if (key == 0) {
+               if (CAMEL_DASH.has(p) && Seasons.isPowerAllowed(CAMEL_DASH.key())) {
+                  CAMEL_DASH.onKey(p, 0, down);
+               }
+            } else if (key == 4) {
+               if (down && AIR_LAUNCH.has(p) && Seasons.isPowerAllowed(AIR_LAUNCH.key())) {
+                  AIR_LAUNCH.onKey(p, 4, true);
+               }
+            } else if (key == 5) {
+               if (down && AIR_DASH.has(p) && Seasons.isPowerAllowed(AIR_DASH.key())) {
+                  AIR_DASH.onKey(p, 5, true);
+               }
+            } else if (key == 6) {
                if (down) {
-                  for (Power power : new Power[]{AIR_LAUNCH, AIR_DASH}) {
-                     if (power.has(p) && Seasons.isPowerAllowed(power.key()) && power.onKey(p, 0, true)) {
-                        return;
-                     }
-                  }
-
-                  if (Abilities.activate(p)) {
-                     return;
-                  }
-
-                  if (CAMEL_DASH.has(p) && Seasons.isPowerAllowed(CAMEL_DASH.key())) {
-                     CAMEL_DASH.onKey(p, 0, true);
-                  }
-               } else if (CAMEL_DASH.has(p) && Seasons.isPowerAllowed(CAMEL_DASH.key())) {
-                  CAMEL_DASH.onKey(p, 0, false);
+                  Abilities.activate(p);
                }
             } else if (key == 1 && CRAWL.has(p) && Seasons.isPowerAllowed(CRAWL.key())) {
                CRAWL.onKey(p, 1, down);

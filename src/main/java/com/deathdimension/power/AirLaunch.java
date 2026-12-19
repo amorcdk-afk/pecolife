@@ -51,7 +51,7 @@ public final class AirLaunch extends Power {
 
    @Override
    public boolean onKey(ServerPlayer p, int key, boolean down) {
-      if (key != 0 || !down) {
+      if (key != 4 || !down) {
          return false;
       } else if (p.onGround() && !p.isInWater() && !p.isPassenger() && !p.getAbilities().flying) {
          long now = p.level().getGameTime();

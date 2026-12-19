@@ -25,7 +25,7 @@ public final class AirDash extends Power {
 
    @Override
    public boolean onKey(ServerPlayer p, int key, boolean down) {
-      if (key != 0 || !down) {
+      if (key != 5 || !down) {
          return false;
       } else if (!p.onGround() && !p.isInWater() && !p.getAbilities().flying && !p.isFallFlying() && !p.isPassenger()) {
          long now = p.level().getGameTime();

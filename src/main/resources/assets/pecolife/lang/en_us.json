@@ -1,7 +1,10 @@
 {
   "key.pecolife.powerups": "Open Powerups Menu",
   "key.pecolife.admin": "Open Admin Menu",
-  "key.pecolife.use_power": "Dash / Launch / Camel Dash",
+  "key.pecolife.use_power": "Camel Dash (hold to charge)",
+  "key.pecolife.air_launch": "Air Launch",
+  "key.pecolife.air_dash": "Air Dash",
+  "key.pecolife.shield_bash": "Shield Bash",
   "key.pecolife.crawl": "Crawl",
   "key.pecolife.tether": "Soul Tether (pick who to revive)",
   "key.pecolife.climb": "Climb (cling to walls)",

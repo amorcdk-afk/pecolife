@@ -28,6 +28,9 @@ public class DeathDimensionClient implements ClientModInitializer {
    public static KeyMapping STICKY_KEY;
    public static KeyMapping TETHER_KEY;
    public static KeyMapping ADMIN_KEY;
+   public static KeyMapping AIR_LAUNCH_KEY;
+   public static KeyMapping AIR_DASH_KEY;
+   public static KeyMapping SHIELD_BASH_KEY;
 
    public void onInitializeClient() {
       ResourceLoader.registerBuiltinPack(
@@ -45,7 +48,10 @@ public class DeathDimensionClient implements ClientModInitializer {
       CRAWL_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.crawl", 67, CATEGORY));
       CLIMB_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.climb", 86, CATEGORY));
       STICKY_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.sticky", 66, CATEGORY));
-      PowerClient.register(POWER_KEY, CRAWL_KEY, CLIMB_KEY, STICKY_KEY);
+      AIR_LAUNCH_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.air_launch", 71, CATEGORY));
+      AIR_DASH_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.air_dash", 88, CATEGORY));
+      SHIELD_BASH_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pecolife.shield_bash", 90, CATEGORY));
+      PowerClient.register(POWER_KEY, CRAWL_KEY, CLIMB_KEY, STICKY_KEY, AIR_LAUNCH_KEY, AIR_DASH_KEY, SHIELD_BASH_KEY);
       WildcardClient.register();
       ClientConfig.load();
       CartoonClient.register();
